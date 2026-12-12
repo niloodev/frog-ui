@@ -1,0 +1,11 @@
+.frog-code {
+  padding: 0.15em 0.45em;
+  border: 1px solid var(--frog-border);
+  border-radius: var(--frog-radius-sm);
+  background: var(--frog-surface-sunken);
+  color: color-mix(in srgb, var(--frog-accent) 55%, var(--frog-text-strong));
+  font-family: var(--frog-font-mono);
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+  box-decoration-break: clone;
+}

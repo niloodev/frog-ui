@@ -1,0 +1,67 @@
+.frog-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4375rem;
+  max-width: 100%;
+  min-height: 1.625rem;
+  padding: 0 0.5625rem;
+  border: 1px solid color-mix(in srgb, var(--frog-tone) 50%, transparent);
+  border-radius: var(--frog-radius-sm);
+  background: var(--frog-surface-card);
+  color: var(--frog-text-body);
+  font-family: var(--frog-font-mono);
+  font-size: var(--frog-text-xs);
+  line-height: 1.2;
+}
+
+.frog-tag__light {
+  flex: none;
+  width: var(--frog-tag-light, 0.3125rem);
+  height: var(--frog-tag-light, 0.3125rem);
+  border-radius: var(--frog-radius-full);
+  background: var(--frog-tone);
+  box-shadow: 0 0 6px var(--frog-tone-glow);
+}
+
+.frog-tag__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--frog-tone-text);
+}
+
+.frog-tag__label {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.frog-tag__remove {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0 -0.5rem 0 -0.1875rem;
+  padding: 0;
+  border: 0;
+  border-radius: var(--frog-radius-sm);
+  background: transparent;
+  color: var(--frog-text-dim);
+  font-size: var(--frog-text-xs);
+  line-height: 0;
+  cursor: pointer;
+}
+
+.frog-tag__remove:hover {
+  color: var(--frog-danger);
+}
+
+.frog-tag__remove:focus-visible {
+  outline: var(--frog-focus-ring);
+  outline-offset: -2px;
+}
+
+.frog-tag__remove:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}

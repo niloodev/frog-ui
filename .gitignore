@@ -1,5 +1,6 @@
 node_modules/
 dist/
+lab/
 storybook-static/
 showcase/dist/
 coverage/
@@ -9,6 +10,7 @@ playwright-report/
 *.tgz
 *.log
 .env*
+.npmrc
 !.env.example
 .DS_Store
 .idea/

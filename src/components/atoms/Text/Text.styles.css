@@ -1,0 +1,45 @@
+.frog-text {
+  margin: 0;
+  font-family: var(--frog-font-mono);
+  font-size: var(--frog-text-md);
+  line-height: var(--frog-leading-normal);
+  overflow-wrap: break-word;
+}
+
+.frog-text--xs {
+  font-size: var(--frog-text-xs);
+}
+
+.frog-text--sm {
+  font-size: var(--frog-text-sm);
+}
+
+.frog-text--lg {
+  font-size: var(--frog-text-lg);
+}
+
+.frog-text--strong {
+  color: var(--frog-text-strong);
+}
+
+.frog-text--body {
+  color: var(--frog-text-body);
+}
+
+.frog-text--dim {
+  color: var(--frog-text-dim);
+}
+
+.frog-text--accent {
+  color: var(--frog-accent-text);
+}
+
+.frog-text--danger {
+  color: var(--frog-danger);
+}
+
+.frog-text--truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}

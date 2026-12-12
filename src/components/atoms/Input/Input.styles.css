@@ -1,0 +1,98 @@
+.frog-input {
+  display: flex;
+  align-items: center;
+  gap: var(--frog-space-2);
+  min-height: var(--frog-control-md);
+  padding: 0 var(--frog-space-3);
+  border: 1px solid var(--frog-border-control);
+  border-radius: var(--frog-radius-sm);
+  background: var(--frog-surface-sunken);
+  box-shadow: var(--frog-well-shade);
+  color: var(--frog-text-strong);
+  font-size: var(--frog-text-sm);
+  cursor: text;
+  transition-property: border-color, box-shadow;
+  transition-duration: var(--frog-dur-fast);
+}
+
+.frog-input--sm {
+  min-height: var(--frog-control-sm);
+  padding: 0 0.625rem;
+  font-size: var(--frog-text-xs);
+}
+
+.frog-input--lg {
+  min-height: var(--frog-control-lg);
+  padding: 0 var(--frog-space-4);
+  font-size: var(--frog-text-md);
+}
+
+.frog-input:hover {
+  border-color: var(--frog-text-dim);
+}
+
+.frog-input:has(.frog-input__control:focus-visible) {
+  outline: 2px solid transparent;
+  border-color: var(--frog-accent);
+  box-shadow:
+    var(--frog-well-shade),
+    0 0 0 3px var(--frog-accent-glow);
+}
+
+.frog-input:has([aria-invalid="true"]) {
+  border-color: var(--frog-danger);
+}
+
+.frog-input:has([aria-invalid="true"]:focus-visible) {
+  border-color: var(--frog-danger);
+  box-shadow:
+    var(--frog-well-shade),
+    0 0 0 3px color-mix(in srgb, var(--frog-danger) 32%, transparent);
+}
+
+.frog-input:has(.frog-input__control:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.frog-input__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--frog-accent-text);
+}
+
+.frog-input__suffix {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  color: var(--frog-text-dim);
+}
+
+.frog-input__control {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  align-self: stretch;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  caret-color: var(--frog-accent-text);
+  caret-shape: block;
+}
+
+.frog-input__control::placeholder {
+  color: var(--frog-text-dim);
+  opacity: 1;
+}
+
+.frog-input__control:disabled {
+  cursor: inherit;
+}
+
+.frog-input__control::-webkit-search-cancel-button {
+  display: none;
+}

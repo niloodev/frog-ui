@@ -1,0 +1,105 @@
+.frog-terminal {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  padding: var(--frog-space-4);
+  border: 1px solid var(--frog-border-strong);
+  border-radius: var(--frog-radius-md);
+  background: var(--frog-scanlines), var(--frog-surface-sunken);
+  box-shadow: var(--frog-well-shade);
+  color: var(--frog-text-body);
+  font-family: var(--frog-font-mono);
+  font-size: var(--frog-text-sm);
+  line-height: 1.7;
+}
+
+.frog-terminal__screen {
+  flex: 0 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.frog-terminal__screen:focus-visible {
+  border-radius: var(--frog-radius-sm);
+  outline: var(--frog-focus-ring);
+  outline-offset: 4px;
+}
+
+.frog-terminal__line {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.frog-terminal__line--command {
+  color: var(--frog-text-strong);
+}
+
+.frog-terminal__line--success {
+  color: var(--frog-green);
+  text-shadow: 0 0 0.6em color-mix(in srgb, var(--frog-green) 35%, transparent);
+}
+
+.frog-terminal__line--warning {
+  color: var(--frog-amber);
+}
+
+.frog-terminal__line--error {
+  color: var(--frog-danger);
+}
+
+.frog-terminal__line--dim {
+  color: var(--frog-text-dim);
+}
+
+.frog-terminal__prompt {
+  color: var(--frog-accent-text);
+  font-weight: 700;
+}
+
+.frog-terminal__entry {
+  display: flex;
+  flex: none;
+  gap: 1ch;
+}
+
+.frog-terminal__input {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--frog-text-strong);
+  font: inherit;
+  caret-color: var(--frog-accent-text);
+  caret-shape: block;
+}
+
+.frog-terminal__input:placeholder-shown {
+  background: linear-gradient(var(--frog-accent) 0 0) 0 50% / 1ch 1.2em
+    no-repeat;
+  caret-color: transparent;
+}
+
+.frog-terminal__input:placeholder-shown:not(:focus) {
+  background-image: linear-gradient(var(--frog-accent-dim) 0 0);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frog-terminal__input:placeholder-shown:focus {
+    animation: frog-terminal-caret 1.05s step-end infinite;
+  }
+}
+
+@keyframes frog-terminal-caret {
+  50% {
+    background-size: 0 0;
+  }
+}
+
+.frog-terminal__entry:has(:focus-visible) {
+  outline: 2px solid transparent;
+  box-shadow: 0 1px 0 var(--frog-accent);
+}

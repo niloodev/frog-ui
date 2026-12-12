@@ -1,0 +1,19 @@
+.frog-typing {
+  position: relative;
+}
+
+.frog-typing__cursor {
+  display: inline-block;
+  width: 0;
+  color: var(--frog-accent-text);
+}
+
+.frog-typing__rest {
+  visibility: hidden;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frog-typing__cursor {
+    animation: frog-blink 1.05s step-end infinite;
+  }
+}

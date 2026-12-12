@@ -1,3 +1,5 @@
+import { readFileSync } from "node:fs";
+
 import { AxeBuilder } from "@axe-core/playwright";
 import { expect, test } from "@playwright/test";
 
@@ -11,9 +13,9 @@ interface StoryEntry {
   tags?: string[];
 }
 
-const index = (await fetch(`${STORYBOOK}/index.json`).then((response) =>
-  response.json(),
-)) as { entries: Record<string, StoryEntry> };
+const index = JSON.parse(
+  readFileSync("storybook-static/index.json", "utf8"),
+) as { entries: Record<string, StoryEntry> };
 const stories = Object.values(index.entries).filter(
   (entry) => entry.type === "story",
 );
@@ -23,7 +25,9 @@ for (const story of stories) {
     const errors: string[] = [];
     page.on("pageerror", (error) => errors.push(error.message));
     await page.emulateMedia({ reducedMotion: "reduce" });
-    await page.goto(`${STORYBOOK}/iframe.html?id=${story.id}&viewMode=story`);
+    await page.goto(
+      `${STORYBOOK}/iframe.html?id=${story.id}&viewMode=story&globals=a11y.manual:!true`,
+    );
     const root = page.locator(".frog-story");
     await expect(root).toBeAttached();
 

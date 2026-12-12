@@ -24,15 +24,15 @@
   --frog-accent-on: var(--frog-magenta-on);
 }
 
-[data-accent="custom"] {
-  --frog-accent-on: oklch(
-    from var(--frog-accent) clamp(0.14, (0.6 - l) * 1000, 1) 0 0
-  );
-}
-
 :root,
 [data-accent] {
+  --frog-accent-text: var(--frog-accent);
   --frog-accent-bright: color-mix(in srgb, var(--frog-accent) 78%, #ffffff);
+  --frog-accent-text-bright: color-mix(
+    in srgb,
+    var(--frog-accent-text) 78%,
+    #ffffff
+  );
   --frog-accent-dim: color-mix(in srgb, var(--frog-accent) 62%, #000000);
   --frog-accent-deep: color-mix(
     in srgb,
@@ -40,7 +40,16 @@
     var(--frog-black)
   );
   --frog-accent-glow: color-mix(in srgb, var(--frog-accent) 28%, transparent);
-  --frog-focus-ring:
-    0 0 0 2px var(--frog-surface-app), 0 0 0 4px var(--frog-accent);
-  --frog-field-ring: 0 0 0 3px var(--frog-accent-glow);
+  --frog-accent-base: color-mix(in srgb, var(--frog-accent) 48%, #000000);
+  --frog-focus-ring: 2px solid var(--frog-accent-text);
+  --frog-phosphor: 0 0 0.5em var(--frog-accent-glow);
+}
+
+[data-accent="custom"] {
+  --frog-accent-text: oklch(from var(--frog-accent) max(l, 0.74) c h);
+  --frog-accent-floor: 0.74;
+  --frog-accent-on: color(
+    from var(--frog-accent) xyz-d65 clamp(0.004, (0.18 - y) * 1000, 0.95)
+      clamp(0.004, (0.18 - y) * 1000, 1) clamp(0.004, (0.18 - y) * 1000, 1.089)
+  );
 }

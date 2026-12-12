@@ -1,0 +1,8 @@
+.frog-search-field__clear {
+  margin-right: -0.5rem;
+}
+
+.frog-search-field__keys {
+  display: inline-flex;
+  gap: 0.25rem;
+}

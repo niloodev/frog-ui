@@ -1,0 +1,31 @@
+import type { HTMLAttributes, ReactNode, Ref } from "react";
+
+import type { Tone } from "@/tools";
+
+export interface NavListItem {
+  id: string;
+  label: string;
+  icon?: ReactNode;
+  /** Colors the icon while the item is not active. */
+  tone?: Tone;
+  count?: number;
+  /** Makes it a link. Without it, use `onSelect`. */
+  href?: string;
+}
+
+export interface NavListSection {
+  label?: string;
+  items: readonly NavListItem[];
+}
+
+export interface NavListProps extends Omit<
+  HTMLAttributes<HTMLElement>,
+  "onSelect"
+> {
+  /** Accessible name, such as "Library". */
+  label: string;
+  sections: readonly NavListSection[];
+  activeId?: string;
+  onSelect?: (id: string) => void;
+  ref?: Ref<HTMLElement>;
+}

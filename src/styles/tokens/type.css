@@ -1,23 +1,29 @@
 :root {
   --frog-font-mono:
-    "Geist Mono Variable", "Geist Mono", ui-monospace, "SFMono-Regular", Menlo,
-    Consolas, monospace;
+    "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SFMono-Regular",
+    Menlo, Consolas, monospace;
   --frog-font-pixel: "VT323", var(--frog-font-mono);
+  --frog-font-label: "Silkscreen", var(--frog-font-mono);
 
-  --frog-text-xs: 0.6875rem;
-  --frog-text-sm: 0.75rem;
-  --frog-text-md: 0.8125rem;
-  --frog-text-lg: 0.875rem;
+  --frog-text-xs: 0.75rem;
+  --frog-text-sm: 0.8125rem;
+  --frog-text-md: 0.875rem;
+  --frog-text-lg: 1rem;
 
-  --frog-pixel-sm: 1.375rem;
-  --frog-pixel-md: 1.75rem;
-  --frog-pixel-lg: 2.5rem;
-  --frog-pixel-xl: 4rem;
+  --frog-label-sm: 0.6875rem;
+  --frog-label-md: 0.75rem;
+  --frog-label-lg: 1rem;
+
+  --frog-pixel-sm: 1.5rem;
+  --frog-pixel-md: 1.875rem;
+  --frog-pixel-lg: 2.75rem;
+  --frog-pixel-xl: 4.5rem;
+  --frog-pixel-2xl: clamp(5rem, 2rem + 15vw, 13rem);
 
   --frog-leading-none: 1;
   --frog-leading-snug: 1.3;
-  --frog-leading-normal: 1.6;
+  --frog-leading-normal: 1.65;
 
-  --frog-tracking-wide: 0.04em;
-  --frog-tracking-caps: 0.14em;
+  --frog-tracking-wide: 0.02em;
+  --frog-tracking-caps: 0.08em;
 }

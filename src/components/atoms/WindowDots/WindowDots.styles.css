@@ -1,0 +1,19 @@
+.frog-window-dots {
+  --frog-dot: 0.6875rem;
+  --frog-dot-step: calc(var(--frog-dot) + 0.5rem);
+
+  display: inline-block;
+  flex: none;
+  width: var(--frog-dot);
+  height: var(--frog-dot);
+  margin-right: calc(2 * var(--frog-dot-step));
+  border-radius: var(--frog-radius-full);
+  background: var(--frog-red);
+  box-shadow:
+    var(--frog-dot-step) 0 var(--frog-amber),
+    calc(2 * var(--frog-dot-step)) 0 var(--frog-green);
+}
+
+.frog-window-dots--sm {
+  --frog-dot: 0.625rem;
+}

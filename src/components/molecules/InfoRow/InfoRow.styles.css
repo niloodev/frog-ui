@@ -1,0 +1,51 @@
+.frog-info-row {
+  display: flex;
+  gap: var(--frog-space-3);
+  align-items: center;
+  min-width: 0;
+  padding: var(--frog-space-3);
+  border: 1px solid var(--frog-border);
+  border-radius: var(--frog-radius-sm);
+  background: var(--frog-surface-raised);
+  box-shadow: var(--frog-panel-edge);
+  color: var(--frog-text-strong);
+  font-family: var(--frog-font-mono);
+  font-size: var(--frog-text-md);
+  line-height: 1.45;
+  text-decoration: none;
+  transition-property: border-color, background-color, transform;
+  transition-duration: var(--frog-dur-med);
+}
+
+a.frog-info-row:hover {
+  border-color: color-mix(in srgb, var(--frog-tone) 40%, transparent);
+  transform: translateY(-2px);
+}
+
+a.frog-info-row:focus-visible {
+  outline: var(--frog-focus-ring);
+  outline-offset: 2px;
+}
+
+.frog-info-row__label {
+  flex: none;
+  min-width: var(--frog-info-row-label, 4rem);
+  color: var(--frog-tone-text);
+  font-family: var(--frog-font-label);
+  font-size: var(--frog-label-md);
+  text-transform: uppercase;
+}
+
+.frog-info-row__value,
+.frog-info-row__note {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.frog-info-row__note {
+  flex: 1;
+  min-width: 0;
+  color: var(--frog-text-dim);
+  font-size: var(--frog-text-xs);
+}

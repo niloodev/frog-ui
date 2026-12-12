@@ -4,11 +4,11 @@ O contrato público são os exports de `src/index.ts`, as entradas abaixo, as va
 
 | Entrada | Conteúdo |
 |---|---|
-| `@niloodev/frog-ui` | Componentes e hooks (ESM) |
+| `@niloodev/frog-ui` | Componentes, seus tipos de props e os hooks `useInView` e `useClipboard` (ESM) |
 | `/styles.css` | Tokens e todos os componentes |
 | `/tokens.css` | Só tokens, base e utilitários |
 | `/css/<componente>.css` | Um componente (`css/button.css`), para usar com `tokens.css` |
-| `/fonts.css` | VT323 e Geist Mono (opcional) |
+| `/fonts.css` | VT323, JetBrains Mono e Silkscreen (opcional) |
 | `/tailwind.css` | Tokens como tema do Tailwind v4 (opcional) |
 
 ## Uso
@@ -30,7 +30,34 @@ A primeira linha precisa vir antes de tudo: ela põe o frog-ui acima do prefligh
 
 ## Com `next/font`
 
-Pule o `fonts.css` e aponte `--frog-font-mono` e `--frog-font-pixel` para as variáveis do `next/font` no elemento raiz.
+Pule o `fonts.css` e aponte `--frog-font-mono`, `--frog-font-pixel` e `--frog-font-label` para as variáveis do `next/font` no elemento raiz.
+
+## Tema
+
+| Quero | Como |
+|---|---|
+| Trocar o destaque de um trecho | `data-accent="azure"` (ou `green`, `amber`, `cyan`, `magenta`) |
+| Uma cor minha de destaque | `data-accent="custom"` e `--frog-accent` no mesmo elemento |
+| Uma cor minha num componente com `tone` | `style={{ "--frog-tone": "#ff8a4c" }}` nele. O texto clareia sozinho se a cor for escura |
+| Visual plano, sem teclas nem relevo | `data-material="flat"` no elemento raiz |
+| Outras superfícies, textos e raios | As variáveis `--frog-*` semânticas, fora de qualquer `@layer` |
+
+## Sapo
+
+`FrogMark` move as pupilas com `--frog-mark-look-x` (-1 a 1) e `--frog-mark-look-y` (0 a 1). Exemplo no `Hero` do showcase.
+
+## Navegadores
+
+Chrome 123, Firefox 128, Safari 18 ou mais novos (cor relativa no CSS). Antes disso, uma cor própria perde o texto legível e o anel de foco. A lista aberta do `Select` e o esmaecer do `CodeBlock` são melhorias: sem suporte, fica o comportamento nativo.
+
+## Valores que vêm de estranhos
+
+O pacote não limpa o que recebe.
+
+| Onde | Risco | Faça |
+|---|---|---|
+| `--frog-accent`, `--frog-tone`, `width` e `height` do `Skeleton`, qualquer `style` | No servidor, o React escreve o texto como veio: `red;position:fixed;...` vira CSS na página de todos | Aceite só o formato esperado, como `/^#[0-9a-f]{6}$/i` |
+| `src` e `href` | A imagem avisa o servidor do dono; o link leva para onde ele quiser | Aceite só endereços seus ou `https:` de origens conhecidas |
 
 ## O que quebra quem usa
 

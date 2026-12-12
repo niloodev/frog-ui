@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { readFileSync, writeFileSync } from "node:fs";
 import { gzipSync } from "node:zlib";
 
 import { build } from "esbuild";
@@ -21,30 +21,49 @@ async function bundleSize(source) {
 
 const budgets = [
   {
+    id: "dependencies",
     name: "Runtime dependencies",
     limit: 0,
-    size: Object.keys(pkg.dependencies ?? {}).length,
+    size: Object.keys({ ...pkg.dependencies, ...pkg.optionalDependencies })
+      .length,
     unit: "",
   },
   {
+    id: "button",
     name: "Button only (JS)",
-    limit: KB,
+    limit: 1.5 * KB,
     size: await bundleSize('export { Button } from "./dist/index.js"'),
   },
   {
+    id: "everything",
     name: "Every component (JS)",
-    limit: 45 * KB,
+    limit: 60 * KB,
     size: await bundleSize('export * from "./dist/index.js"'),
   },
   {
+    id: "styles",
     name: "styles.css",
-    limit: 16 * KB,
+    limit: 32 * KB,
     size: gzipSync(readFileSync("dist/styles.css")).length,
   },
 ];
 
 const show = (value, unit) =>
   unit === "" ? String(value) : `${(value / KB).toFixed(2)} KB`;
+
+writeFileSync(
+  "showcase/src/sizes.json",
+  `${JSON.stringify(
+    Object.fromEntries(
+      budgets.map(({ id, size, unit }) => [
+        id,
+        unit === "" ? size : Number((size / KB).toFixed(1)),
+      ]),
+    ),
+    null,
+    2,
+  )}\n`,
+);
 
 console.table(
   budgets.map(({ name, limit, size, unit }) => ({

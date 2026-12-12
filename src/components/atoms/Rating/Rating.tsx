@@ -1,0 +1,99 @@
+"use client";
+
+import type { RefObject } from "react";
+
+import { cx } from "@/tools";
+
+import { useRating } from "./Rating.hook";
+import type { RatingProps } from "./Rating.types";
+import { RatingMark } from "./subcomponents";
+
+/** Score in stars. Editable by default, one radio per star. */
+export function Rating({
+  label,
+  value,
+  defaultValue,
+  onValueChange,
+  max,
+  readOnly = false,
+  disabled = false,
+  showValue = false,
+  name,
+  size = "md",
+  shape = "star",
+  scoreLabel,
+  className,
+  ref,
+  ...props
+}: RatingProps) {
+  const { elementRef, ...rating } = useRating({
+    value,
+    defaultValue,
+    onValueChange,
+    max,
+    name,
+    ref,
+  });
+  const classes = cx(
+    "frog-rating",
+    `frog-rating--${size}`,
+    `frog-rating--${shape}`,
+    className,
+  );
+  const score = showValue && (
+    <span className="frog-rating__value" aria-hidden="true">
+      <b>{rating.current || "-"}</b>/{rating.max}
+    </span>
+  );
+
+  if (readOnly) {
+    return (
+      <span ref={elementRef} className={classes} {...props}>
+        <span
+          role="img"
+          aria-label={`${label}: ${
+            scoreLabel?.(rating.current, rating.max) ??
+            `${rating.current} out of ${rating.max}`
+          }`}
+          className="frog-rating__stars"
+        >
+          {rating.stars.map((star) => (
+            <RatingMark key={star.score} shape={shape} fill={star.fill} />
+          ))}
+        </span>
+        {score}
+      </span>
+    );
+  }
+
+  return (
+    <fieldset
+      ref={elementRef as RefObject<HTMLFieldSetElement | null>}
+      className={classes}
+      disabled={disabled}
+      {...props}
+    >
+      <legend className="frog-sr-only">{label}</legend>
+      <span key={rating.resets} className="frog-rating__stars">
+        {rating.stars.map((star) => (
+          <label key={star.score} className="frog-rating__option">
+            <input
+              type="radio"
+              className="frog-rating__input"
+              name={rating.groupName}
+              value={star.score}
+              checked={star.checked}
+              onChange={() => rating.select(star.score)}
+            />
+            <span className="frog-sr-only">
+              {scoreLabel?.(star.score, rating.max) ??
+                `${star.score} ${star.score === 1 ? shape : `${shape}s`}`}
+            </span>
+            <RatingMark shape={shape} fill={star.fill} />
+          </label>
+        ))}
+      </span>
+      {score}
+    </fieldset>
+  );
+}

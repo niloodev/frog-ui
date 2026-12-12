@@ -2,6 +2,7 @@
   --color-background: var(--frog-surface-app);
   --color-foreground: var(--frog-text-strong);
 
+  --color-surface-sunken: var(--frog-surface-sunken);
   --color-surface-card: var(--frog-surface-card);
   --color-surface-raised: var(--frog-surface-raised);
   --color-surface-well: var(--frog-surface-well);
@@ -15,6 +16,7 @@
   --color-border-strong: var(--frog-border-strong);
 
   --color-accent: var(--frog-accent);
+  --color-accent-text: var(--frog-accent-text);
   --color-accent-bright: var(--frog-accent-bright);
   --color-accent-dim: var(--frog-accent-dim);
   --color-accent-deep: var(--frog-accent-deep);
@@ -31,6 +33,7 @@
 
   --font-mono: var(--frog-font-mono);
   --font-pixel: var(--frog-font-pixel);
+  --font-label: var(--frog-font-label);
 
   --radius-sm: var(--frog-radius-sm);
   --radius-md: var(--frog-radius-md);

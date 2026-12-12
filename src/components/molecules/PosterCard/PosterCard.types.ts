@@ -1,0 +1,29 @@
+import type { HTMLAttributes, ReactNode, Ref } from "react";
+
+import type { Tone } from "@/tools";
+
+export interface PosterCardProps extends Omit<
+  HTMLAttributes<HTMLElement>,
+  "title" | "onSelect" | "children"
+> {
+  title: string;
+  /** Place of the title in the page outline. */
+  titleLevel?: 2 | 3 | 4 | 5 | 6;
+  subtitle?: ReactNode;
+  /** Cover address, from a source you trust. The initials stay underneath until it loads. */
+  src?: string;
+  /** Drawing in place of the initials, such as an SVG. */
+  art?: ReactNode;
+  tone?: Tone;
+  /** Top corner, usually a Badge. */
+  badge?: ReactNode;
+  /** Opposite corner, usually an icon of the type. */
+  corner?: ReactNode;
+  /** Under the title: progress, rating or any detail. */
+  footer?: ReactNode;
+  /** Makes the whole card a link. Needs to come from a source you trust. */
+  href?: string;
+  /** Makes the whole card a button. */
+  onSelect?: () => void;
+  ref?: Ref<HTMLElement>;
+}

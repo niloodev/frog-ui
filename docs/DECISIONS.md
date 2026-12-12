@@ -15,3 +15,15 @@ Só se acrescenta: para mudar uma decisão, crie outra linha que substitui a ant
 | 9 | 2026-12-11 | Quatro revisores: quality, security, ui e performance | `ui` une visual e acessibilidade; `performance` cuida dos orçamentos |
 | 10 | 2026-12-12 | TypeScript 6.0 | O `typescript-eslint` 8 ainda não aceita o 6.1 ou o 7 |
 | 11 | 2026-12-12 | `text-dim` mais claro que no Vee e `text-faint` só decorativo | No Vee tinham 3.1:1 e 1.8:1, abaixo do mínimo AA |
+| 12 | 2026-12-12 | Trio VT323, JetBrains Mono e Silkscreen, no lugar da Geist Mono | É a identidade do portfólio e do protótipo do Vee |
+| 13 | 2026-12-12 | Material "console tátil": teclas, poços, painéis, LEDs e fósforo | A primeira versão, chapada, foi reprovada pelo autor |
+| 14 | 2026-12-12 | Orçamentos sobem para 1,5 KB, 60 KB e 32 KB (Button, JS, CSS) | O autor trocou peso por beleza. Zero dependência não muda |
+| 15 | 2026-12-12 | Peças das etapas 2, 4, 5 e 6 antecipadas para a etapa 1 | Sem janela, cartão, campos e abas nenhuma tela de exemplo fica rica |
+| 16 | 2026-12-12 | Clone do portfólio do autor em `lab/portfolio`, fora do git | Prova de que o pacote basta para um site real, e fonte das animações e peças que faltam. A importação para o repositório do portfólio é feita depois, por lá |
+| 17 | 2026-12-12 | Quinto revisor, `design-critic`, que vê as telas e dá nota. Roda antes da validação do usuário (complementa a #9) | Pedido do autor: crítica dura de beleza e usabilidade. O `ui` só lê código |
+| 18 | 2026-12-12 | `design-critic` no fim de toda demanda visual, em rodadas com avaliador novo, até a nota mínima 9 e nenhum eixo abaixo de 8 (complementa a #17) | Pedido do autor: gostou do resultado e quer a régua em cada leva de componentes |
+| 19 | 2026-12-12 | O clone do portfólio segue o design system como ele é: sem trocar tokens, sem modo plano e sem classe interna (muda a #16, que pedia cópia dos pixels) | Pedido do autor. O que precisar de remendo lá é defeito aqui: foi assim que saíram o título do `Topbar` e o cabeçalho do `Card` no celular |
+| 20 | 2026-12-12 | O autor aprovou o visual da etapa 1 com a melhor nota em 8,98 e a última em 8,8, abaixo da mínima 9 (exceção à #18, só desta vez) | Sete avaliadores independentes, nenhum eixo abaixo de 8 e notas oscilando por gosto. A régua de 9 segue valendo para as próximas levas |
+| 21 | 2026-12-12 | `Button` carregando usa `aria-disabled` em vez de `disabled`, e por isso virou `"use client"` | Com `disabled`, quem usa teclado perdia o foco ao enviar um formulário |
+| 22 | 2026-12-12 | O pacote não limpa cor, `style` nem URL; a documentação diz como validar | Validar dentro custaria peso e esconderia o erro. Quem conhece a origem do valor é quem usa |
+| 23 | 2026-12-12 | Borda de campo em repouso é `border-control` (3:1) e clareia no hover; `FeaturedCard` e `Tag` não reagem ao ponteiro | Escolha do autor. O campo fica fácil de achar, e só o clicável responde |

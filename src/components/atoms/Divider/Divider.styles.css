@@ -1,0 +1,58 @@
+.frog-divider {
+  --frog-divider-line: var(--frog-border-strong);
+
+  color: var(--frog-text-dim);
+  font-family: var(--frog-font-label);
+  font-size: var(--frog-label-md);
+  line-height: 1;
+  letter-spacing: var(--frog-tracking-caps);
+  text-transform: uppercase;
+}
+
+.frog-divider--horizontal {
+  display: flex;
+  align-items: center;
+  gap: var(--frog-space-3);
+  width: 100%;
+}
+
+.frog-divider--horizontal::after,
+.frog-divider--center::before {
+  flex: 1;
+  height: 1px;
+  background: var(--frog-divider-line);
+  content: "";
+}
+
+.frog-divider--fade::after {
+  background: linear-gradient(90deg, var(--frog-divider-line), transparent);
+}
+
+.frog-divider--fade.frog-divider--center::before {
+  background: linear-gradient(270deg, var(--frog-divider-line), transparent);
+}
+
+.frog-divider--dashed::after,
+.frog-divider--dashed.frog-divider--center::before {
+  background: repeating-linear-gradient(
+    90deg,
+    var(--frog-divider-line) 0 6px,
+    transparent 6px 10px
+  );
+}
+
+.frog-divider--vertical {
+  align-self: stretch;
+  width: 1px;
+  min-height: 1em;
+  background: var(--frog-divider-line);
+}
+
+.frog-divider--vertical.frog-divider--fade {
+  background: linear-gradient(
+    180deg,
+    transparent,
+    var(--frog-divider-line),
+    transparent
+  );
+}

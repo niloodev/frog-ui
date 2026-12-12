@@ -10,16 +10,17 @@ Biblioteca pública de componentes React com a estética de terminal retrô do V
 
 | Grupo | Componentes |
 |---|---|
-| Base | Button, ButtonGroup, IconButton, Icon, Badge, Tag, Alert, ProgressBar, Rating, Text, Heading, Link, Kbd, Code, Divider, Avatar, AvatarGroup, StatusDot, Spinner, Skeleton, VisuallyHidden, FrogMark |
+| Base | Button, ButtonGroup, IconButton, Icon, Badge, Tag, Alert, ProgressBar, Rating, Text, Heading, Link, Kbd, Code, Divider, Avatar, AvatarGroup, Stack, StatusDot, Spinner, Skeleton, VisuallyHidden, FrogMark, WindowDots |
 | Formulários | Field, Input, Textarea, Select, Checkbox, RadioGroup, Switch, Slider, SegmentedControl, NumberInput, PasswordInput, SearchField, PinInput, TagInput, Combobox, MultiSelect, Calendar, DatePicker, FileUpload, AvatarUpload, CopyField |
 | Camadas e retorno | Dialog, AlertDialog, Drawer, Popover, Tooltip, DropdownMenu, ContextMenu, Toast, Banner, EmptyState |
-| Navegação e layout | NavList, Tabs, Accordion, Breadcrumb, Pagination, Stepper, SectionHead, UserMenu, Stack, Grid, Container, AppShell, Sidebar, Topbar, CommandPalette |
-| Dados | Card, PosterCard, FeaturedCard, StatTile, List, DescriptionList, Timeline, TreeView, DataTable, Sparkline, BarChart, LineChart, DonutChart |
+| Navegação e layout | Window, NavList, Tabs, Accordion, Breadcrumb, Pagination, Stepper, SectionHead, UserMenu, Grid, Container, AppShell, Sidebar, Topbar, CommandPalette |
+| Dados | Card, InfoRow, PosterCard, FeaturedCard, StatTile, List, DescriptionList, Timeline (com TimelineItem), TreeView, DataTable, Sparkline, BarChart, LineChart, DonutChart |
+| Movimento | Reveal, CountUp, BootLog, ScrollMeter |
 | Assinatura retrô | GridBackground, Scanlines, Logo, Titlebar, BootScreen, Terminal, TerminalPrompt, CodeBlock, TypingText |
 
 ### Fora de escopo
 
-Não construa sem decisão registrada: editor de texto rico, drag and drop, tabela virtualizada, tema claro, versão para outros frameworks, migração do Vee para o pacote.
+Não construa sem decisão registrada: editor de texto rico, drag and drop, tabela virtualizada, tema claro, versão para outros frameworks, migração do Vee e do portfólio para o pacote (é feita nos repositórios deles).
 
 ## Vocabulário
 
@@ -28,4 +29,6 @@ Não construa sem decisão registrada: editor de texto rico, drag and drop, tabe
 | Destaque (accent) | O fósforo aceso: a cor da marca no trecho da tela |
 | Tom (tone) | O significado de um componente: sucesso, perigo, informação |
 | Poço (well) | Superfície rebaixada, onde se digita |
+| Tecla (key) | Superfície que se aperta: luz em cima, base escura embaixo |
+| Lab | `lab/`, fora do git: sites reais refeitos com o pacote para achar o que falta |
 | Showcase | Vitrine com telas completas feitas só com o pacote |

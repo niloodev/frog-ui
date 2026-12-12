@@ -39,7 +39,7 @@ const layerRules = LAYERS.map((layer, index) => ({
             message: `${layer} cannot depend on a layer above it. See docs/ARCH.md.`,
           },
           {
-            regex: "^\\.\\./\\.\\./(?!\\.)",
+            regex: "^\\.\\./(\\.\\./)*[^./]+(/|$)",
             message: "Use the @/ alias outside the unit. See docs/ARCH.md.",
           },
         ],
@@ -51,6 +51,7 @@ const layerRules = LAYERS.map((layer, index) => ({
 export default defineConfig([
   globalIgnores([
     "dist",
+    "lab",
     "storybook-static",
     "showcase/dist",
     "coverage",
@@ -67,7 +68,8 @@ export default defineConfig([
       "no-restricted-syntax": [
         "error",
         {
-          selector: "JSXAttribute[name.name='dangerouslySetInnerHTML']",
+          selector:
+            ":matches(JSXAttribute[name.name='dangerouslySetInnerHTML'], Property[key.name='dangerouslySetInnerHTML'])",
           message: "Raw HTML is not allowed. See docs/SECURITY.md.",
         },
       ],

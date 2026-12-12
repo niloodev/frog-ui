@@ -1,0 +1,139 @@
+.frog-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: var(--frog-space-4);
+  min-width: 0;
+  padding: 1.25rem;
+  border: 1px solid var(--frog-border);
+  border-radius: var(--frog-radius-md);
+  background: var(--frog-panel-sheen), var(--frog-surface-card);
+  box-shadow: var(--frog-panel-edge);
+  color: var(--frog-text-body);
+  font-family: var(--frog-font-mono);
+  font-size: var(--frog-text-sm);
+}
+
+.frog-card--toned {
+  border-color: color-mix(in srgb, var(--frog-tone) 30%, var(--frog-border));
+  background:
+    radial-gradient(
+      110% 90% at 100% 0%,
+      color-mix(in srgb, var(--frog-tone) 17%, transparent),
+      transparent 62%
+    ),
+    var(--frog-surface-card);
+}
+
+.frog-card--interactive {
+  transition-property: transform, border-color, box-shadow;
+  transition-duration: var(--frog-dur-med);
+  transition-timing-function: var(--frog-ease-out);
+}
+
+.frog-card--interactive:hover,
+.frog-card--interactive:focus-within {
+  border-color: color-mix(
+    in srgb,
+    var(--frog-tone, var(--frog-accent)) 55%,
+    var(--frog-border)
+  );
+  box-shadow:
+    var(--frog-panel-edge),
+    var(--frog-shadow-md),
+    0 0 26px
+      color-mix(in srgb, var(--frog-tone, var(--frog-accent)) 14%, transparent);
+}
+
+.frog-card--lift:hover,
+.frog-card--lift:focus-within {
+  transform: translateY(calc(-1 * var(--frog-lift)));
+}
+
+.frog-card--slide::before {
+  position: absolute;
+  inset: 0 auto 0 0;
+  width: 2px;
+  background: linear-gradient(
+    var(--frog-tone, var(--frog-accent)),
+    transparent
+  );
+  opacity: 0;
+  transition: opacity var(--frog-dur-med);
+  content: "";
+}
+
+.frog-card--slide:hover {
+  transform: translateX(4px);
+}
+
+.frog-card--slide:hover::before {
+  opacity: 1;
+}
+
+a.frog-card {
+  text-decoration: none;
+}
+
+a.frog-card:focus-visible {
+  outline: var(--frog-focus-ring);
+  outline-offset: 2px;
+}
+
+.frog-card__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: var(--frog-space-3);
+}
+
+.frog-card__icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--frog-border-strong);
+  border-radius: var(--frog-radius-sm);
+  background: var(--frog-surface-sunken);
+  color: var(--frog-tone-text, var(--frog-accent-text));
+  font-size: var(--frog-text-md);
+}
+
+.frog-card__heading {
+  flex: 1 1 8.5rem;
+  min-width: 0;
+}
+
+.frog-card__title {
+  margin: 0;
+  color: var(--frog-text-strong);
+  font-family: var(--frog-font-pixel);
+  font-size: var(--frog-pixel-sm);
+  font-weight: 400;
+  line-height: 1;
+  overflow-wrap: break-word;
+}
+
+.frog-card__description {
+  margin: 0.375rem 0 0;
+  line-height: 1.5;
+}
+
+.frog-card__action {
+  flex: none;
+}
+
+.frog-card__body {
+  flex: 1;
+  min-width: 0;
+}
+
+.frog-card__footer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--frog-space-2);
+  padding-top: var(--frog-space-4);
+  border-top: 1px solid var(--frog-border);
+}

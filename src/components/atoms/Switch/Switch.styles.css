@@ -1,0 +1,112 @@
+.frog-switch {
+  display: inline-flex;
+  align-items: flex-start;
+  gap: var(--frog-space-3);
+  color: var(--frog-text-strong);
+  font-family: var(--frog-font-mono);
+  font-size: var(--frog-text-sm);
+  line-height: 1.5rem;
+  cursor: pointer;
+}
+
+.frog-switch--end {
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: space-between;
+}
+
+.frog-switch:has(:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.frog-switch__track {
+  position: relative;
+  flex: none;
+  width: 2.75rem;
+  height: 1.5rem;
+  border: 1px solid var(--frog-border-control);
+  border-radius: var(--frog-radius-md);
+  background: var(--frog-surface-sunken);
+  box-shadow: var(--frog-well-shade);
+  transition-property: background-color, border-color, box-shadow;
+  transition-duration: var(--frog-dur-med);
+}
+
+.frog-switch__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.frog-switch__knob {
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  display: grid;
+  place-items: center;
+  width: 1.125rem;
+  height: 1.125rem;
+  border: 1px solid var(--frog-border-control);
+  border-radius: var(--frog-radius-sm);
+  background: var(--frog-surface-well);
+  box-shadow:
+    var(--frog-key-light-soft),
+    0 2px 3px var(--frog-black);
+  pointer-events: none;
+  transition-property: transform, background-color, border-color;
+  transition-duration: var(--frog-dur-med);
+  transition-timing-function: var(--frog-ease-out);
+}
+
+.frog-switch__knob::before {
+  width: 0.25rem;
+  height: 0.5rem;
+  background: var(--frog-text-dim);
+  content: "";
+}
+
+.frog-switch__track:has(:checked) {
+  border-color: var(--frog-accent);
+  background: var(--frog-accent-deep);
+  box-shadow:
+    var(--frog-well-shade),
+    0 0 12px var(--frog-accent-glow);
+}
+
+.frog-switch__input:checked + .frog-switch__knob {
+  border-color: var(--frog-accent-bright);
+  background: var(--frog-accent);
+  transform: translateX(1.25rem);
+}
+
+.frog-switch__input:checked + .frog-switch__knob::before {
+  background: var(--frog-accent-on);
+}
+
+.frog-switch__track:has(:focus-visible) {
+  outline: var(--frog-focus-ring);
+  outline-offset: 2px;
+}
+
+.frog-switch__text {
+  min-width: 0;
+}
+
+.frog-switch__description {
+  display: block;
+  color: var(--frog-text-dim);
+  font-size: var(--frog-text-xs);
+  line-height: 1.45;
+}
+
+@media (pointer: coarse) {
+  .frog-switch__input {
+    inset: -0.625rem 0;
+    height: calc(100% + 1.25rem);
+  }
+}

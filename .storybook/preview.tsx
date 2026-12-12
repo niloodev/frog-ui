@@ -1,9 +1,9 @@
 import type { Preview } from "@storybook/react-vite";
-import { themes } from "storybook/theming";
 
 import "../src/styles/index.css";
 import "../src/styles/fonts.css";
 import "./preview.css";
+import { theme } from "./theme.ts";
 
 const ACCENTS = ["green", "azure", "amber", "cyan", "magenta"];
 
@@ -13,10 +13,18 @@ const preview: Preview = {
     layout: "padded",
     backgrounds: { disable: true },
     controls: { expanded: true, sort: "requiredFirst" },
-    docs: { theme: themes.dark },
+    docs: { theme: theme },
     a11y: { test: "error" },
     options: {
-      storySort: { order: ["Foundations", "Atoms", "Molecules", "Organisms"] },
+      storySort: {
+        order: [
+          "Kitchen sink",
+          "Foundations",
+          "Atoms",
+          "Molecules",
+          "Organisms",
+        ],
+      },
     },
   },
   globalTypes: {

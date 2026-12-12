@@ -1,0 +1,156 @@
+.frog-poster {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--frog-border);
+  border-radius: var(--frog-radius-md);
+  background: var(--frog-surface-card);
+  font-family: var(--frog-font-mono);
+}
+
+.frog-poster--interactive {
+  transition-property: transform, border-color, box-shadow;
+  transition-duration: var(--frog-dur-med);
+  transition-timing-function: var(--frog-ease-out);
+}
+
+.frog-poster--interactive:hover {
+  border-color: var(--frog-tone-dim);
+  box-shadow:
+    var(--frog-shadow-md),
+    0 0 26px color-mix(in srgb, var(--frog-tone) 16%, transparent);
+  transform: translateY(calc(-1 * var(--frog-lift)));
+}
+
+.frog-poster--interactive:has(.frog-poster__target:focus-visible) {
+  outline: var(--frog-focus-ring);
+  outline-offset: 2px;
+}
+
+.frog-poster__cover {
+  position: relative;
+  display: grid;
+  place-items: center;
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+  border-bottom: 1px solid var(--frog-border);
+  background:
+    var(--frog-scanlines),
+    linear-gradient(
+      180deg,
+      transparent 55%,
+      color-mix(in srgb, var(--frog-black) 72%, transparent)
+    ),
+    radial-gradient(
+      120% 100% at 50% 8%,
+      color-mix(in srgb, var(--frog-tone) 46%, var(--frog-surface-well)),
+      color-mix(in srgb, var(--frog-tone) 9%, var(--frog-surface-card)) 78%
+    );
+  container-type: inline-size;
+}
+
+.frog-poster__initials {
+  color: color-mix(in srgb, var(--frog-tone) 30%, var(--frog-text-strong));
+  font-family: var(--frog-font-pixel);
+  font-size: 46cqi;
+  line-height: 1;
+  text-shadow: 0 0 0.25em var(--frog-tone-glow);
+  user-select: none;
+}
+
+.frog-poster__art {
+  display: grid;
+  width: 68%;
+  filter: drop-shadow(0 0 1rem var(--frog-tone-glow));
+}
+
+.frog-poster__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  color: transparent;
+}
+
+.frog-poster__badge,
+.frog-poster__corner {
+  position: absolute;
+  top: 0.5rem;
+  z-index: 1;
+}
+
+.frog-poster__badge {
+  left: 0.5rem;
+  max-width: calc(100% - 3rem);
+}
+
+.frog-poster__corner {
+  right: 0.5rem;
+  display: grid;
+  place-items: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  border: 1px solid var(--frog-border-strong);
+  border-radius: var(--frog-radius-sm);
+  background: color-mix(in srgb, var(--frog-black) 78%, transparent);
+  color: var(--frog-tone-text);
+  font-size: var(--frog-text-xs);
+}
+
+.frog-poster__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.375rem;
+  padding: 0.8125rem 0.875rem 0.9375rem;
+}
+
+.frog-poster__title {
+  display: -webkit-box;
+  margin: 0;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--frog-text-strong);
+  font-family: var(--frog-font-pixel);
+  font-size: var(--frog-pixel-sm);
+  font-weight: 400;
+  line-height: 1;
+  overflow-wrap: break-word;
+}
+
+.frog-poster__target {
+  display: inline;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.frog-poster__target::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.frog-poster__subtitle {
+  overflow: hidden;
+  color: var(--frog-text-dim);
+  font-size: var(--frog-text-xs);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.frog-poster__footer {
+  margin-top: auto;
+  padding-top: 0.375rem;
+}

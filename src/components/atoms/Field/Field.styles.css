@@ -1,0 +1,46 @@
+.frog-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4375rem;
+  min-width: 0;
+  font-family: var(--frog-font-mono);
+}
+
+.frog-field__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--frog-space-3);
+}
+
+.frog-field__label {
+  color: var(--frog-text-body);
+  font-family: var(--frog-font-label);
+  font-size: var(--frog-label-md);
+  line-height: 1.4;
+  letter-spacing: var(--frog-tracking-caps);
+  text-transform: uppercase;
+}
+
+.frog-field__aside {
+  color: var(--frog-accent-text);
+  font-size: var(--frog-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.frog-field__message {
+  margin: 0;
+  color: var(--frog-text-dim);
+  font-size: var(--frog-text-xs);
+  line-height: 1.45;
+}
+
+.frog-field__message--error {
+  color: var(--frog-danger);
+}
+
+.frog-field__message--error::before {
+  margin-right: 0.5em;
+  font-weight: 800;
+  content: "!" / "";
+}

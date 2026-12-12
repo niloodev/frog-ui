@@ -17,6 +17,7 @@ const tokens = readTokens(
 const color = (name: string) => tokens(`--frog-${name}`);
 
 const SURFACES = [
+  "surface-sunken",
   "surface-app",
   "surface-card",
   "surface-raised",
@@ -35,7 +36,7 @@ describe("contrast (WCAG 2.2 AA)", () => {
 
   it.each(
     ACCENTS.flatMap((accent) =>
-      SURFACES.slice(0, 3).map((surface) => [accent, surface] as const),
+      SURFACES.slice(0, 4).map((surface) => [accent, surface] as const),
     ),
   )("%s as text on %s is at least 4.5:1", (accent, surface) => {
     expect(contrast(color(accent), color(surface))).toBeGreaterThanOrEqual(4.5);
@@ -56,7 +57,7 @@ describe("contrast (WCAG 2.2 AA)", () => {
     },
   );
 
-  it.each(SURFACES.slice(0, 3))(
+  it.each(SURFACES.slice(0, 4))(
     "control borders on %s are at least 3:1",
     (surface) => {
       expect(

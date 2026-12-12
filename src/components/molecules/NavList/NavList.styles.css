@@ -1,0 +1,103 @@
+.frog-nav {
+  display: flex;
+  flex-direction: column;
+  gap: var(--frog-space-4);
+  min-width: 0;
+  font-family: var(--frog-font-mono);
+}
+
+.frog-nav__label {
+  padding: 0 var(--frog-space-3) var(--frog-space-2);
+  color: var(--frog-text-dim);
+  font-family: var(--frog-font-label);
+  font-size: var(--frog-label-md);
+  letter-spacing: var(--frog-tracking-caps);
+  text-transform: uppercase;
+}
+
+.frog-nav__items {
+  display: grid;
+  gap: 0.1875rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.frog-nav__item {
+  display: flex;
+  align-items: center;
+  gap: 0.6875rem;
+  width: 100%;
+  min-height: 2.25rem;
+  margin: 0;
+  padding: 0 var(--frog-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--frog-radius-sm);
+  background: transparent;
+  color: var(--frog-text-body);
+  font: inherit;
+  font-size: var(--frog-text-sm);
+  text-align: left;
+  text-decoration: none;
+  cursor: pointer;
+  transition-property: background-color, color, padding;
+  transition-duration: var(--frog-dur-fast);
+  transition-timing-function: var(--frog-ease-out);
+}
+
+.frog-nav__item:hover {
+  padding-left: 0.9375rem;
+  background: var(--frog-surface-raised);
+  color: var(--frog-text-strong);
+}
+
+.frog-nav__item:focus-visible {
+  outline: var(--frog-focus-ring);
+  outline-offset: -2px;
+}
+
+.frog-nav__item[aria-current] {
+  padding-left: var(--frog-space-3);
+  border-color: var(--frog-accent-bright);
+  background: var(--frog-accent);
+  box-shadow:
+    var(--frog-key-light),
+    0 0 18px var(--frog-accent-glow);
+  color: var(--frog-accent-on);
+  font-weight: 700;
+}
+
+.frog-nav__item[aria-current]:focus-visible {
+  outline-offset: 2px;
+}
+
+.frog-nav__icon {
+  display: inline-flex;
+  flex: none;
+  color: var(--frog-tone-text, currentcolor);
+}
+
+.frog-nav__item[aria-current] .frog-nav__icon {
+  color: inherit;
+}
+
+.frog-nav__text {
+  flex: 1;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.frog-nav__count {
+  flex: none;
+  font-size: var(--frog-text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (forced-colors: active) {
+  .frog-nav__item[aria-current] {
+    border-color: highlight;
+    outline: 1px solid highlight;
+  }
+}

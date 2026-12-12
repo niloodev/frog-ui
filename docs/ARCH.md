@@ -5,7 +5,7 @@ Adaptação do guia do [bootstrap-architecture-atomic](https://github.com/nilood
 ## Camadas e regra de dependência
 
 ```text
-ENTRADA    showcase/, *.stories.tsx        usam o pacote como um consumidor
+ENTRADA    showcase/, lab/, *.stories.tsx  usam o pacote como um consumidor
 COMPONENTES src/components/organisms       regiões da tela
             src/components/molecules       composição com algum comportamento
             src/components/atoms           elemento simples
@@ -56,9 +56,9 @@ Medidos por `npm run size` no build de produção; o CI falha se passar.
 | Meta (gzip) | Alvo | Medido |
 |---|---|---|
 | Dependências em runtime | 0 | 0 |
-| Só o `Button` (JS) | 1 KB | 0,34 KB |
-| Todos os componentes (JS) | 45 KB | ver `npm run size` |
-| `styles.css` | 16 KB | ver `npm run size` |
+| Só o `Button` (JS) | 1,5 KB | 0,7 KB (etapa 1.6) |
+| Todos os componentes (JS) | 60 KB | 15,2 KB (etapa 1.6) |
+| `styles.css` | 32 KB | 13,7 KB (etapa 1.6) |
 
 ## Definition of Done
 
@@ -68,6 +68,7 @@ Medidos por `npm run size` no build de produção; o CI falha se passar.
 - [ ] Exportado em `src/index.ts` e listado em `docs/DOMAIN.md`
 - [ ] Docs, decisões e CHANGELOG no mesmo commit
 - [ ] `npm run check` e `npm run test:e2e` verdes
+- [ ] Mudança visual com nota mínima 9 do `design-critic`
 
 ## Tecnologias
 

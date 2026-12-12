@@ -1,0 +1,99 @@
+.frog-scroll-meter {
+  --frog-cell: 0.3125rem;
+  --frog-cells: linear-gradient(
+      var(--frog-black) calc(100% - 3px),
+      transparent 0
+    )
+    0 0 / 100% calc((100% + 3px) / var(--frog-segments));
+
+  position: fixed;
+  top: 50%;
+  left: 0.875rem;
+  z-index: 50;
+  display: none;
+  flex-direction: column;
+  gap: 0.5625rem;
+  align-items: center;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: opacity 0.45s ease;
+}
+
+.frog-scroll-meter[data-visible] {
+  opacity: 1;
+}
+
+.frog-scroll-meter__label {
+  color: var(--frog-text-dim);
+  font-family: var(--frog-font-label);
+  font-size: var(--frog-label-md);
+  letter-spacing: var(--frog-tracking-caps);
+  text-transform: uppercase;
+  transform: rotate(180deg);
+  writing-mode: vertical-rl;
+}
+
+.frog-scroll-meter__track {
+  padding: 0.4375rem 0.3125rem;
+  border: 1px solid var(--frog-border);
+  border-radius: var(--frog-radius-sm);
+  background: color-mix(in srgb, var(--frog-surface-card) 62%, transparent);
+  box-shadow: var(--frog-well-shade);
+}
+
+.frog-scroll-meter__cells {
+  position: relative;
+  width: 0.5rem;
+  height: calc(
+    var(--frog-segments) * var(--frog-cell) + (var(--frog-segments) - 1) * 3px
+  );
+}
+
+.frog-scroll-meter__cells::before,
+.frog-scroll-meter__fill {
+  position: absolute;
+  inset: 0;
+  mask: var(--frog-cells);
+}
+
+.frog-scroll-meter__light {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 0 3px var(--frog-accent-glow));
+}
+
+.frog-scroll-meter__cells::before {
+  background: var(--frog-text-faint);
+  content: "";
+}
+
+.frog-scroll-meter__fill {
+  background: linear-gradient(var(--frog-accent) 0 0) 0 0 / 100%
+    calc(var(--frog-lit) * ((100% + 3px) / var(--frog-segments))) no-repeat;
+}
+
+.frog-scroll-meter__value {
+  color: var(--frog-accent-text-bright);
+  font-family: var(--frog-font-pixel);
+  font-size: 1.25rem;
+  line-height: 1;
+  text-shadow: 0 0 8px var(--frog-accent-glow);
+}
+
+.frog-scroll-meter__unit {
+  margin-left: 0.0625rem;
+  color: var(--frog-text-dim);
+}
+
+@media (width >= 64rem) {
+  .frog-scroll-meter {
+    display: flex;
+  }
+}
+
+.frog-scroll-meter--inside {
+  position: absolute;
+  z-index: 1;
+  display: flex;
+}

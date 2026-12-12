@@ -26,4 +26,4 @@ Copie a forma de `src/components/atoms/Button`.
 
 `CHANGELOG.md`, e `docs/DESIGN.md` se nasceu token ou receita.
 
-Próximo passo: skill `verify`.
+Próximo passo: skill `verify` e, no fim da leva, `design-review`.

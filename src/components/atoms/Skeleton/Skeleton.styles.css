@@ -1,0 +1,66 @@
+.frog-skeleton {
+  position: relative;
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: var(--frog-radius-sm);
+  background-color: var(--frog-surface-well);
+  background-image: var(--frog-scanlines);
+}
+
+.frog-skeleton--text {
+  height: 0.8em;
+  margin-block: 0.4em;
+}
+
+.frog-skeleton--block {
+  height: 6rem;
+}
+
+.frog-skeleton::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent,
+    color-mix(in srgb, var(--frog-accent) 14%, transparent) 96%,
+    color-mix(in srgb, var(--frog-accent) 55%, transparent)
+  );
+  transform: translateY(-101%);
+  content: "";
+}
+
+.frog-skeleton--text::after {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in srgb, var(--frog-accent) 22%, transparent) 94%,
+    color-mix(in srgb, var(--frog-accent) 55%, transparent)
+  );
+  transform: translateX(-101%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frog-skeleton::after {
+    animation: frog-skeleton-down 2.2s var(--frog-ease-in-out) infinite;
+  }
+
+  .frog-skeleton--text::after {
+    animation-name: frog-skeleton-across;
+  }
+}
+
+@keyframes frog-skeleton-down {
+  70%,
+  100% {
+    transform: translateY(101%);
+  }
+}
+
+@keyframes frog-skeleton-across {
+  70%,
+  100% {
+    transform: translateX(101%);
+  }
+}

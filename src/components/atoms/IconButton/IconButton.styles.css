@@ -1,0 +1,126 @@
+.frog-icon-button {
+  --frog-icon-button-edge: transparent;
+
+  position: relative;
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: var(--frog-control-md);
+  height: var(--frog-control-md);
+  margin: 0;
+  padding: 0;
+  border: 1px solid var(--frog-icon-button-edge);
+  border-radius: var(--frog-radius-sm);
+  background: transparent;
+  color: var(--frog-text-body);
+  font-size: var(--frog-text-md);
+  line-height: 0;
+  cursor: pointer;
+  transition-property:
+    background-color, border-color, color, box-shadow, transform;
+  transition-duration: var(--frog-dur-fast);
+  transition-timing-function: var(--frog-ease-out);
+}
+
+.frog-icon-button:where(:not(:disabled)):hover {
+  background: var(--frog-surface-well);
+  color: var(--frog-text-strong);
+}
+
+.frog-icon-button:where(:not(:disabled)):active {
+  transform: translateY(1px);
+}
+
+.frog-icon-button:focus-visible {
+  outline: var(--frog-focus-ring);
+  outline-offset: 2px;
+}
+
+.frog-icon-button--outline,
+.frog-icon-button--solid {
+  margin-bottom: var(--frog-key-depth);
+}
+
+.frog-icon-button--outline {
+  --frog-icon-button-edge: var(--frog-border-strong);
+
+  background: var(--frog-surface-raised);
+  box-shadow:
+    var(--frog-key-light-soft),
+    0 var(--frog-key-depth) 0 var(--frog-black);
+}
+
+.frog-icon-button--outline:where(:not(:disabled)):hover {
+  --frog-icon-button-edge: var(--frog-border-control);
+}
+
+.frog-icon-button--outline:where(:not(:disabled)):active {
+  box-shadow:
+    var(--frog-key-light-soft),
+    0 min(1px, var(--frog-key-depth)) 0 var(--frog-black);
+  transform: translateY(2px);
+}
+
+.frog-icon-button--solid {
+  --frog-icon-button-edge: var(--frog-accent-bright);
+
+  background: var(--frog-accent);
+  box-shadow:
+    var(--frog-key-light),
+    0 var(--frog-key-depth) 0 var(--frog-accent-base);
+  color: var(--frog-accent-on);
+}
+
+.frog-icon-button--solid:where(:not(:disabled)):hover {
+  background: var(--frog-accent-bright);
+  color: var(--frog-accent-on);
+}
+
+.frog-icon-button--solid:where(:not(:disabled)):active {
+  box-shadow:
+    var(--frog-key-light),
+    0 min(1px, var(--frog-key-depth)) 0 var(--frog-accent-base);
+  transform: translateY(2px);
+}
+
+.frog-icon-button[aria-pressed="true"] {
+  --frog-icon-button-edge: var(--frog-accent-dim);
+
+  background: var(--frog-accent-deep);
+  box-shadow: var(--frog-well-shade);
+  color: var(--frog-accent-text);
+}
+
+.frog-icon-button[aria-pressed="true"] > svg {
+  filter: drop-shadow(0 0 5px var(--frog-accent-glow));
+}
+
+.frog-icon-button:disabled {
+  box-shadow: none;
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.frog-icon-button--sm {
+  width: var(--frog-control-sm);
+  height: var(--frog-control-sm);
+  font-size: var(--frog-text-xs);
+}
+
+.frog-icon-button--lg {
+  width: var(--frog-control-lg);
+  height: var(--frog-control-lg);
+  font-size: var(--frog-text-lg);
+}
+
+@media (pointer: coarse) {
+  .frog-icon-button::after {
+    position: absolute;
+    inset: 50%;
+    width: max(100%, 2.75rem);
+    height: max(100%, 2.75rem);
+    transform: translate(-50%, -50%);
+    content: "";
+  }
+}

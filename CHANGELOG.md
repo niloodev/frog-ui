@@ -7,4 +7,11 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 ### Added
 
 - Design tokens with five accents, a custom accent and an optional Tailwind v4 theme.
-- `Button`, which also renders as a link.
+- Base components: `Alert`, `Avatar`, `AvatarGroup`, `Badge`, `Button`, `ButtonGroup`, `Code`, `Divider`, `FrogMark`, `Heading`, `Icon` (with 39 glyphs), `IconButton`, `Kbd`, `Link`, `ProgressBar`, `Rating`, `Scanlines`, `Skeleton`, `Spinner`, `Stack`, `StatusDot`, `Tag`, `Text`, `TypingText` and `VisuallyHidden`.
+- Form controls: `Checkbox`, `Field`, `Input`, `SearchField`, `SegmentedControl`, `Select`, `Slider` and `Switch`.
+- Structure and content: `Card`, `CodeBlock`, `FeaturedCard`, `GridBackground`, `Logo`, `NavList`, `PosterCard`, `SectionHead`, `StatTile`, `Tabs`, `Terminal` and `Window`.
+- Motion and page pieces: `BootLog`, `CountUp`, `InfoRow`, `List`, `Reveal`, `ScrollMeter`, `Timeline` (with `TimelineItem`), `Topbar` and `WindowDots`.
+- Flat material with `data-material="flat"`, and any color as a tone with `--frog-tone`.
+- `accent-text` and `tone-text` tokens, which keep text readable when a custom color is too dark.
+- `art` on `PosterCard` and `FeaturedCard`, for a drawing in place of the initials.
+- `useInView` and `useClipboard` hooks.

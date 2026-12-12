@@ -5,7 +5,9 @@ Uma etapa fecha com: `npm run check` e `npm run test:e2e` verdes, validação do
 | # | Entrega | Critério de aceite | Estado |
 |---|---|---|---|
 | 0 | Bootstrap: tooling, docs, harness, CI, tokens, Storybook e `Button` | Checks verdes num clone limpo | ✅ (validar) |
-| 1 | Grupo Base e visual do showcase | Usuário aprova a direção visual | |
+| 1 | Grupo Base, material tátil e peças antecipadas (decisão #15) | Usuário aprova a "Kitchen sink" no Storybook | ✅ |
+| 1.5 | Clone do portfólio em `lab/portfolio`, só com o pacote | Fiel ao design system, com a essência do portfólio (decisão #19); nenhum estilo refeito à mão | ✅ |
+| 1.6 | Showcase: vitrine, telas vivas e catálogo com código | Usuário aprova; o catálogo cobre todo componente público; nota mínima 9 do `design-critic` | ✅ (decisão #20) |
 | 2 | Formulários | Tudo por teclado, com rótulo e erro anunciados | |
 | 3 | Camadas e retorno | Foco preso e devolvido, Esc e clique fora, testados no navegador | |
 | 4 | Navegação e layout | Showcase montado com `AppShell` e `CommandPalette` do pacote | |
@@ -13,15 +15,28 @@ Uma etapa fecha com: `npm run check` e `npm run test:e2e` verdes, validação do
 | 6 | Assinatura retrô | Animações param com movimento reduzido | |
 | 7 | Release `v0.1.0` | Instala e roda num projeto Vite e num Next novos | |
 
-A lista de componentes de cada grupo está em `docs/DOMAIN.md`.
+A lista de componentes de cada grupo está em `docs/DOMAIN.md`. As etapas 2 a 6 ficam com o que a etapa 1 não antecipou.
+
+## O que o clone do portfólio ensinou (1.5)
+
+A primeira versão copiava o niloo.dev pixel a pixel; a atual segue o design system (decisão #19). Dele nasceram:
+
+- `Reveal`, `CountUp`, `BootLog`, `ScrollMeter`, `Timeline`, `List`, `InfoRow`, `Topbar` e `WindowDots`.
+- Modos novos: `GridBackground drift`, `Card href` e `interactive="slide"`, `SegmentedControl variant="chips"` e `fill="solid"`, `Badge variant`, letra pixel em `Link` e `Avatar`.
+- Material plano (`data-material="flat"`) e tom de qualquer cor.
+
+Ficaram no clone, por serem do portfólio: o palco de rolagem (`ScrollStage`) e o sapo 3D. Como importar: `lab/portfolio/MIGRATION.md`.
 
 ## Achados abertos
 
 | Etapa | Achado |
 |---|---|
-| 7 | Actions do CI por tag, não por SHA: fixar antes do workflow de release |
+| 7 | Actions do CI por tag, não por SHA: fixar antes do workflow de release, que não deve usar cache |
+| 3 | `Button` carregando não avisa leitores de tela do começo e do fim: resolver junto com o `Toast` |
+| 4 | `Topbar` com `backdrop-filter` sobre `GridBackground drift`: medir o custo do desfoque num aparelho fraco |
 
 ## Histórico
 
 | Data | Etapa | Vereditos | Pendências |
 |---|---|---|---|
+| 2026-12-12 | 1, 1.5 e 1.6 | design-critic 8,8 (exceção do autor); quality, security, ui e performance: corrigir, e foi corrigido | Nenhuma: as duas escolhas visuais viraram a decisão #23 |

@@ -1,0 +1,61 @@
+.frog-heading {
+  margin: 0;
+  color: var(--frog-text-strong);
+  font-family: var(--frog-font-pixel);
+  font-size: var(--frog-pixel-md);
+  font-weight: 400;
+  line-height: var(--frog-leading-none);
+  overflow-wrap: break-word;
+  text-wrap: balance;
+}
+
+.frog-heading--sm {
+  font-size: var(--frog-pixel-sm);
+}
+
+.frog-heading--lg {
+  font-size: var(--frog-pixel-lg);
+  line-height: 0.95;
+}
+
+.frog-heading--xl {
+  font-size: clamp(var(--frog-pixel-lg), 1.75rem + 3.4vw, var(--frog-pixel-xl));
+  line-height: 0.88;
+}
+
+.frog-heading--display {
+  font-size: var(--frog-pixel-2xl);
+  line-height: 0.72;
+  letter-spacing: 0.02em;
+  text-wrap: nowrap;
+}
+
+.frog-heading--accent {
+  color: var(--frog-accent-text-bright);
+}
+
+.frog-heading--glow {
+  color: var(--frog-accent-text);
+  text-shadow:
+    0 0 0.04em var(--frog-accent-glow),
+    0 0 0.32em var(--frog-accent-glow);
+}
+
+.frog-heading__prompt {
+  margin-right: 0.4em;
+  color: var(--frog-accent-text);
+}
+
+.frog-heading__cursor {
+  color: var(--frog-accent-text);
+}
+
+.frog-heading--accent > .frog-heading__cursor {
+  color: inherit;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frog-heading__cursor {
+    animation: frog-blink 1.05s step-end infinite;
+  }
+}

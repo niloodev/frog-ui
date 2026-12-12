@@ -1,0 +1,21 @@
+.frog-scanlines {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  background: var(--frog-scanlines);
+  pointer-events: none;
+}
+
+.frog-scanlines--fixed {
+  position: fixed;
+  z-index: 60;
+}
+
+.frog-scanlines--vignette::after {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: var(--frog-vignette);
+  content: "";
+}

@@ -10,13 +10,11 @@ export default defineConfig({
     {
       command:
         "npx vite preview --port 6106 --strictPort --outDir storybook-static",
-      url: "http://localhost:6106/index.json",
-      reuseExistingServer: !process.env.CI,
+      wait: { stdout: /Local:/ },
     },
     {
       command: "npx vite preview showcase --port 5181 --strictPort",
-      url: "http://localhost:5181",
-      reuseExistingServer: !process.env.CI,
+      wait: { stdout: /Local:/ },
     },
   ],
 });

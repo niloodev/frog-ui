@@ -32,11 +32,13 @@ npm run build:storybook && npm run build:showcase && npm run test:e2e   # axe e 
 npm run format           # Prettier
 ```
 
+`lab/` fica fora do git: ali ficam sites reais refeitos com o pacote (hoje, o portfólio do autor). O que precisar ser refeito à mão lá é peça que falta aqui.
+
 ## Fluxo por etapa
 
 1. Pegue a etapa em `docs/ROADMAP.md` e crie a branch `stage-N-nome` (fora do roadmap: `feat/`, `fix/`, `docs/`, `chore/`).
 2. Skill `new-component` para cada unidade.
-3. Skill `verify`. Depois **pare e peça a validação do usuário no Storybook e no showcase**. Nenhum revisor roda antes do ok.
+3. Skill `verify` e, se algo mudou na tela, skill `design-review`: o `design-critic` dá nota, e a mínima é **9**. Depois **pare e peça a validação do usuário no Storybook e no showcase**. Os outros revisores só rodam depois do ok.
 4. Com o ok, comando `/close-stage`: revisores em paralelo, correções, registro nas docs e commit.
 5. Skill `pr-review` na branch inteira antes de cada push. Push, PR, tag e publicação só quando o usuário pedir; o merge é dele.
 

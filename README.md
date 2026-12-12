@@ -90,7 +90,7 @@ Dependencies flow one way, and ESLint enforces it. Full guide in [`docs/ARCH.md`
 
 **made by niloodev | Ezequiel Nilo**
 
-Distributed under the **MIT** license. See [`LICENSE`](./LICENSE) for more details. VT323 and Geist Mono are distributed under the SIL Open Font License.
+Distributed under the **MIT** license. See [`LICENSE`](./LICENSE) for more details. VT323, JetBrains Mono and Silkscreen are distributed under the SIL Open Font License.
 
 **ANY TIPS OR FEEDBACK IS HIGHLY APPRECIATED! 🐸**
 

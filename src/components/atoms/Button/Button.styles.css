@@ -1,18 +1,27 @@
 .frog-button {
+  --frog-button-face: var(--frog-surface-raised);
+  --frog-button-edge: var(--frog-border-strong);
+  --frog-button-base: var(--frog-black);
+  --frog-button-light: var(--frog-key-light-soft);
+
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: var(--frog-space-2);
   min-height: var(--frog-control-md);
-  margin: 0;
+  margin: 0 0 var(--frog-key-depth);
   padding: 0 var(--frog-space-4);
-  border: 1px solid transparent;
+  border: 1px solid var(--frog-button-edge);
   border-radius: var(--frog-radius-sm);
-  background: transparent;
+  background: var(--frog-button-face);
+  box-shadow:
+    var(--frog-button-light),
+    0 var(--frog-key-depth) 0 var(--frog-button-base);
   color: var(--frog-text-strong);
   font-family: var(--frog-font-mono);
-  font-size: var(--frog-text-md);
-  font-weight: 500;
+  font-size: var(--frog-text-sm);
+  font-weight: 700;
   line-height: var(--frog-leading-snug);
   letter-spacing: var(--frog-tracking-wide);
   text-decoration: none;
@@ -25,71 +34,175 @@
   transition-timing-function: var(--frog-ease-out);
 }
 
-.frog-button:active {
-  transform: translateY(1px);
+.frog-button:where(:not(:disabled, [aria-busy="true"])):hover {
+  --frog-button-face: var(--frog-surface-well);
+  --frog-button-edge: var(--frog-border-control);
+}
+
+.frog-button:where(:not(:disabled, [aria-busy="true"])):active {
+  box-shadow:
+    var(--frog-button-light),
+    0 min(1px, var(--frog-key-depth)) 0 var(--frog-button-base);
+  transform: translateY(2px);
 }
 
 .frog-button:focus-visible {
-  outline: 2px solid transparent;
-  box-shadow: var(--frog-focus-ring);
-}
-
-.frog-button:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  transform: none;
+  outline: var(--frog-focus-ring);
+  outline-offset: 3px;
 }
 
 .frog-button--primary {
-  background: var(--frog-accent);
+  --frog-button-face: var(--frog-accent);
+  --frog-button-edge: var(--frog-accent-bright);
+  --frog-button-base: var(--frog-accent-base);
+  --frog-button-light: var(--frog-key-light);
+
   color: var(--frog-accent-on);
 }
 
-.frog-button--primary:hover:not(:disabled, :focus-visible) {
-  background: var(--frog-accent-bright);
-  box-shadow: 0 0 12px var(--frog-accent-glow);
+.frog-button--primary:where(:not(:disabled, [aria-busy="true"])):hover {
+  --frog-button-face: var(--frog-accent-bright);
+  --frog-button-edge: var(--frog-accent-bright);
+
+  box-shadow:
+    var(--frog-button-light),
+    0 var(--frog-key-depth) 0 var(--frog-button-base),
+    0 4px 24px var(--frog-accent-glow);
 }
 
-.frog-button--secondary {
-  border-color: var(--frog-border-strong);
-  background: var(--frog-surface-raised);
+.frog-button--primary:where(:not(:disabled, [aria-busy="true"])):active {
+  box-shadow:
+    var(--frog-button-light),
+    0 min(1px, var(--frog-key-depth)) 0 var(--frog-button-base),
+    0 4px 24px var(--frog-accent-glow);
 }
 
-.frog-button--secondary:hover:not(:disabled) {
-  border-color: var(--frog-border-control);
-  background: var(--frog-surface-well);
+.frog-button--outline {
+  --frog-button-face: var(--frog-accent-deep);
+  --frog-button-edge: var(--frog-accent-dim);
+  --frog-button-base: color-mix(
+    in srgb,
+    var(--frog-accent-base) 55%,
+    var(--frog-black)
+  );
+
+  color: var(--frog-accent-text-bright);
 }
 
-.frog-button--ghost {
+.frog-button--outline:where(:not(:disabled, [aria-busy="true"])):hover {
+  --frog-button-face: color-mix(
+    in srgb,
+    var(--frog-accent) 28%,
+    var(--frog-black)
+  );
+  --frog-button-edge: var(--frog-accent);
+}
+
+.frog-button--danger {
+  --frog-button-face: color-mix(
+    in srgb,
+    var(--frog-danger) 14%,
+    var(--frog-black)
+  );
+  --frog-button-edge: color-mix(
+    in srgb,
+    var(--frog-danger) 55%,
+    var(--frog-black)
+  );
+  --frog-button-base: color-mix(
+    in srgb,
+    var(--frog-danger) 24%,
+    var(--frog-black)
+  );
+
+  color: var(--frog-danger);
+}
+
+.frog-button--danger:where(:not(:disabled, [aria-busy="true"])):hover {
+  --frog-button-face: color-mix(
+    in srgb,
+    var(--frog-danger) 22%,
+    var(--frog-black)
+  );
+  --frog-button-edge: var(--frog-danger);
+}
+
+.frog-button--ghost,
+.frog-button--ghost:where(:not(:disabled, [aria-busy="true"])):active {
+  border-color: transparent;
+  background: transparent;
+  box-shadow: none;
   color: var(--frog-text-body);
 }
 
-.frog-button--ghost:hover:not(:disabled) {
+.frog-button--ghost:where(:not(:disabled, [aria-busy="true"])):hover {
   background: var(--frog-surface-raised);
   color: var(--frog-text-strong);
 }
 
-.frog-button--danger {
-  border-color: color-mix(in srgb, var(--frog-danger) 46%, transparent);
-  color: var(--frog-danger);
+.frog-button:disabled {
+  box-shadow: none;
+  opacity: 0.5;
+  filter: saturate(0.35);
+  cursor: not-allowed;
+  transform: none;
 }
 
-.frog-button--danger:hover:not(:disabled) {
-  border-color: var(--frog-danger);
-  background: color-mix(in srgb, var(--frog-danger) 12%, transparent);
+.frog-button[aria-busy="true"] {
+  box-shadow:
+    var(--frog-button-light),
+    0 var(--frog-key-depth) 0 var(--frog-button-base);
+  background-image: repeating-linear-gradient(
+    -45deg,
+    transparent 0 8px,
+    color-mix(in srgb, var(--frog-black) 14%, transparent) 8px 16px
+  );
+  background-size: 22.63px 22.63px;
+  opacity: 1;
+  filter: none;
+  cursor: progress;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frog-button[aria-busy="true"] {
+    animation: frog-button-busy 0.9s linear infinite;
+  }
+}
+
+@keyframes frog-button-busy {
+  to {
+    background-position: 22.63px 0;
+  }
 }
 
 .frog-button--sm {
   gap: 0.375rem;
   min-height: var(--frog-control-sm);
   padding: 0 var(--frog-space-3);
-  font-size: var(--frog-text-sm);
+  font-size: var(--frog-text-xs);
 }
 
 .frog-button--lg {
   min-height: var(--frog-control-lg);
-  padding: 0 1.25rem;
-  font-size: var(--frog-text-lg);
+  padding: 0 1.375rem;
+  font-size: var(--frog-text-md);
+}
+
+.frog-button--pixel {
+  font-family: var(--frog-font-label);
+  font-size: var(--frog-label-md);
+  font-weight: 400;
+  letter-spacing: var(--frog-tracking-caps);
+  text-transform: uppercase;
+}
+
+.frog-button--pixel.frog-button--sm {
+  font-size: var(--frog-label-sm);
+}
+
+.frog-button--pixel.frog-button--lg {
+  font-size: var(--frog-label-lg);
+  letter-spacing: 0.02em;
 }
 
 .frog-button--block {
@@ -104,4 +217,17 @@
 .frog-button__icon > svg {
   width: 1.2em;
   height: 1.2em;
+}
+
+.frog-button--pixel .frog-button__icon > svg {
+  width: 1.4em;
+  height: 1.4em;
+}
+
+@media (pointer: coarse) {
+  .frog-button--sm::after {
+    position: absolute;
+    inset: -0.4375rem 0;
+    content: "";
+  }
 }

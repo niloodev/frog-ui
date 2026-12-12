@@ -1,0 +1,50 @@
+.frog-link {
+  padding-bottom: 0.1em;
+  border-radius: 0;
+  background:
+    linear-gradient(currentcolor 0 0) 0 100% / 0 1px no-repeat,
+    linear-gradient(color-mix(in srgb, currentcolor 38%, transparent) 0 0) 0
+      100% / 100% 1px no-repeat;
+  color: var(--frog-link);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: background-size var(--frog-dur-med) var(--frog-ease-out);
+}
+
+.frog-link:hover {
+  background-size:
+    100% 1px,
+    100% 1px;
+}
+
+.frog-link:focus-visible {
+  border-radius: var(--frog-radius-sm);
+  outline: var(--frog-focus-ring);
+  outline-offset: 2px;
+}
+
+.frog-link--quiet {
+  background-image: linear-gradient(currentcolor 0 0), none;
+  color: inherit;
+}
+
+.frog-link--quiet:hover {
+  color: var(--frog-accent-text);
+}
+
+.frog-link__end {
+  white-space: nowrap;
+}
+
+.frog-link__icon {
+  margin-left: 0.35em;
+  vertical-align: -0.05em;
+}
+
+.frog-link--pixel {
+  padding-block: 0.25rem;
+  font-family: var(--frog-font-label);
+  font-size: var(--frog-label-md);
+  letter-spacing: var(--frog-tracking-caps);
+  text-transform: uppercase;
+}

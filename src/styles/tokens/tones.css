@@ -34,6 +34,10 @@
 }
 
 [class*="frog-tone-"] {
+  --frog-tone-floor: 0.66;
+  --frog-tone-text: oklch(
+    from var(--frog-tone) max(l, var(--frog-tone-floor)) c h
+  );
   --frog-tone-dim: color-mix(
     in srgb,
     var(--frog-tone) 46%,
@@ -44,5 +48,12 @@
     var(--frog-tone) 12%,
     var(--frog-surface-card)
   );
-  --frog-tone-glow: color-mix(in srgb, var(--frog-tone) 28%, transparent);
+  --frog-tone-glow: color-mix(in srgb, var(--frog-tone) 45%, transparent);
+  --frog-led:
+    0 0 0 2px color-mix(in srgb, var(--frog-tone) 18%, transparent),
+    0 0 8px var(--frog-tone-glow);
+}
+
+.frog-tone-accent[class] {
+  --frog-tone-floor: var(--frog-accent-floor, 0.66);
 }

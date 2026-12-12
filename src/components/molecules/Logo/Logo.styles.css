@@ -1,0 +1,45 @@
+.frog-logo {
+  --frog-logo-size: 2.25rem;
+
+  display: inline-flex;
+  align-items: center;
+  gap: calc(var(--frog-logo-size) * 0.34);
+  color: var(--frog-text-strong);
+  line-height: 1;
+}
+
+.frog-logo--sm {
+  --frog-logo-size: 1.625rem;
+}
+
+.frog-logo--lg {
+  --frog-logo-size: 4rem;
+}
+
+.frog-logo__tile {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--frog-logo-size);
+  height: var(--frog-logo-size);
+  padding: calc(var(--frog-logo-size) * 0.16);
+  border: 1px solid var(--frog-border-strong);
+  border-radius: var(--frog-radius-md);
+  background: var(--frog-panel-sheen), var(--frog-surface-raised);
+  box-shadow: var(--frog-panel-edge);
+}
+
+.frog-logo__tile > svg {
+  filter: drop-shadow(0 0 5px var(--frog-accent-glow));
+}
+
+.frog-logo__name {
+  font-family: var(--frog-font-label);
+  font-size: calc(var(--frog-logo-size) * 0.46);
+  letter-spacing: var(--frog-tracking-caps);
+  white-space: nowrap;
+}
+
+.frog-logo__cursor {
+  color: var(--frog-accent-text);
+}

@@ -1,0 +1,131 @@
+.frog-segmented {
+  display: inline-flex;
+  flex-wrap: wrap;
+  gap: 0.1875rem;
+  min-width: 0;
+  max-width: 100%;
+  margin: 0;
+  padding: 0.1875rem;
+  border: 1px solid var(--frog-border-strong);
+  border-radius: var(--frog-radius-md);
+  background: var(--frog-surface-sunken);
+  box-shadow: var(--frog-well-shade);
+}
+
+.frog-segmented--block {
+  display: flex;
+  width: 100%;
+}
+
+.frog-segmented__item {
+  position: relative;
+  display: inline-flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4375rem;
+  min-width: max-content;
+  min-height: 1.875rem;
+  padding: 0 var(--frog-space-3);
+  border: 1px solid transparent;
+  border-radius: var(--frog-radius-sm);
+  color: var(--frog-text-body);
+  font-family: var(--frog-font-label);
+  font-size: var(--frog-label-md);
+  line-height: 1;
+  letter-spacing: var(--frog-tracking-caps);
+  text-transform: uppercase;
+  white-space: nowrap;
+  cursor: pointer;
+  transition-property: background-color, border-color, color, box-shadow;
+  transition-duration: var(--frog-dur-med);
+}
+
+.frog-segmented--sm .frog-segmented__item {
+  min-height: 1.5rem;
+  padding: 0 0.5rem;
+  font-size: var(--frog-label-sm);
+}
+
+.frog-segmented__item:hover {
+  color: var(--frog-text-strong);
+}
+
+.frog-segmented__item:has(:checked) {
+  border-color: var(--frog-accent-dim);
+  background: var(--frog-accent-deep);
+  box-shadow:
+    var(--frog-key-light-soft),
+    0 0 14px var(--frog-accent-glow);
+  color: var(--frog-accent-text);
+}
+
+.frog-segmented--solid .frog-segmented__item:has(:checked) {
+  border-color: var(--frog-accent-bright);
+  background: var(--frog-accent);
+  color: var(--frog-accent-on);
+}
+
+.frog-segmented--chips {
+  flex-wrap: wrap;
+  gap: var(--frog-space-2);
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.frog-segmented--chips .frog-segmented__item {
+  flex: 0 1 auto;
+}
+
+.frog-segmented--chips.frog-segmented--sm .frog-segmented__item {
+  min-height: 1.59375rem;
+  padding: 0 0.625rem;
+}
+
+.frog-segmented--chips .frog-segmented__item:not(:has(:checked)) {
+  border-color: var(--frog-border);
+  background: var(--frog-surface-card);
+}
+
+.frog-segmented__item:has(:focus-visible) {
+  outline: var(--frog-focus-ring);
+  outline-offset: 1px;
+}
+
+.frog-segmented__item:has(:disabled) {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.frog-segmented__input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.frog-segmented__icon {
+  display: inline-flex;
+  font-size: var(--frog-text-sm);
+}
+
+@media (pointer: coarse) {
+  .frog-segmented__input {
+    inset: -0.5rem 0;
+    height: calc(100% + 1rem);
+  }
+}
+
+@media (forced-colors: active) {
+  .frog-segmented__item:has(:checked) {
+    border-color: highlight;
+    forced-color-adjust: none;
+    background: highlight;
+    color: highlighttext;
+  }
+}

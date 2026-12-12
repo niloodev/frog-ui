@@ -1,0 +1,49 @@
+.frog-stack {
+  display: flex;
+  gap: var(--frog-stack-gap);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.frog-stack--column {
+  flex-direction: column;
+}
+
+.frog-stack--row {
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.frog-stack--align-start {
+  align-items: flex-start;
+}
+
+.frog-stack--align-center {
+  align-items: center;
+}
+
+.frog-stack--align-end {
+  align-items: flex-end;
+}
+
+.frog-stack--align-stretch {
+  align-items: stretch;
+}
+
+.frog-stack--align-baseline {
+  align-items: baseline;
+}
+
+.frog-stack--justify-center {
+  justify-content: center;
+}
+
+.frog-stack--justify-end {
+  justify-content: flex-end;
+}
+
+.frog-stack--justify-between {
+  justify-content: space-between;
+}

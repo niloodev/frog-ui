@@ -14,3 +14,45 @@ body.sb-show-main {
 .docs-story .frog-story {
   padding: 24px;
 }
+
+.sb-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  align-items: center;
+}
+
+.sb-stack {
+  display: grid;
+  gap: 16px;
+  max-width: 420px;
+}
+
+.sb-narrow {
+  max-width: 220px;
+}
+
+.sb-swatches {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 16px;
+}
+
+.sb-swatch {
+  display: grid;
+  gap: 8px;
+}
+
+.sb-swatch-color {
+  height: 64px;
+  border: 1px solid var(--frog-border-strong);
+  border-radius: var(--frog-radius-sm);
+}
+
+.sb-glyph {
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  padding: 16px 8px;
+  text-align: center;
+}

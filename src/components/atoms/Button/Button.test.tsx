@@ -29,6 +29,20 @@ describe("Button", () => {
     expect(onClick).toHaveBeenCalledTimes(1);
   });
 
+  it("blocks clicks while loading and keeps its name", async () => {
+    const onClick = vi.fn();
+    render(
+      <Button onClick={onClick} loading>
+        Save
+      </Button>,
+    );
+
+    await userEvent.click(screen.getByRole("button", { name: "Save" }));
+
+    expect(screen.getByRole("button")).toHaveAttribute("aria-busy", "true");
+    expect(onClick).not.toHaveBeenCalled();
+  });
+
   it("renders a link when it has an href", () => {
     render(<Button href="/docs">Docs</Button>);
 
@@ -53,5 +67,23 @@ describe("Button", () => {
     );
 
     expect(ref.current).toHaveClass("frog-button", "mine");
+  });
+
+  it("keeps the focus and does not submit while loading", async () => {
+    const onSubmit = vi.fn((event: SubmitEvent) => event.preventDefault());
+    const form = (loading: boolean) => (
+      <form onSubmit={(event) => onSubmit(event.nativeEvent as SubmitEvent)}>
+        <Button type="submit" loading={loading}>
+          Save
+        </Button>
+      </form>
+    );
+    const { rerender } = render(form(false));
+    await userEvent.click(screen.getByRole("button"));
+    rerender(form(true));
+
+    expect(screen.getByRole("button")).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    expect(onSubmit).toHaveBeenCalledTimes(1);
   });
 });

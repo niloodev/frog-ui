@@ -16,4 +16,6 @@ Confira também: comportamento novo tem teste, componente público tem story e e
 
 Relate em tabela `Passo | Resultado (ok, falhou, não rodou) | Nota`, com o tamanho medido contra o orçamento.
 
+Mudança visual: skill `design-review` até a nota mínima 9, antes de mostrar.
+
 Tudo verde: dê ao usuário uma lista curta do que olhar no Storybook e no showcase. **Pare e espere o ok** antes de `/close-stage`.

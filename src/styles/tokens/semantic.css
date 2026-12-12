@@ -1,4 +1,5 @@
 :root {
+  --frog-surface-sunken: var(--frog-gray-975);
   --frog-surface-app: var(--frog-gray-950);
   --frog-surface-card: var(--frog-gray-900);
   --frog-surface-raised: var(--frog-gray-850);

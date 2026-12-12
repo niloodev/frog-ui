@@ -10,36 +10,51 @@ Camadas: paleta > semântico > destaque e tons > componente. Componente nunca us
 
 | Uso | Tokens `--frog-*` |
 |---|---|
-| Superfícies, da base ao poço | `surface-app`, `surface-card`, `surface-raised`, `surface-well` |
+| Superfícies | `surface-sunken` (onde se digita), `surface-app`, `surface-card`, `surface-raised`, `surface-well` |
 | Texto | `text-strong`, `text-body`, `text-dim`. `text-faint` é **só decorativo** |
 | Bordas | `border`, `border-strong`; `border-control` (3:1) onde a borda é o que mostra o controle |
-| Destaque atual | `accent`, `accent-bright`, `-dim`, `-deep`, `-glow`, `-on` |
-| Tom do componente | classe `frog-tone-<tom>` define `tone`, `tone-on`, `tone-dim`, `tone-deep`, `tone-glow` |
-| Tipo | `font-mono` (tudo), `font-pixel` (títulos, números grandes), `text-xs` a `text-lg`, `pixel-sm` a `pixel-xl` |
+| Destaque atual | `accent`, `accent-bright`, `-dim`, `-deep`, `-glow`, `-on` preenchem. Texto, ícone e foco usam `accent-text` (clareia cor própria escura) |
+| Tom do componente | classe `frog-tone-<tom>` define `tone`, `tone-on`, `tone-dim`, `tone-deep`, `tone-glow` e `tone-text` para texto |
+| Tipo | `font-mono` (JetBrains Mono: tudo que se lê), `font-pixel` (VT323: títulos e números grandes), `font-label` (Silkscreen: selos, rótulos curtos e chamadas). Escalas `text-*`, `label-*` e `pixel-*` |
 | Espaço | `space-1` a `space-9`, base de 4px. Altura de controle: `control-sm`, `-md`, `-lg` |
 | Forma | `radius-sm` 3px (controles), `-md` 5px (cartões), `-lg` 8px (janelas), `-full` (pontos e trilhos) |
 | Movimento | `dur-fast` 110ms, `-med` 200ms, `-slow` 320ms, `ease-out`. Com movimento reduzido viram ~0 |
-| Foco | `focus-ring` em botões, `field-ring` em campos |
+| Foco | `outline: var(--frog-focus-ring)`, com `outline-offset` |
 
 - **Destaque:** `data-accent` em qualquer subárvore (`green`, `azure`, `amber`, `cyan`, `magenta`). Cor própria: `data-accent="custom"` + `--frog-accent`.
 - `success` é sempre verde e `danger` sempre vermelho, qualquer que seja o destaque.
+
+## Material (`tokens/material.css`)
+
+| Material | Como se faz | Onde |
+|---|---|---|
+| Tecla | `key-light` em cima e uma base sólida de `key-depth` embaixo. Ao pressionar, desce 2px | Botões, Select, Kbd, botão deslizante |
+| Poço | `surface-sunken` + `well-shade` | Campos, trilhos, SegmentedControl |
+| Painel | `panel-sheen` sobre `surface-card` + `panel-edge` | Card, Window, StatTile |
+| LED | Ponto com `led` | Badge, StatusDot, Tag |
+| Fósforo | Brilho na cor do destaque | Título de abertura, segmentos acesos, item ativo |
+| Tela | `scanlines` | Avatar, PosterCard, Terminal, Skeleton |
+
+`data-material="flat"` zera teclas, poços e painéis, para quem prefere tudo plano. Componente novo usa os tokens de material, nunca a sombra direto, ou o modo plano quebra.
 
 ## Receitas
 
 | Peça | Regra |
 |---|---|
 | Hover | Sobe um degrau de superfície ou clareia a borda |
-| Pressionar | `translateY(1px)`, como uma tecla |
 | Cartão | `surface-card`, borda de 1px, sem sombra parado. Só o clicável levanta no hover |
 | Brilho | Só em foco, botão primário, item ligado e marca |
+| Entrada em cena | `Reveal`: `crt` para painéis, `glitch` para títulos, `rise` para a abertura. Uma vez, e nunca em tudo |
 | Pixel | VT323 tem um peso só e letras estreitas: corpo grande, entrelinha 1, nunca abaixo de `pixel-sm` em texto que se lê |
-| Caixa alta | Só em selo e legenda curta, com `tracking-caps` |
+| Silkscreen | Uma a três palavras, caixa alta, `tracking-caps`. Nunca em frase |
+| Desenho em pixel | Mapas de caracteres com `tracePixels`: luz em cima à esquerda, sombra embaixo à direita |
 
 ## Acessibilidade (WCAG 2.2 AA)
 
-- Contraste calculado em `src/styles/styles.test.ts` para cada par. Token novo entra lá.
+- Contraste calculado em `src/styles/styles.test.ts` para cada par. Token novo entra lá. Cor própria (`accent-text`, `tone-text`, `accent-on`) só o navegador calcula: quem confere é o axe em `e2e/showcase.spec.ts`.
+- Alto contraste do Windows: foco e item escolhido têm `outline` transparente ou regra `forced-colors`.
 - Tudo por teclado, foco visível, nome acessível. Estado nunca só por cor.
 - Animação contínua só com `prefers-reduced-motion: no-preference`.
 - As stories incluem texto longo, vazio e valores extremos; o e2e confere 320, 768 e 1280 px.
 
-A validação visual final é sempre do usuário.
+A validação visual final é sempre do usuário. Antes dela, toda leva passa pela skill `design-review`: nota mínima 9 do `design-critic`.

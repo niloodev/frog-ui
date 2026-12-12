@@ -1,0 +1,39 @@
+:root {
+  --frog-key-light: inset 0 1px 0 rgb(255 255 255 / 0.28);
+  --frog-key-light-soft: inset 0 1px 0 rgb(255 255 255 / 0.09);
+  --frog-key-depth: 3px;
+
+  --frog-well-shade:
+    inset 0 2px 5px rgb(0 0 0 / 0.5), 0 1px 0 rgb(255 255 255 / 0.05);
+
+  --frog-panel-sheen: linear-gradient(
+    180deg,
+    rgb(255 255 255 / 0.035),
+    rgb(255 255 255 / 0) 9rem
+  );
+  --frog-panel-edge: inset 0 1px 0 rgb(255 255 255 / 0.06);
+
+  --frog-lift: 4px;
+
+  --frog-grid-line: rgb(255 255 255 / 0.032);
+  --frog-scanline: rgb(0 0 0 / 0.1);
+  --frog-scanlines: repeating-linear-gradient(
+    to bottom,
+    transparent 0 2px,
+    var(--frog-scanline) 2px 3px
+  );
+  --frog-vignette: radial-gradient(
+    ellipse 120% 120% at 50% 40%,
+    transparent 58%,
+    rgb(0 0 0 / 0.5)
+  );
+}
+
+[data-material="flat"] {
+  --frog-key-light: 0 0 transparent;
+  --frog-key-light-soft: 0 0 transparent;
+  --frog-key-depth: 0px;
+  --frog-well-shade: 0 0 transparent;
+  --frog-panel-sheen: linear-gradient(transparent 0 0);
+  --frog-panel-edge: 0 0 transparent;
+}

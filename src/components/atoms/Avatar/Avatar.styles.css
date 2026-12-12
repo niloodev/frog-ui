@@ -1,0 +1,88 @@
+.frog-avatar {
+  --frog-avatar-size: 2.375rem;
+
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: var(--frog-avatar-size);
+  height: var(--frog-avatar-size);
+  border-radius: var(--frog-radius-sm);
+  font-family: var(--frog-font-pixel);
+  font-size: calc(var(--frog-avatar-size) * 0.6);
+  line-height: 1;
+  user-select: none;
+}
+
+.frog-avatar--sm {
+  --frog-avatar-size: 1.75rem;
+}
+
+.frog-avatar--lg {
+  --frog-avatar-size: 3.5rem;
+
+  border-radius: var(--frog-radius-md);
+}
+
+.frog-avatar--xl {
+  --frog-avatar-size: 5rem;
+
+  border-radius: var(--frog-radius-md);
+}
+
+.frog-avatar__face {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid var(--frog-tone-dim);
+  border-radius: inherit;
+  background:
+    var(--frog-scanlines),
+    radial-gradient(
+      120% 120% at 25% 0%,
+      color-mix(in srgb, var(--frog-tone) 34%, var(--frog-surface-well)),
+      color-mix(in srgb, var(--frog-tone) 8%, var(--frog-surface-card))
+    );
+  box-shadow: var(--frog-key-light-soft);
+  color: color-mix(in srgb, var(--frog-tone) 80%, var(--frog-text-strong));
+}
+
+.frog-avatar__image {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  color: transparent;
+}
+
+.frog-avatar__status {
+  position: absolute;
+  right: -3px;
+  bottom: -3px;
+  width: 0.625rem;
+  height: 0.625rem;
+  border: 2px solid var(--frog-surface-app);
+  border-radius: var(--frog-radius-full);
+  background: var(--frog-tone);
+}
+
+.frog-avatar--lg .frog-avatar__status,
+.frog-avatar--xl .frog-avatar__status {
+  width: 0.875rem;
+  height: 0.875rem;
+}
+
+.frog-avatar--pixel {
+  font-family: var(--frog-font-label);
+  font-size: calc(var(--frog-avatar-size) * 0.27);
+  letter-spacing: 0.05em;
+}
+
+.frog-avatar--plain > .frog-avatar__face {
+  border-color: var(--frog-border-strong);
+  background: var(--frog-surface-raised);
+  color: var(--frog-accent-text-bright);
+}

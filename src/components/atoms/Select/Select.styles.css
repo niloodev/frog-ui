@@ -1,0 +1,184 @@
+.frog-select {
+  position: relative;
+  display: flex;
+  align-items: center;
+  margin-bottom: var(--frog-key-depth);
+  border: 1px solid var(--frog-border-control);
+  border-radius: var(--frog-radius-sm);
+  background: var(--frog-surface-raised);
+  box-shadow:
+    var(--frog-key-light-soft),
+    0 var(--frog-key-depth) 0 var(--frog-black);
+  color: var(--frog-text-strong);
+  font-size: var(--frog-text-sm);
+  transition-property: border-color, background-color;
+  transition-duration: var(--frog-dur-fast);
+}
+
+.frog-select--sm {
+  font-size: var(--frog-text-xs);
+}
+
+.frog-select--lg {
+  font-size: var(--frog-text-md);
+}
+
+.frog-select:hover {
+  border-color: var(--frog-text-dim);
+  background: var(--frog-surface-well);
+}
+
+.frog-select:has(:focus-visible) {
+  border-color: var(--frog-accent);
+  outline: var(--frog-focus-ring);
+  outline-offset: 3px;
+}
+
+.frog-select:has([aria-invalid="true"]) {
+  border-color: var(--frog-danger);
+  outline-color: var(--frog-danger);
+}
+
+.frog-select:has(.frog-select__control:disabled) {
+  opacity: 0.5;
+}
+
+.frog-select__control {
+  flex: 1;
+  width: 100%;
+  min-width: 0;
+  min-height: calc(var(--frog-control-md) - 2px);
+  margin: 0;
+  padding: 0 2.25rem 0 var(--frog-space-3);
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-family: var(--frog-font-mono);
+  text-overflow: ellipsis;
+  cursor: pointer;
+  appearance: none;
+}
+
+.frog-select--sm .frog-select__control {
+  min-height: calc(var(--frog-control-sm) - 2px);
+}
+
+.frog-select--lg .frog-select__control {
+  min-height: calc(var(--frog-control-lg) - 2px);
+}
+
+.frog-select__control:disabled {
+  cursor: not-allowed;
+}
+
+.frog-select__control:has(option[value=""]:checked) {
+  color: var(--frog-text-body);
+}
+
+.frog-select__control option {
+  background: var(--frog-surface-raised);
+  color: var(--frog-text-strong);
+}
+
+.frog-select__icon {
+  position: absolute;
+  left: var(--frog-space-3);
+  display: inline-flex;
+  color: var(--frog-accent-text);
+  pointer-events: none;
+}
+
+.frog-select__icon + .frog-select__control {
+  padding-left: 2.25rem;
+}
+
+.frog-select__caret {
+  position: absolute;
+  right: 0.6875rem;
+  color: var(--frog-text-dim);
+  pointer-events: none;
+}
+
+@supports (appearance: base-select) {
+  .frog-select__control,
+  .frog-select__control::picker(select) {
+    appearance: base-select;
+  }
+
+  .frog-select__control {
+    display: flex;
+    align-items: center;
+  }
+
+  .frog-select__control::picker-icon {
+    display: none;
+  }
+
+  .frog-select__control::picker(select) {
+    position-try-order: normal;
+    min-width: calc(anchor-size(self-inline) + 2px);
+    margin: 0.5rem -1px;
+    padding: var(--frog-space-1);
+    border: 1px solid var(--frog-border-strong);
+    border-radius: var(--frog-radius-md);
+    background: var(--frog-surface-raised);
+    box-shadow:
+      var(--frog-key-light-soft),
+      0 var(--frog-key-depth) 0 var(--frog-black),
+      var(--frog-shadow-lg);
+    color: var(--frog-text-body);
+    font-family: var(--frog-font-mono);
+    font-size: var(--frog-text-sm);
+  }
+
+  .frog-select__control option {
+    display: flex;
+    gap: var(--frog-space-3);
+    align-items: center;
+    min-height: var(--frog-control-sm);
+    padding: 0 var(--frog-space-3);
+    border-radius: var(--frog-radius-sm);
+    outline: 0;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+  }
+
+  .frog-select__control option[hidden] {
+    display: none;
+  }
+
+  .frog-select__control option:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+  }
+
+  .frog-select__control option:enabled:is(:hover, :focus-visible) {
+    background: var(--frog-surface-well);
+    color: var(--frog-text-strong);
+  }
+
+  .frog-select__control option:focus-visible {
+    outline: 2px solid transparent;
+    outline-offset: -2px;
+    box-shadow: inset 0 0 0 1px var(--frog-accent-text);
+  }
+
+  .frog-select__control option:checked {
+    background: var(--frog-accent-deep);
+    color: var(--frog-accent-text);
+  }
+
+  .frog-select__control option::checkmark {
+    order: 1;
+    width: 0.5rem;
+    height: 0.5rem;
+    margin-left: auto;
+    border-radius: var(--frog-radius-full);
+    background: var(--frog-accent);
+    box-shadow: 0 0 8px var(--frog-accent-glow);
+    content: "";
+  }
+}

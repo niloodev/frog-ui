@@ -1,0 +1,148 @@
+.frog-grid {
+  --frog-grid-cell: 2.5rem;
+  --frog-grid-bleed: 0px;
+
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.frog-grid--fixed {
+  position: fixed;
+  z-index: 0;
+}
+
+.frog-grid--drift {
+  --frog-grid-bleed: 12.5rem;
+}
+
+.frog-grid__lean {
+  position: absolute;
+  inset: calc(-1 * var(--frog-grid-bleed));
+}
+
+.frog-grid__sway-x,
+.frog-grid__sway-y,
+.frog-grid__mask {
+  width: 100%;
+  height: 100%;
+}
+
+.frog-grid__mask {
+  overflow: hidden;
+}
+
+.frog-grid--fade .frog-grid__mask {
+  mask-image: radial-gradient(
+    ellipse 78% 72% at 50% 36%,
+    var(--frog-black) 50%,
+    transparent
+  );
+}
+
+.frog-grid__lines {
+  width: calc(100% + var(--frog-grid-cell));
+  height: calc(100% + var(--frog-grid-cell));
+  margin-top: calc(-1 * var(--frog-grid-cell));
+  background-image:
+    linear-gradient(var(--frog-grid-line) 1px, transparent 1px),
+    linear-gradient(90deg, var(--frog-grid-line) 1px, transparent 1px);
+  background-size: var(--frog-grid-cell) var(--frog-grid-cell);
+}
+
+.frog-grid:not(.frog-grid--fixed) > .frog-grid__light {
+  mask-image:
+    linear-gradient(
+      transparent,
+      var(--frog-black) 7rem calc(100% - 12rem),
+      transparent
+    ),
+    linear-gradient(
+      90deg,
+      transparent,
+      var(--frog-black) 7rem calc(100% - 7rem),
+      transparent
+    );
+  mask-composite: intersect;
+}
+
+.frog-grid__light,
+.frog-grid__glow {
+  position: absolute;
+  inset: 0;
+}
+
+.frog-grid__glow {
+  transform: translate(
+    calc(var(--frog-grid-x, 50%) - 50%),
+    calc(var(--frog-grid-y, 34%) - 34%)
+  );
+  will-change: transform;
+}
+
+.frog-grid__glow::before {
+  position: absolute;
+  top: 34%;
+  left: 50%;
+  width: 45rem;
+  height: 45rem;
+  margin: -22.5rem 0 0 -22.5rem;
+  background: radial-gradient(
+    circle closest-side,
+    color-mix(in srgb, var(--frog-accent) 16%, transparent),
+    color-mix(in srgb, var(--frog-accent) 5%, transparent) 45%,
+    transparent 70%
+  );
+  content: "";
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frog-grid--drift .frog-grid__lean {
+    transform: translate(
+      calc(var(--frog-grid-lean-x, 0) * 80px),
+      calc(var(--frog-grid-lean-y, 0) * 80px)
+    );
+  }
+
+  .frog-grid--drift .frog-grid__sway-x {
+    animation: frog-grid-sway-x 8.5s ease-in-out infinite alternate;
+  }
+
+  .frog-grid--drift .frog-grid__sway-y {
+    animation: frog-grid-sway-y 10.8s ease-in-out infinite alternate;
+  }
+
+  .frog-grid--drift .frog-grid__lines {
+    animation: frog-grid-drift 2.74s linear infinite;
+  }
+}
+
+@keyframes frog-grid-sway-x {
+  from {
+    transform: translateX(-52px);
+  }
+
+  to {
+    transform: translateX(52px);
+  }
+}
+
+@keyframes frog-grid-sway-y {
+  from {
+    transform: translateY(-52px);
+  }
+
+  to {
+    transform: translateY(52px);
+  }
+}
+
+@keyframes frog-grid-drift {
+  to {
+    transform: translate(
+      calc(-1 * var(--frog-grid-cell)),
+      var(--frog-grid-cell)
+    );
+  }
+}

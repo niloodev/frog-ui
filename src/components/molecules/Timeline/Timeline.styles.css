@@ -1,0 +1,63 @@
+.frog-timeline {
+  position: relative;
+  display: grid;
+  gap: var(--frog-timeline-gap, 1.75rem);
+  margin: 0;
+  padding: 0 0 0 var(--frog-timeline-inset, 2.5rem);
+  list-style: none;
+}
+
+.frog-timeline--lit::before {
+  position: absolute;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  left: 0.5rem;
+  width: 1px;
+  background:
+    linear-gradient(var(--frog-accent-bright), var(--frog-accent), transparent),
+    var(--frog-border);
+  box-shadow: 0 0 8px var(--frog-accent-glow);
+  content: "";
+}
+
+.frog-timeline--plain {
+  --frog-timeline-inset: 1.75rem;
+}
+
+.frog-timeline__item {
+  position: relative;
+  min-width: 0;
+}
+
+.frog-timeline--lit > .frog-timeline__item > .frog-timeline__marker {
+  position: absolute;
+  top: 1rem;
+  left: calc(-1 * var(--frog-timeline-inset, 2.5rem));
+  width: 1.0625rem;
+  height: 1.0625rem;
+  border: 2px solid var(--frog-accent);
+  border-radius: var(--frog-radius-sm);
+  background: var(--frog-surface-app);
+  box-shadow: 0 0 12px var(--frog-accent-glow);
+}
+
+.frog-timeline--plain > .frog-timeline__item > .frog-timeline__marker {
+  position: absolute;
+  top: 0.3125rem;
+  left: calc(-1 * var(--frog-timeline-inset));
+  width: 0.6875rem;
+  height: 0.6875rem;
+  border: 2px solid var(--frog-accent);
+  border-radius: var(--frog-radius-full);
+  background: var(--frog-surface-app);
+}
+
+.frog-timeline--plain > .frog-timeline__item:not(:last-child)::before {
+  position: absolute;
+  top: 1rem;
+  bottom: calc(-1 * var(--frog-timeline-gap, 1.75rem));
+  left: calc(0.3125rem - var(--frog-timeline-inset));
+  width: 1px;
+  background: var(--frog-border);
+  content: "";
+}

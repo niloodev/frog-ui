@@ -1,3 +1,8 @@
+"use client";
+
+import type { MouseEvent } from "react";
+
+import { Spinner } from "@/components/atoms/Spinner";
 import { cx } from "@/tools";
 
 import type { ButtonProps } from "./Button.types";
@@ -6,9 +11,11 @@ import type { ButtonProps } from "./Button.types";
 export function Button({
   variant = "primary",
   size = "md",
+  lettering = "mono",
   icon,
   iconRight,
   block = false,
+  loading = false,
   className,
   children,
   ...props
@@ -17,15 +24,20 @@ export function Button({
     "frog-button",
     `frog-button--${variant}`,
     `frog-button--${size}`,
+    lettering === "pixel" && "frog-button--pixel",
     block && "frog-button--block",
     className,
   );
   const content = (
     <>
-      {icon && (
-        <span className="frog-button__icon" aria-hidden="true">
-          {icon}
-        </span>
+      {loading ? (
+        <Spinner label={null} variant="line" size="sm" />
+      ) : (
+        icon && (
+          <span className="frog-button__icon" aria-hidden="true">
+            {icon}
+          </span>
+        )
       )}
       {children}
       {iconRight && (
@@ -45,7 +57,16 @@ export function Button({
   }
 
   return (
-    <button type="button" className={classes} {...props}>
+    <button
+      type="button"
+      className={classes}
+      {...props}
+      {...(loading && {
+        "aria-busy": true,
+        "aria-disabled": true,
+        onClick: (event: MouseEvent) => event.preventDefault(),
+      })}
+    >
       {content}
     </button>
   );

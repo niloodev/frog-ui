@@ -1,0 +1,80 @@
+.frog-mark {
+  display: block;
+  flex: none;
+  height: auto;
+}
+
+.frog-mark__light {
+  fill: var(--frog-accent-bright);
+}
+
+.frog-mark__body,
+.frog-mark__lids {
+  fill: var(--frog-accent);
+}
+
+.frog-mark__shade {
+  fill: color-mix(in srgb, var(--frog-accent) 78%, var(--frog-black));
+}
+
+.frog-mark__ink {
+  fill: var(--frog-accent-base);
+}
+
+.frog-mark__eyes {
+  fill: var(--frog-text-strong);
+}
+
+.frog-mark__pupils {
+  fill: var(--frog-black);
+  transform: translate(
+    calc(var(--frog-mark-look-x, 0) * 1px),
+    calc(max(var(--frog-mark-look-y, 0), 0) * 1px)
+  );
+}
+
+.frog-mark__lids {
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frog-mark__lids {
+    animation: frog-mark-blink 4.2s step-end infinite;
+  }
+
+  .frog-mark--animated {
+    animation: frog-mark-hop 8.4s var(--frog-ease-in-out) infinite;
+    transform-origin: 50% 100%;
+  }
+}
+
+@keyframes frog-mark-blink {
+  0%,
+  97% {
+    opacity: 0;
+  }
+
+  94% {
+    opacity: 1;
+  }
+}
+
+@keyframes frog-mark-hop {
+  0%,
+  88%,
+  100% {
+    transform: none;
+  }
+
+  90% {
+    transform: scale(1.04, 0.92);
+  }
+
+  94% {
+    transform: translateY(-9%) scale(0.98, 1.03);
+  }
+
+  98% {
+    transform: scale(1.03, 0.95);
+  }
+}
