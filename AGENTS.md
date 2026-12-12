@@ -11,6 +11,7 @@ Stack: React 19 (peer), TypeScript strict, CSS puro com `@layer`, tsdown, Storyb
 | Camadas, anatomia das unidades, orçamentos, Definition of Done | `docs/ARCH.md` (sempre carregado) |
 | Regras de código e de escrita | `docs/RULES.md` (sempre carregado) |
 | Tokens, estética, receitas e acessibilidade | `docs/DESIGN.md` (sempre carregado) |
+| Para quem é, promessa e o que não se inventa | `docs/PRODUCT.md` |
 | Catálogo, escopo e vocabulário | `docs/DOMAIN.md` |
 | Entradas do pacote e contrato público | `docs/API.md` |
 | O que vem agora e o histórico | `docs/ROADMAP.md` |
@@ -38,7 +39,7 @@ npm run format           # Prettier
 
 1. Pegue a etapa em `docs/ROADMAP.md` e crie a branch `stage-N-nome` (fora do roadmap: `feat/`, `fix/`, `docs/`, `chore/`).
 2. Skill `new-component` para cada unidade.
-3. Skill `verify` e, se algo mudou na tela, skill `design-review`: o `design-critic` dá nota, e a mínima é **9**. Depois **pare e peça a validação do usuário no Storybook e no showcase**. Os outros revisores só rodam depois do ok.
+3. Skill `verify` e, se algo mudou na tela, skill `design-review`: o Impeccable mede e dá método, o `design-critic` dá nota, e a mínima é **9**, em no máximo 3 rodadas. Depois **pare e peça a validação do usuário no Storybook e no showcase**. Os outros revisores só rodam depois do ok.
 4. Com o ok, comando `/close-stage`: revisores em paralelo, correções, registro nas docs e commit.
 5. Skill `pr-review` na branch inteira antes de cada push. Push, PR, tag e publicação só quando o usuário pedir; o merge é dele.
 

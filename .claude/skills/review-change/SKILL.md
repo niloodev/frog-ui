@@ -13,7 +13,7 @@ description: Roda em paralelo os revisores somente leitura do frog-ui e faz a tr
 
 Fechamento de etapa: os cinco.
 
-O `design-critic` segue a skill `design-review` (briefing, rodadas e nota mínima). Se ele já aprovou a demanda e nada visível mudou depois, não rode de novo.
+O `design-critic` segue a skill `design-review` (Impeccable, briefing, rodadas e nota mínima). Se ele já aprovou a demanda e nada visível mudou depois, não rode de novo.
 
 1. **Briefing:** os revisores não conhecem a conversa. Diga o objetivo, os arquivos (`git diff main...HEAD --stat`) e o que merece atenção. Não cole código.
 2. **Rodar:** todos na mesma mensagem. Agente não registrado na sessão: use um genérico e mande-o ler `.claude/agents/<nome>.md`.

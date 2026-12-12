@@ -17,3 +17,6 @@ playwright-report/
 .vscode/*
 !.vscode/extensions.json
 .claude/settings.local.json
+.impeccable/*
+!.impeccable/config.json
+.claude/skills/impeccable/

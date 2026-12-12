@@ -11,11 +11,12 @@ Rode todos os passos, mesmo se um falhar. **Nunca relate sucesso de um passo que
 | Node | `node -v` igual ao `.nvmrc` |
 | Código e pacote | `npm run check` |
 | Navegador | `npm run build:storybook`, `npm run build:showcase`, `npm run test:e2e` |
+| Detector de design | `node .claude/skills/design-review/scan.mjs`, se algo mudou na tela e o showcase está no ar |
 
 Confira também: comportamento novo tem teste, componente público tem story e export, docs e `CHANGELOG.md` mudaram junto, nenhum arquivo alheio no diff.
 
 Relate em tabela `Passo | Resultado (ok, falhou, não rodou) | Nota`, com o tamanho medido contra o orçamento.
 
-Mudança visual: skill `design-review` até a nota mínima 9, antes de mostrar.
+Mudança visual: skill `design-review` (nota mínima 9, no máximo 3 rodadas), antes de mostrar.
 
 Tudo verde: dê ao usuário uma lista curta do que olhar no Storybook e no showcase. **Pare e espere o ok** antes de `/close-stage`.
