@@ -83,4 +83,24 @@ describe("component styles", () => {
       listed.length,
     );
   });
+
+  it("every class the showcase borrows still exists", () => {
+    const read = (folder: string, ending: string) =>
+      readdirSync(folder, { recursive: true })
+        .map(String)
+        .filter((file) => file.endsWith(ending))
+        .map((file) => readFileSync(join(folder, file), "utf8"))
+        .join("\n");
+    const known = read("src", ".css");
+    const borrowed = new Set(
+      read("showcase/src", ".tsx").match(
+        /(?<=["\s])frog-(?!ui)[a-z]+(__|--)?[a-z-]+(?=["\s])/g,
+      ),
+    );
+
+    expect(borrowed.size).toBeGreaterThan(20);
+    expect([...borrowed].filter((name) => !known.includes(`.${name}`))).toEqual(
+      [],
+    );
+  });
 });

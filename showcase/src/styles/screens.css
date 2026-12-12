@@ -17,22 +17,55 @@
 }
 
 .show-app__main {
+  --show-app-gutter: var(--frog-space-4);
+
   display: grid;
   gap: var(--frog-space-5);
   align-content: start;
   min-width: 0;
-  padding: var(--frog-space-4);
+  padding: var(--show-app-gutter);
 }
 
 .show-app__tools {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-areas:
+    "search search search search search search search add add add add add"
+    "shelf shelf shelf shelf shelf shelf order order order order order order"
+    "view view view view view view view extras extras extras extras extras";
+  grid-template-columns: repeat(12, minmax(0, 1fr));
   gap: var(--frog-space-3);
-  align-items: flex-start;
 }
 
-.show-app__tools > :nth-child(2) {
-  flex: 3 1 14rem;
+.show-app__search {
+  grid-area: search;
+}
+
+.show-app__shelf {
+  grid-area: shelf;
+}
+
+.show-app__order {
+  grid-area: order;
+}
+
+.show-app__view {
+  display: flex;
+  grid-area: view;
+}
+
+.show-app__extras {
+  display: flex;
+  grid-area: extras;
+  gap: var(--frog-space-3);
+  justify-content: flex-end;
+}
+
+.show-app__add {
+  grid-area: add;
+}
+
+.show-app__add > .frog-button {
+  width: 100%;
 }
 
 .show-app__stats {
@@ -208,11 +241,17 @@
   align-self: start;
 }
 
-.show-app__shelf {
-  flex: 1 1 10rem;
-}
-
 @media (40rem <= width < 60rem) {
+  .show-app__tools {
+    grid-template:
+      "search search search add" auto
+      "shelf order view extras" auto / 1fr 1fr auto auto;
+  }
+
+  .show-app__add {
+    justify-self: end;
+  }
+
   .show-app__grid {
     grid-template-columns: repeat(3, minmax(0, 1fr));
   }
@@ -260,6 +299,12 @@
     grid-template-columns: 14rem minmax(0, 1fr);
   }
 
+  .show-app__tools {
+    grid-template:
+      "search order view extras add" auto / minmax(0, 1fr)
+      auto auto auto auto;
+  }
+
   .show-app__shelf {
     display: none;
   }
@@ -270,7 +315,7 @@
   }
 
   .show-app__main {
-    padding: var(--frog-space-5);
+    --show-app-gutter: var(--frog-space-5);
   }
 
   .show-app__who {
@@ -376,4 +421,56 @@
     grid-template-rows: auto 1fr auto;
     align-content: stretch;
   }
+}
+
+.show-app__news {
+  margin: calc(-1 * var(--show-app-gutter)) calc(-1 * var(--show-app-gutter)) 0;
+}
+
+.show-app__row {
+  position: relative;
+}
+
+.show-app__row > .frog-info-row {
+  padding-right: 3.5rem;
+}
+
+.show-app__row > .frog-icon-button {
+  position: absolute;
+  top: calc(50% - var(--frog-control-md) / 2);
+  right: 0.375rem;
+}
+
+.show-app__grid > .frog-context-menu > .frog-poster {
+  height: 100%;
+}
+
+.show-tape {
+  display: grid;
+  gap: var(--frog-space-5);
+}
+
+.show-tape__cover {
+  display: grid;
+  place-items: center;
+  padding: var(--frog-space-5);
+  border: 1px solid var(--frog-tone-dim);
+  border-radius: var(--frog-radius-md);
+  background:
+    var(--frog-scanlines),
+    radial-gradient(
+      90% 110% at 50% 10%,
+      color-mix(in srgb, var(--frog-tone) 46%, var(--frog-surface-well)),
+      color-mix(in srgb, var(--frog-tone) 9%, var(--frog-surface-card)) 80%
+    );
+}
+
+.show-tape__cover > svg {
+  width: min(100%, 12rem);
+  height: auto;
+  filter: drop-shadow(0 0 1rem var(--frog-tone-glow));
+}
+
+.show-tape__facts {
+  --frog-info-row-label: 5.5rem;
 }

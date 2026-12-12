@@ -124,7 +124,9 @@ test("the last episode finishes the title and can be undone", async ({
     screens.getByRole("button", { name: /^Finished/ }),
   ).toContainText("3");
 
-  await screens.getByRole("button", { name: "Undo" }).click();
+  const news = page.getByRole("region", { name: "Notifications" });
+  await expect(news).toContainText("Signal Lost is finished");
+  await news.getByRole("button", { name: "Undo" }).click();
   await expect(screens.getByText("Episode 10")).toBeVisible();
 });
 

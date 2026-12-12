@@ -11,10 +11,13 @@ export function InfoRow({
   note,
   variant = "framed",
   tone = "accent",
+  onSelect,
   className,
   ...props
 }: InfoRowProps) {
-  const Root = (props.href === undefined ? "div" : "a") as ElementType;
+  const Root = (
+    onSelect ? "button" : props.href === undefined ? "div" : "a"
+  ) as ElementType;
 
   return (
     <Root
@@ -24,11 +27,12 @@ export function InfoRow({
         toneClass(tone),
         className,
       )}
+      {...(onSelect && { type: "button", onClick: onSelect })}
       {...props}
     >
-      <span className="frog-info-row__label">{label}</span>
+      <span className="frog-info-row__label">{label}</span>{" "}
       <span className="frog-info-row__body">
-        <span className="frog-info-row__value">{value}</span>
+        <span className="frog-info-row__value">{value}</span>{" "}
         {note && <span className="frog-info-row__note">{note}</span>}
       </span>
     </Root>

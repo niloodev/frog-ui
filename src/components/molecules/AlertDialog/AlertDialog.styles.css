@@ -1,0 +1,23 @@
+.frog-alert-dialog .frog-modal__head {
+  padding-right: var(--frog-space-5);
+  padding-bottom: var(--frog-space-5);
+}
+
+.frog-alert-dialog .frog-modal__title {
+  display: flex;
+  gap: var(--frog-space-3);
+  align-items: center;
+}
+
+.frog-alert-dialog__icon {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  width: 2.25rem;
+  height: 2.25rem;
+  border: 1px solid var(--frog-tone-dim);
+  border-radius: var(--frog-radius-sm);
+  background: var(--frog-surface-sunken);
+  color: var(--frog-tone-text);
+  font-size: 1.125rem;
+}

@@ -1,0 +1,83 @@
+.frog-drawer {
+  --frog-drawer-size: 26rem;
+  --frog-drawer-from: 100% 0;
+
+  width: min(var(--frog-drawer-size), 100vw - 2.5rem);
+  height: 100dvh;
+  margin: 0 0 0 auto;
+}
+
+.frog-drawer--sm {
+  --frog-drawer-size: 20rem;
+}
+
+.frog-drawer--lg {
+  --frog-drawer-size: 36rem;
+}
+
+.frog-drawer > .frog-modal__panel {
+  height: 100%;
+  border-width: 0 0 0 1px;
+  border-radius: 0;
+  transition: translate var(--frog-dur-med) var(--frog-ease-out);
+}
+
+.frog-drawer > .frog-modal__panel::before {
+  inset: 0 auto 0 0;
+  width: 2px;
+  height: auto;
+}
+
+.frog-drawer > .frog-modal__panel > .frog-modal__body {
+  flex: 1;
+}
+
+.frog-drawer--left {
+  --frog-drawer-from: -100% 0;
+
+  margin: 0 auto 0 0;
+}
+
+.frog-drawer--left > .frog-modal__panel {
+  border-width: 0 1px 0 0;
+}
+
+.frog-drawer--left > .frog-modal__panel::before {
+  inset: 0 0 0 auto;
+}
+
+.frog-drawer--bottom {
+  --frog-drawer-from: 0 100%;
+
+  width: min(48rem, 100vw);
+  height: fit-content;
+  margin: auto auto 0;
+}
+
+.frog-drawer--bottom > .frog-modal__panel {
+  height: auto;
+  max-height: calc(100dvh - 3rem);
+  padding-bottom: env(safe-area-inset-bottom);
+  border-width: 1px 1px 0;
+  border-radius: var(--frog-radius-lg) var(--frog-radius-lg) 0 0;
+}
+
+.frog-drawer--bottom > .frog-modal__panel::before {
+  inset: 0 0 auto;
+  width: auto;
+  height: 2px;
+}
+
+.frog-drawer[data-state="closing"] > .frog-modal__panel {
+  translate: var(--frog-drawer-from);
+}
+
+@starting-style {
+  .frog-drawer > .frog-modal__panel {
+    translate: var(--frog-drawer-from);
+  }
+}
+
+.frog-drawer > .frog-modal__panel > .frog-modal__foot > * {
+  flex: 1 1 5rem;
+}

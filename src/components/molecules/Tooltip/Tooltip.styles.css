@@ -1,0 +1,13 @@
+.frog-tooltip {
+  max-width: min(18rem, 100vw - 1rem);
+  padding: 0.3125rem 0.625rem;
+  border: 1px solid var(--frog-accent-dim);
+  border-radius: var(--frog-radius-sm);
+  background: var(--frog-surface-sunken);
+  box-shadow: var(--frog-shadow-md);
+  color: var(--frog-text-strong);
+  font-family: var(--frog-font-mono);
+  font-size: var(--frog-text-xs);
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}

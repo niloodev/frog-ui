@@ -10,6 +10,7 @@ import type { FrogMarkProps } from "./FrogMark.types";
 export function FrogMark({
   size = 32,
   animated = false,
+  asleep = false,
   label,
   className,
   ...props
@@ -29,9 +30,18 @@ export function FrogMark({
       <path className="frog-mark__body" d={FROG_PATHS.body} />
       <path className="frog-mark__shade" d={FROG_PATHS.shade} />
       <path className="frog-mark__ink" d={FROG_PATHS.ink} />
-      <path className="frog-mark__eyes" d={FROG_PATHS.eyes} />
-      <path className="frog-mark__pupils" d={FROG_PATHS.pupils} />
-      {animated && <path className="frog-mark__lids" d={FROG_PATHS.eyes} />}
+      {asleep ? (
+        <>
+          <path className="frog-mark__body" d={FROG_PATHS.eyes} />
+          <path className="frog-mark__ink" d={FROG_PATHS.lashes} />
+        </>
+      ) : (
+        <>
+          <path className="frog-mark__eyes" d={FROG_PATHS.eyes} />
+          <path className="frog-mark__pupils" d={FROG_PATHS.pupils} />
+          {animated && <path className="frog-mark__lids" d={FROG_PATHS.eyes} />}
+        </>
+      )}
     </svg>
   );
 }

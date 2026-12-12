@@ -35,3 +35,4 @@ export const EveryPhosphor: Story = {
     </div>
   ),
 };
+export const Asleep: Story = { args: { asleep: true } };

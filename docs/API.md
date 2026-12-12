@@ -4,12 +4,23 @@ O contrato público são os exports de `src/index.ts`, as entradas abaixo, as va
 
 | Entrada | Conteúdo |
 |---|---|
-| `@niloodev/frog-ui` | Componentes, seus tipos de props e os hooks `useInView` e `useClipboard` (ESM) |
+| `@niloodev/frog-ui` | Componentes, seus tipos de props, a função `toast` e os hooks `useInView` e `useClipboard` (ESM) |
 | `/styles.css` | Tokens e todos os componentes |
 | `/tokens.css` | Só tokens, base e utilitários |
 | `/css/<componente>.css` | Um componente (`css/button.css`), para usar com `tokens.css` |
 | `/fonts.css` | VT323, JetBrains Mono e Silkscreen (opcional) |
 | `/tailwind.css` | Tokens como tema do Tailwind v4 (opcional) |
+
+## CSS avulso
+
+Peças que dividem estilo pedem mais de um arquivo:
+
+| Componente | Também precisa de |
+|---|---|
+| `AlertDialog`, `Drawer` | `css/dialog.css` |
+| `ContextMenu` | `css/dropdown-menu.css` |
+| `DatePicker` | `css/calendar.css` |
+| `MultiSelect` | `css/combobox.css` e `css/tag-input.css` |
 
 ## Uso
 
@@ -41,6 +52,23 @@ Pule o `fonts.css` e aponte `--frog-font-mono`, `--frog-font-pixel` e `--frog-fo
 | Uma cor minha num componente com `tone` | `style={{ "--frog-tone": "#ff8a4c" }}` nele. O texto clareia sozinho se a cor for escura |
 | Visual plano, sem teclas nem relevo | `data-material="flat"` no elemento raiz |
 | Outras superfícies, textos e raios | As variáveis `--frog-*` semânticas, fora de qualquer `@layer` |
+
+## Avisos
+
+Um `<Toaster />` no app, dentro de `.frog-root`. De qualquer lugar do navegador, `toast("Saved")` ou `toast({ tone, title, description, action, duration })`. Com `action` ou tom `danger`, o aviso fica até alguém fechar; `duration` muda isso. No servidor, `toast` não faz nada. Com um modal aberto, os avisos aparecem dentro dele, senão o navegador não deixa clicar.
+
+## Diálogos
+
+`trigger` recebe o elemento que abre; sem ele, use `open` e `onOpenChange`. `footer` e `children` aceitam uma função que recebe `close`. O foco vai para o primeiro controle, ou para o que tiver `data-autofocus`. Um `<form method="dialog">` também fecha. Para recusar o fechamento, mantenha `open` verdadeiro.
+
+| Prop | Serve para |
+|---|---|
+| `dismissible={false}` | Tira o X, o Esc e o clique fora. `escapable` devolve só o Esc |
+| `finalFocus` | Dizer para onde vai o foco quando quem abriu não existe mais, como um item removido |
+| `onConfirm`, no `AlertDialog` | Se devolver uma promessa, o diálogo espera por ela. Nesse tempo, nada fecha |
+| `onError`, no `AlertDialog` | Recebe a falha, com o diálogo ainda aberto. Sem ele, a falha segue como erro não tratado |
+
+Uma camada pode envolver outra: `trigger={<Tooltip content="More"><IconButton ... /></Tooltip>}`, ou um `Tooltip` em volta de um `DropdownMenu`. No Next, monte essa combinação num componente com `"use client"`.
 
 ## Sapo
 

@@ -1,4 +1,5 @@
-export * from "./Alert";
+export { Alert } from "./Alert";
+export type { AlertProps, AlertTone } from "./Alert";
 export * from "./Avatar";
 export * from "./AvatarGroup";
 export * from "./Badge";

@@ -1,0 +1,101 @@
+.frog-menu {
+  min-width: 11rem;
+  max-width: min(20rem, 100vw - 1rem);
+  padding: var(--frog-space-1);
+}
+
+.frog-menu__item {
+  display: flex;
+  gap: var(--frog-space-3);
+  align-items: center;
+  width: 100%;
+  min-height: var(--frog-control-sm);
+  margin: 0;
+  padding: 0.25rem var(--frog-space-3);
+  border: 0;
+  border-radius: var(--frog-radius-sm);
+  outline: 0;
+  background: transparent;
+  color: var(--frog-text-strong);
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.frog-menu__item:focus {
+  outline: 2px solid transparent;
+  outline-offset: -2px;
+  background: var(--frog-surface-well);
+}
+
+.frog-menu__item:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--frog-border-control);
+}
+
+.frog-menu__item--danger {
+  color: var(--frog-danger);
+}
+
+.frog-menu__item--danger:focus {
+  background: color-mix(in srgb, var(--frog-danger) 14%, transparent);
+}
+
+.frog-menu__item--danger:focus-visible {
+  box-shadow: inset 0 0 0 1px var(--frog-danger);
+}
+
+.frog-menu__item[aria-disabled] {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.frog-menu__lead {
+  display: inline-flex;
+  flex: none;
+  justify-content: center;
+  width: 1rem;
+  color: var(--frog-text-dim);
+}
+
+.frog-menu__item[aria-checked="true"] > .frog-menu__lead {
+  color: var(--frog-accent-text);
+}
+
+.frog-menu__item--danger > .frog-menu__lead {
+  color: inherit;
+}
+
+.frog-menu__label {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.frog-menu__shortcut {
+  flex: none;
+  color: var(--frog-text-dim);
+  font: inherit;
+  font-size: var(--frog-text-xs);
+}
+
+.frog-menu__heading {
+  padding: var(--frog-space-2) var(--frog-space-3) var(--frog-space-1);
+  color: var(--frog-text-dim);
+  font-family: var(--frog-font-label);
+  font-size: var(--frog-label-sm);
+  letter-spacing: var(--frog-tracking-caps);
+  text-transform: uppercase;
+}
+
+.frog-menu__line {
+  height: 1px;
+  margin: var(--frog-space-1) calc(-1 * var(--frog-space-1));
+  background: var(--frog-border);
+}
+
+@media (pointer: coarse) {
+  .frog-menu__item {
+    min-height: var(--frog-control-lg);
+  }
+}

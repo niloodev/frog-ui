@@ -1,0 +1,74 @@
+.frog-banner {
+  display: flex;
+  gap: var(--frog-space-3);
+  align-items: center;
+  min-height: 2.75rem;
+  padding: var(--frog-space-2) var(--frog-space-4);
+  border-bottom: 1px solid var(--frog-tone-dim);
+  background:
+    var(--frog-scanlines),
+    linear-gradient(
+      color-mix(in srgb, var(--frog-tone) 16%, transparent),
+      color-mix(in srgb, var(--frog-tone) 8%, transparent)
+    ),
+    var(--frog-surface-app);
+  color: var(--frog-text-strong);
+  font-family: var(--frog-font-mono);
+  font-size: var(--frog-text-sm);
+  line-height: 1.5;
+}
+
+.frog-banner--sticky {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+}
+
+.frog-banner__message {
+  display: flex;
+  flex: 1;
+  gap: var(--frog-space-3);
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+}
+
+.frog-banner__icon {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  height: var(--frog-control-sm);
+  color: var(--frog-tone-text);
+  font-size: 1rem;
+  filter: drop-shadow(0 0 6px var(--frog-tone-glow));
+}
+
+.frog-banner__content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--frog-space-2) var(--frog-space-4);
+  align-items: center;
+  min-width: 0;
+}
+
+.frog-banner__text {
+  min-width: 0;
+  padding: 0.3125rem 0;
+  overflow-wrap: anywhere;
+}
+
+.frog-banner > .frog-icon-button {
+  align-self: flex-start;
+}
+
+@media (pointer: coarse) {
+  .frog-banner .frog-button {
+    min-height: var(--frog-control-lg);
+  }
+
+  .frog-banner .frog-icon-button {
+    width: var(--frog-control-lg);
+    height: var(--frog-control-lg);
+    margin: -0.4375rem;
+  }
+}

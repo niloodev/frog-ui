@@ -34,6 +34,14 @@ const PUPILS = [
   "....x........x....",
 ];
 
+const LASHES = [
+  "..................",
+  "..................",
+  "..................",
+  "..................",
+  "...xxx......xxx...",
+];
+
 export const FROG_PATHS = {
   light: tracePixels(BODY, "+"),
   body: tracePixels(BODY, "#"),
@@ -41,4 +49,5 @@ export const FROG_PATHS = {
   ink: tracePixels(BODY, "="),
   eyes: tracePixels(EYES, "o"),
   pupils: tracePixels(PUPILS, "x"),
+  lashes: tracePixels(LASHES, "x"),
 };

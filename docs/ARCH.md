@@ -40,6 +40,7 @@ Folha de estilo nova entra em `src/styles/components.css` (um teste cobra isso).
 - `size`: `sm`, `md`, `lg`. `tone`: `accent`, `neutral`, `success`, `warning`, `danger`, `info`, `highlight`. `variant` muda a forma, não a cor.
 - Valor editável funciona controlado (`value` + `onValueChange`) e não controlado (`defaultValue`). Campos nativos mantêm também o `onChange` do React.
 - No reset do formulário, só o campo não controlado volta ao começo: use o `reset` de `useControllableState`. O que muda a altura no blur passa por `useLateBlur`.
+- Handler de quem usa roda junto com o nosso, antes dele: `mergeProps`.
 - Ícone é `ReactNode`. Texto fixo da interface é inglês e trocável por prop.
 - `"use client"` só no arquivo que usa hook ou evento próprio. O resto precisa renderizar no servidor.
 
@@ -57,9 +58,9 @@ Medidos por `npm run size` no build de produção; o CI falha se passar.
 | Meta (gzip) | Alvo | Medido |
 |---|---|---|
 | Dependências em runtime | 0 | 0 |
-| Só o `Button` (JS) | 1,5 KB | 0,7 KB (etapa 2) |
-| Todos os componentes (JS) | 60 KB | 27,3 KB (etapa 2) |
-| `styles.css` | 32 KB | 16,8 KB (etapa 2) |
+| Só o `Button` (JS) | 1,5 KB | 0,7 KB (etapa 3) |
+| Todos os componentes (JS) | 60 KB | 33,8 KB (etapa 3) |
+| `styles.css` | 32 KB | 18,9 KB (etapa 3) |
 
 ## Definition of Done
 

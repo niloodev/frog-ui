@@ -115,21 +115,7 @@ export function DatePicker({
           role="dialog"
           aria-label={openLabel}
           className="frog-date-picker__popup frog-popup"
-          onKeyDown={(event) => {
-            if (event.key !== "Escape") return;
-            event.stopPropagation();
-            picker.close();
-          }}
-          onBlur={(event) => {
-            const next = event.relatedTarget;
-            if (
-              next &&
-              next !== buttonRef.current &&
-              !event.currentTarget.contains(next)
-            ) {
-              picker.setOpen(false);
-            }
-          }}
+          {...picker.popupProps}
         >
           {picker.open && calendar}
         </div>

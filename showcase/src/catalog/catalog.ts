@@ -4,6 +4,7 @@ export const GROUPS = [
   "Actions",
   "Forms",
   "Feedback",
+  "Layers",
   "Navigation",
   "Layout",
   "Content",
@@ -33,6 +34,8 @@ export interface CatalogEntry {
   imports: string;
   /** Drawing for the shelf, when the component has nothing to show in place. */
   Preview?: ComponentType;
+  /** Hides until someone asks for it, so its page shows the drawing too. */
+  opens: boolean;
 }
 
 type Shape = "full" | "wide" | "tall" | "big" | "one";
@@ -47,6 +50,10 @@ const SHAPES: Record<string, Shape> = {
   Timeline: "tall",
   PosterCard: "tall",
   Terminal: "wide",
+  DropdownMenu: "tall",
+  Drawer: "tall",
+  EmptyState: "full",
+  Banner: "wide",
   Combobox: "tall",
   MultiSelect: "tall",
   DatePicker: "tall",
@@ -120,7 +127,10 @@ function readImport(name: string, examples: CatalogExample[]) {
   ].flatMap(([, names]) => names!.split(",").map((part) => part.trim()));
   const shown = examples.map(({ code }) => code).join("\n");
   const others = listed.filter(
-    (part) => part && part !== name && new RegExp(`<${part}\\b`).test(shown),
+    (part) =>
+      part &&
+      part !== name &&
+      new RegExp(`<${part}\\b|\\b${part}\\(`).test(shown),
   );
   const hooks = [...source.matchAll(/^import \{([^}]*)\} from "react"/gm)]
     .flatMap(([, names]) => names!.split(",").map((part) => part.trim()))
@@ -155,6 +165,7 @@ const entry = (
     examples,
     imports: readImport(name, examples),
     Preview: modules[`./examples/${name}.tsx`]!.Preview,
+    opens: group === "Layers" || name === "Toaster",
   };
 };
 
@@ -286,6 +297,56 @@ export const CATALOG: CatalogEntry[] = [
   entry("Feedback", "atoms", "ProgressBar", "How much is done, in lit cells."),
   entry("Feedback", "atoms", "Spinner", "A short wait with no known length."),
   entry("Feedback", "atoms", "Skeleton", "The shape of what is about to load."),
+  entry(
+    "Feedback",
+    "molecules",
+    "Toaster",
+    "Short messages from anywhere, in one place.",
+  ),
+  entry(
+    "Feedback",
+    "molecules",
+    "Banner",
+    "News about the whole app, from edge to edge.",
+  ),
+  entry(
+    "Feedback",
+    "molecules",
+    "EmptyState",
+    "What to show when there is nothing to show.",
+  ),
+  entry(
+    "Layers",
+    "molecules",
+    "Dialog",
+    "A task that stops the page until it is done.",
+  ),
+  entry(
+    "Layers",
+    "molecules",
+    "AlertDialog",
+    "A question before something is lost.",
+  ),
+  entry(
+    "Layers",
+    "molecules",
+    "Drawer",
+    "Details that slide in beside the page.",
+  ),
+  entry(
+    "Layers",
+    "molecules",
+    "Popover",
+    "Something small to do beside a button.",
+  ),
+  entry("Layers", "molecules", "DropdownMenu", "Actions behind one button."),
+  entry(
+    "Layers",
+    "molecules",
+    "ContextMenu",
+    "The same actions, on right click.",
+  ),
+  entry("Layers", "molecules", "Tooltip", "A few words about a control."),
   entry("Navigation", "molecules", "Topbar", "The bar at the top of a page."),
   entry(
     "Navigation",

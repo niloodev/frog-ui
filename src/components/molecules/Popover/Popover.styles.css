@@ -1,0 +1,18 @@
+.frog-popover {
+  width: max-content;
+  max-width: min(22rem, 100vw - 1rem);
+  padding: var(--frog-space-4);
+  line-height: 1.55;
+}
+
+.frog-popover:focus {
+  outline: 0;
+}
+
+.frog-popover__title {
+  margin-bottom: var(--frog-space-3);
+  color: var(--frog-text-strong);
+  font-family: var(--frog-font-pixel);
+  font-size: var(--frog-pixel-sm);
+  line-height: 1;
+}

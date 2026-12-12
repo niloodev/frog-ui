@@ -7,7 +7,8 @@ export type Status = "Watching" | "Backlog" | "Finished";
 
 export interface Title {
   name: string;
-  art: ArtName;
+  /** Tapes added by hand have none. */
+  art?: ArtName;
   kind: Kind;
   status: Status;
   year: number;
@@ -15,7 +16,13 @@ export interface Title {
   total: number;
   unit: string;
   rating: number;
+  /** When it was last played. */
+  last?: string;
+  /** What is wrong with the tape itself. */
+  tape?: string;
 }
+
+export const KINDS: Kind[] = ["Series", "Film", "Podcast"];
 
 export const KIND_TONES: Record<Kind, Tone> = {
   Series: "success",
@@ -40,6 +47,8 @@ export const TITLES: Title[] = [
     total: 10,
     unit: "eps",
     rating: 5,
+    last: "Last night, until 2 am",
+    tape: "Chewed at episode 3",
   },
   {
     name: "Night Shift Diner",
@@ -51,6 +60,8 @@ export const TITLES: Title[] = [
     total: 24,
     unit: "eps",
     rating: 4,
+    last: "Sunday, with fries",
+    tape: "Smells of onions",
   },
   {
     name: "Low Tide Radio",
@@ -62,6 +73,8 @@ export const TITLES: Title[] = [
     total: 112,
     unit: "eps",
     rating: 4,
+    last: "On the bus, this morning",
+    tape: "Side B hums",
   },
   {
     name: "Kelp",
@@ -73,6 +86,8 @@ export const TITLES: Title[] = [
     total: 104,
     unit: "min",
     rating: 5,
+    last: "In March, with the lights off",
+    tape: "Salt on the label",
   },
   {
     name: "The Last Arcade",
@@ -84,6 +99,8 @@ export const TITLES: Title[] = [
     total: 98,
     unit: "min",
     rating: 3,
+    last: "Twice, the same evening",
+    tape: "Rewound by hand",
   },
   {
     name: "Copper Wires",
@@ -95,6 +112,7 @@ export const TITLES: Title[] = [
     total: 8,
     unit: "eps",
     rating: 0,
+    tape: "Still in the wrapper",
   },
   {
     name: "Frogs at Dawn",
@@ -106,6 +124,7 @@ export const TITLES: Title[] = [
     total: 40,
     unit: "eps",
     rating: 0,
+    tape: "A gift from Bea",
   },
   {
     name: "Orbit Laundry",
@@ -117,5 +136,6 @@ export const TITLES: Title[] = [
     total: 121,
     unit: "min",
     rating: 0,
+    tape: "Label in pencil",
   },
 ];

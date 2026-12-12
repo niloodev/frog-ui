@@ -9,12 +9,14 @@ export interface NavListItem {
   /** Colors the icon while the item is not active. */
   tone?: Tone;
   count?: number;
-  /** Makes it a link. Without it, use `onSelect`. */
+  /** Makes it a link. Needs to come from a source you trust. Without it, use `onSelect`. */
   href?: string;
 }
 
 export interface NavListSection {
   label?: string;
+  /** Shown at the end of the label. */
+  count?: number;
   items: readonly NavListItem[];
 }
 

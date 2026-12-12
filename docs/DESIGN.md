@@ -48,6 +48,9 @@ Camadas: paleta > semântico > destaque e tons > componente. Componente nunca us
 | Pixel | VT323 tem um peso só e letras estreitas: corpo grande, entrelinha 1, nunca abaixo de `pixel-sm` em texto que se lê |
 | Silkscreen | Uma a três palavras, caixa alta, `tracking-caps`. Nunca em frase |
 | Lista que abre | `surface-raised`, `border-strong`, `radius-md`, base de `key-depth` e `shadow-lg`. O item com o foco usa `surface-well` e contorno `border-control`; o escolhido, `accent-deep` e o visto. Classe `frog-popup` para a entrada |
+| Modal | `<dialog>` com a classe `frog-modal`: painel com o fio do fósforo na borda de onde nasce, título em pixel, rodapé em `surface-raised`. Fundo em `overlay` com scanlines |
+| Menu | Item com uma coluna só à esquerda (ícone ou visto). Perigo em vermelho, no fim, depois de uma linha |
+| Aviso | Curto, um por assunto. Com `action` para desfazer, em vez de pergunta, quando dá para voltar atrás |
 | Desenho em pixel | Mapas de caracteres com `tracePixels`: luz em cima à esquerda, sombra embaixo à direita |
 
 ## Acessibilidade (WCAG 2.2 AA)

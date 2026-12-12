@@ -1,4 +1,4 @@
-import { GridBackground, Scanlines } from "@niloodev/frog-ui";
+import { GridBackground, Scanlines, Toaster } from "@niloodev/frog-ui";
 
 import { SiteBar } from "./components/SiteBar";
 import { SiteFooter } from "./components/SiteFooter";
@@ -25,6 +25,7 @@ export function App() {
       <SiteBar page={name ? `${page}/${name}` : page} />
       {page === "components" ? <CatalogPage name={name} /> : <HomePage />}
       <SiteFooter />
+      <Toaster />
       {scanlines && <Scanlines fixed vignette />}
     </>
   );

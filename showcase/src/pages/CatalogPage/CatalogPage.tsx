@@ -96,6 +96,8 @@ function Detail({ entry }: { entry: CatalogEntry }) {
   const next = CATALOG[(index + 1) % CATALOG.length]!;
   const previous = CATALOG.at(index - 1)!;
 
+  const Still = entry.opens ? entry.Preview : undefined;
+
   return (
     <article className="show-detail">
       <header className="show-stack">
@@ -115,6 +117,14 @@ function Detail({ entry }: { entry: CatalogEntry }) {
             {title}
           </h2>
           <div className="show-stage">
+            {position === 0 && Still && (
+              <>
+                <div className="show-stage__still" inert>
+                  <Still />
+                </div>
+                <Text size="sm">That is how it looks. Now try it:</Text>
+              </>
+            )}
             <Component />
           </div>
           <CodeBlock
@@ -298,16 +308,18 @@ export function CatalogPage({ name }: { name?: string }) {
           className="show-catalog__nav"
           activeId={entry?.id}
           sections={[
-            ...GROUPS.map((group) => ({
-              label: group,
-              items: found
-                .filter((item) => item.group === group)
-                .map((item) => ({
+            ...GROUPS.map((group) => {
+              const items = found.filter((item) => item.group === group);
+              return {
+                label: group,
+                count: items.length,
+                items: items.map((item) => ({
                   id: item.id,
                   label: item.name,
                   href: `#/components/${item.id}`,
                 })),
-            })).filter((section) => section.items.length > 0),
+              };
+            }).filter((section) => section.items.length > 0),
           ]}
         />
       </div>

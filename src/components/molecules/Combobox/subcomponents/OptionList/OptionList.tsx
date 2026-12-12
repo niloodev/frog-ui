@@ -3,6 +3,7 @@
 import type { ReactNode, Ref } from "react";
 
 import { CheckIcon } from "@/components/atoms";
+import { cx } from "@/tools";
 
 import type { useOptionList } from "./OptionList.hook";
 
@@ -27,7 +28,10 @@ export function OptionList({
       ref={popupRef}
       popover={list.inline ? undefined : "manual"}
       data-inline={list.inline || undefined}
-      className={list.inline ? "frog-options" : "frog-options frog-popup"}
+      className={cx(
+        "frog-options frog-popup-panel",
+        !list.inline && "frog-popup",
+      )}
       onPointerDown={(event) => event.preventDefault()}
     >
       {list.open && (

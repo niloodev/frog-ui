@@ -1,0 +1,10 @@
+.frog-context-menu {
+  min-width: 0;
+  -webkit-touch-callout: none;
+}
+
+@media (pointer: coarse) {
+  .frog-context-menu {
+    user-select: none;
+  }
+}

@@ -4,7 +4,7 @@ import type { Tone } from "@/tools";
 
 export interface InfoRowProps extends Omit<
   AnchorHTMLAttributes<HTMLElement>,
-  "children"
+  "children" | "onSelect"
 > {
   /** Short name of the fact, such as "Email". */
   label: ReactNode;
@@ -15,6 +15,8 @@ export interface InfoRowProps extends Omit<
   variant?: "framed" | "plain";
   /** Colors the label. */
   tone?: Tone;
+  /** Makes the whole row a button. */
+  onSelect?: () => void;
   /** Makes the row a link. Needs to come from a source you trust. */
   href?: string;
   ref?: Ref<HTMLElement>;

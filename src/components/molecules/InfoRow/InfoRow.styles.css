@@ -29,12 +29,12 @@
   border-bottom: 0;
 }
 
-a.frog-info-row:hover {
+:is(a, button).frog-info-row:hover {
   border-color: color-mix(in srgb, var(--frog-tone) 40%, transparent);
   transform: translateY(-2px);
 }
 
-a.frog-info-row:focus-visible {
+:is(a, button).frog-info-row:focus-visible {
   outline: var(--frog-focus-ring);
   outline-offset: 2px;
 }
@@ -67,4 +67,11 @@ a.frog-info-row:focus-visible {
   color: var(--frog-text-dim);
   font-size: var(--frog-text-xs);
   overflow-wrap: anywhere;
+}
+
+button.frog-info-row {
+  width: 100%;
+  margin: 0;
+  text-align: start;
+  cursor: pointer;
 }

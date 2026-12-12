@@ -22,8 +22,11 @@ export function NavList({
       {sections.map((section, index) => (
         <div key={section.label ?? index} className="frog-nav__section">
           {section.label && (
-            <div id={`${id}-${index}`} className="frog-nav__label">
-              {section.label}
+            <div className="frog-nav__label">
+              <span id={`${id}-${index}`}>{section.label}</span>
+              {section.count !== undefined && (
+                <span className="frog-nav__total">{section.count}</span>
+              )}
             </div>
           )}
           <ul

@@ -18,9 +18,29 @@
 }
 
 .frog-popup {
+  max-height: var(--frog-popup-room, none);
+  position: fixed;
+  inset: auto;
+  margin: 0;
   animation: frog-popup var(--frog-dur-fast) var(--frog-ease-out);
 }
 
 .frog-popup[data-side="top"] {
   --frog-popup-from: 0.25rem;
+}
+
+.frog-popup-panel {
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--frog-border-strong);
+  border-radius: var(--frog-radius-md);
+  background: var(--frog-surface-raised);
+  box-shadow:
+    var(--frog-key-light-soft),
+    0 var(--frog-key-depth) 0 var(--frog-black),
+    var(--frog-shadow-lg);
+  color: var(--frog-text-body);
+  font-family: var(--frog-font-mono);
+  font-size: var(--frog-text-sm);
+  overscroll-behavior: contain;
 }

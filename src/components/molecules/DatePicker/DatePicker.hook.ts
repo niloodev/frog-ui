@@ -1,7 +1,6 @@
 "use client";
 
 import {
-  useEffect,
   useId,
   useImperativeHandle,
   useLayoutEffect,
@@ -10,10 +9,10 @@ import {
 } from "react";
 
 import {
+  useAnchoredPopup,
   useControllableState,
   useFormReset,
   useLateBlur,
-  usePopup,
 } from "@/hooks";
 
 import type { DatePickerProps } from "./DatePicker.types";
@@ -55,11 +54,12 @@ export function useDatePicker({
     onChange: onValueChange,
   });
   const [open, setOpen] = useState(false);
-  usePopup({
+  const { close, popupProps } = useAnchoredPopup({
     open: open && !inline,
+    setOpen,
+    triggerRef: buttonRef,
     anchorRef,
     popupRef,
-    onClose: () => setOpen(false),
   });
   const [checked, setChecked] = useState(false);
   const check = useLateBlur(() => setChecked(true));
@@ -69,21 +69,6 @@ export function useDatePicker({
   });
   const beyond = Boolean(day && ((min && day < min) || (max && day > max)));
   const problem = beyond ? "range" : day && isDayOff?.(day) ? "off" : undefined;
-
-  const close = () => {
-    setOpen(false);
-    buttonRef.current?.focus();
-  };
-  useEffect(() => {
-    if (!open) return;
-    const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key !== "Escape") return;
-      setOpen(false);
-      buttonRef.current?.focus();
-    };
-    document.addEventListener("keydown", onKeyDown);
-    return () => document.removeEventListener("keydown", onKeyDown);
-  }, [open]);
 
   return {
     popupId,
@@ -99,7 +84,7 @@ export function useDatePicker({
     check,
     open,
     setOpen,
-    close,
+    popupProps,
     choose: (next: string) => {
       setDay(next);
       if (!inline) close();

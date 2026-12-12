@@ -18,6 +18,14 @@ if (typeof HTMLElement !== "undefined") {
   HTMLElement.prototype.hidePopover = function () {
     this.style.display = "";
   };
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+  };
+  HTMLDialogElement.prototype.close = function () {
+    this.open = false;
+    this.dispatchEvent(new Event("close"));
+  };
+  Element.prototype.getAnimations = () => [];
 }
 
 if (typeof HTMLInputElement !== "undefined") {

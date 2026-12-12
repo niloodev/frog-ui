@@ -56,7 +56,10 @@
   color: inherit;
   font: inherit;
   font-family: var(--frog-font-mono);
+  overflow: clip;
+  overflow-clip-margin: content-box;
   text-overflow: ellipsis;
+  white-space: nowrap;
   cursor: pointer;
   appearance: none;
 }
