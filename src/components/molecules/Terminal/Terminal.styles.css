@@ -103,3 +103,15 @@
   outline: 2px solid transparent;
   box-shadow: 0 1px 0 var(--frog-accent);
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .frog-terminal__input {
+    caret-animation: manual;
+  }
+}
+
+@media (pointer: coarse) {
+  .frog-terminal__input {
+    font-size: 1rem;
+  }
+}

@@ -4,7 +4,7 @@
 
 Biblioteca pública de componentes React com a estética de terminal retrô do Vee, para os projetos do autor e para quem quiser usar.
 
-**Quem usa:** desenvolvedores React 19, com ou sem Tailwind, em Vite, Next ou Tauri.
+Para quem é e por quê: `docs/PRODUCT.md`.
 
 ### Catálogo da v0.1.0
 

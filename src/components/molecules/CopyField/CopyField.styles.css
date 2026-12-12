@@ -1,0 +1,13 @@
+.frog-copy-field__status {
+  color: var(--frog-accent-text);
+  font-size: var(--frog-text-xs);
+  white-space: nowrap;
+}
+
+.frog-copy-field__status:not(:empty) {
+  margin-right: 0.75rem;
+}
+
+.frog-copy-field__button {
+  margin-right: -0.5rem;
+}

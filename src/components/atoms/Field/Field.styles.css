@@ -25,6 +25,7 @@
 .frog-field__aside {
   color: var(--frog-accent-text);
   font-size: var(--frog-text-xs);
+  line-height: 1;
   font-variant-numeric: tabular-nums;
 }
 
@@ -39,8 +40,25 @@
   color: var(--frog-danger);
 }
 
-.frog-field__message--error::before {
+.frog-field__message--warning {
+  color: var(--frog-amber);
+}
+
+:is(.frog-field__message--error, .frog-field__message--warning)::before {
   margin-right: 0.5em;
   font-weight: 800;
   content: "!" / "";
+}
+
+.frog-field__count {
+  color: var(--frog-text-dim);
+}
+
+.frog-field__count[data-close] {
+  color: var(--frog-amber);
+}
+
+.frog-field__rule {
+  display: block;
+  color: var(--frog-text-dim);
 }

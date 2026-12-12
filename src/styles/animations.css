@@ -9,3 +9,18 @@
     opacity: 0;
   }
 }
+
+@keyframes frog-popup {
+  from {
+    translate: 0 var(--frog-popup-from, -0.25rem);
+    opacity: 0;
+  }
+}
+
+.frog-popup {
+  animation: frog-popup var(--frog-dur-fast) var(--frog-ease-out);
+}
+
+.frog-popup[data-side="top"] {
+  --frog-popup-from: 0.25rem;
+}

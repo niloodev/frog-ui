@@ -25,7 +25,7 @@ export function SegmentedControl<TValue extends string = string>({
 }: SegmentedControlProps<TValue>) {
   const autoName = useId();
   const initial = defaultValue ?? (items[0]?.value as TValue);
-  const [current, setCurrent] = useControllableState({
+  const [current, setCurrent, resetValue] = useControllableState({
     value,
     defaultValue: initial,
     onChange: onValueChange,
@@ -36,7 +36,7 @@ export function SegmentedControl<TValue extends string = string>({
 
   const [resets, setResets] = useState(0);
   useFormReset(elementRef, () => {
-    setCurrent(initial);
+    resetValue();
     setResets((count) => count + 1);
   });
 

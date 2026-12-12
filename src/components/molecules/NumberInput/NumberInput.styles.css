@@ -1,0 +1,39 @@
+.frog-number-input input {
+  font-variant-numeric: tabular-nums;
+  appearance: textfield;
+}
+
+.frog-number-input input::-webkit-inner-spin-button,
+.frog-number-input input::-webkit-outer-spin-button {
+  margin: 0;
+  appearance: none;
+}
+
+.frog-number-input__unit {
+  margin-right: var(--frog-space-2);
+}
+
+.frog-number-input__steps {
+  display: inline-flex;
+  gap: 0.25rem;
+  margin-right: -0.5rem;
+}
+
+.frog-number-input__steps > .frog-icon-button {
+  --frog-icon-button-base: var(--frog-border-strong);
+
+  width: 2rem;
+  height: 1.625rem;
+  color: var(--frog-text-strong);
+}
+
+@media (pointer: coarse) {
+  .frog-number-input__steps {
+    gap: 0.5rem;
+  }
+
+  .frog-number-input__steps > .frog-icon-button {
+    width: 2.5rem;
+    height: 2rem;
+  }
+}

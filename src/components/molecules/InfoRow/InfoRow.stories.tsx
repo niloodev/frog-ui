@@ -30,7 +30,7 @@ export const WithNote: Story = {
 export const LongText: Story = {
   args: {
     value: "a-very-long-address-that-does-not-fit@example.com",
-    note: "Will be cut",
+    note: "Nothing is cut",
   },
   decorators: [
     (Story) => (
@@ -40,3 +40,4 @@ export const LongText: Story = {
     ),
   ],
 };
+export const Plain: Story = { args: { variant: "plain" } };

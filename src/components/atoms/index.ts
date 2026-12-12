@@ -30,6 +30,7 @@ export * from "./StatusDot";
 export * from "./Switch";
 export * from "./Tag";
 export * from "./Text";
+export * from "./Textarea";
 export * from "./TypingText";
 export * from "./VisuallyHidden";
 export * from "./WindowDots";

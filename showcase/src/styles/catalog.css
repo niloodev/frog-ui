@@ -187,6 +187,9 @@
 }
 
 .show-stage > .frog-field,
+.show-stage > .frog-radio-group--cards,
+.show-stage > .frog-combobox,
+.show-stage > .frog-date-picker,
 .show-stage > .frog-progress,
 .show-stage > .frog-alert,
 .show-stage > .frog-card,
@@ -205,6 +208,9 @@
 }
 
 .show-shelf__sample > .frog-field,
+.show-shelf__sample > .frog-radio-group--cards,
+.show-shelf__sample > .frog-combobox,
+.show-shelf__sample > .frog-date-picker,
 .show-shelf__sample > .frog-progress,
 .show-shelf__sample > .frog-alert,
 .show-shelf__sample > .frog-card,
@@ -487,6 +493,10 @@
 :is(.show-stage, .show-shelf__sample)
   > .frog-stack--row:not([class*="--justify"]) {
   justify-content: center;
+}
+
+:is(.show-stage, .show-shelf__sample) > .frog-field:has(> .frog-pin) {
+  width: auto;
 }
 
 .show-shelf__sample > :is(.frog-text, .frog-typing) {

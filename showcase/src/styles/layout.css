@@ -227,6 +227,10 @@ body {
   fill: var(--frog-text-strong);
 }
 
+.show-balance {
+  text-wrap: balance;
+}
+
 .show-nowrap {
   white-space: nowrap;
 }

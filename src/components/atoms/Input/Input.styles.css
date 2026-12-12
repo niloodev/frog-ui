@@ -13,6 +13,7 @@
   cursor: text;
   transition-property: border-color, box-shadow;
   transition-duration: var(--frog-dur-fast);
+  transition-timing-function: var(--frog-ease-out);
 }
 
 .frog-input--sm {
@@ -82,6 +83,7 @@
   font: inherit;
   caret-color: var(--frog-accent-text);
   caret-shape: block;
+  text-overflow: ellipsis;
 }
 
 .frog-input__control::placeholder {
@@ -95,4 +97,20 @@
 
 .frog-input__control::-webkit-search-cancel-button {
   display: none;
+}
+
+@media (pointer: coarse) {
+  .frog-input__control {
+    font-size: 1rem;
+  }
+
+  .frog-input--md {
+    min-height: var(--frog-control-lg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frog-input__control {
+    caret-animation: manual;
+  }
 }

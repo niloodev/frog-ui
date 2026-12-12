@@ -65,3 +65,15 @@
   opacity: 0.45;
   cursor: not-allowed;
 }
+
+@media (pointer: coarse) {
+  .frog-tag__remove {
+    position: relative;
+  }
+
+  .frog-tag__remove::after {
+    position: absolute;
+    inset: -0.625rem -0.5rem;
+    content: "";
+  }
+}

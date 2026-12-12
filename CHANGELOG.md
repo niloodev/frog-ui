@@ -8,7 +8,8 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 - Design tokens with five accents, a custom accent and an optional Tailwind v4 theme.
 - Base components: `Alert`, `Avatar`, `AvatarGroup`, `Badge`, `Button`, `ButtonGroup`, `Code`, `Divider`, `FrogMark`, `Heading`, `Icon` (with 39 glyphs), `IconButton`, `Kbd`, `Link`, `ProgressBar`, `Rating`, `Scanlines`, `Skeleton`, `Spinner`, `Stack`, `StatusDot`, `Tag`, `Text`, `TypingText` and `VisuallyHidden`.
-- Form controls: `Checkbox`, `Field`, `Input`, `SearchField`, `SegmentedControl`, `Select`, `Slider` and `Switch`.
+- Form controls: `AvatarUpload`, `Calendar`, `Checkbox`, `Combobox`, `CopyField`, `DatePicker`, `Field`, `FileUpload`, `Input`, `MultiSelect`, `NumberInput`, `PasswordInput`, `PinInput`, `RadioGroup`, `SearchField`, `SegmentedControl`, `Select`, `Slider`, `Switch`, `TagInput` and `Textarea`.
+- `inline` on `Combobox`, `MultiSelect` and `DatePicker`, which keeps the list or the calendar open in the page.
 - Structure and content: `Card`, `CodeBlock`, `FeaturedCard`, `GridBackground`, `Logo`, `NavList`, `PosterCard`, `SectionHead`, `StatTile`, `Tabs`, `Terminal` and `Window`.
 - Motion and page pieces: `BootLog`, `CountUp`, `InfoRow`, `List`, `Reveal`, `ScrollMeter`, `Timeline` (with `TimelineItem`), `Topbar` and `WindowDots`.
 - Flat material with `data-material="flat"`, and any color as a tone with `--frog-tone`.

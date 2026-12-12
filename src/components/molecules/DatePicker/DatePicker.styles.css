@@ -1,0 +1,55 @@
+.frog-date-picker {
+  min-width: 0;
+}
+
+.frog-date-picker[data-empty] input:not(:focus) {
+  color: var(--frog-text-dim);
+}
+
+.frog-date-picker input::-webkit-calendar-picker-indicator {
+  display: none;
+}
+
+.frog-date-picker__button {
+  margin-right: -0.5rem;
+}
+
+.frog-date-picker__popup {
+  position: fixed;
+  inset: auto;
+  width: clamp(18.5rem, var(--frog-popup-anchor, 18.5rem), 22rem);
+  max-width: calc(100vw - 1rem);
+  max-height: var(--frog-popup-room, none);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--frog-radius-md);
+  background: transparent;
+  box-shadow: var(--frog-shadow-lg);
+}
+
+.frog-date-picker__popup > .frog-calendar {
+  display: grid;
+  width: 100%;
+  border-color: var(--frog-border-strong);
+  background: var(--frog-surface-raised);
+}
+
+.frog-date-picker[data-inline] > .frog-calendar {
+  width: 100%;
+  margin-top: 0.375rem;
+}
+
+@media (forced-colors: none) {
+  .frog-date-picker input::-webkit-datetime-edit-day-field,
+  .frog-date-picker input::-webkit-datetime-edit-month-field,
+  .frog-date-picker input::-webkit-datetime-edit-year-field {
+    background:
+      linear-gradient(oklab(from currentcolor calc((0.3 - l) * 1000) 0 0) 0 0),
+      linear-gradient(var(--frog-accent-text) 0 0);
+    background-blend-mode: multiply;
+    mix-blend-mode: lighten;
+  }
+}

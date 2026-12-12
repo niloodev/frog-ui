@@ -22,5 +22,10 @@ export function useControllableState<TValue>({
     [controlled, current, onChange],
   );
 
-  return [current, setValue] as const;
+  /** Back to the start, unless the parent owns the value. */
+  const reset = () => {
+    if (!controlled) setValue(defaultValue);
+  };
+
+  return [current, setValue, reset] as const;
 }

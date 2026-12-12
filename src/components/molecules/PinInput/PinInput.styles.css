@@ -1,0 +1,121 @@
+.frog-pin {
+  position: relative;
+  display: inline-flex;
+  gap: var(--frog-space-2);
+  align-self: flex-start;
+  max-width: 100%;
+}
+
+.frog-pin--block {
+  align-self: stretch;
+}
+
+.frog-pin--block > .frog-pin__box {
+  flex: 1;
+}
+
+.frog-pin__input {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  font-size: var(--frog-text-lg);
+  cursor: text;
+}
+
+.frog-pin__input:disabled {
+  cursor: not-allowed;
+}
+
+.frog-pin__box {
+  display: grid;
+  flex: 0 1 auto;
+  place-items: center;
+  width: 2.75rem;
+  min-width: 0;
+  height: 3.25rem;
+  border: 1px solid var(--frog-border-control);
+  border-radius: var(--frog-radius-sm);
+  background: var(--frog-surface-sunken);
+  box-shadow: var(--frog-well-shade);
+  color: var(--frog-text-strong);
+  font-family: var(--frog-font-pixel);
+  font-size: var(--frog-pixel-md);
+  line-height: 1;
+}
+
+.frog-pin__box[data-filled] {
+  border-color: var(--frog-accent-dim);
+  color: var(--frog-accent-text);
+  text-shadow: var(--frog-phosphor);
+}
+
+.frog-pin__input:focus-visible ~ .frog-pin__box[data-next] {
+  border-color: var(--frog-accent);
+  outline: 2px solid transparent;
+  box-shadow:
+    var(--frog-well-shade),
+    0 0 0 3px var(--frog-accent-glow);
+}
+
+.frog-pin__input:focus-visible ~ .frog-pin__box[data-next]:empty::before {
+  width: 0.625rem;
+  height: 0.1875rem;
+  align-self: end;
+  margin-bottom: 0.75rem;
+  background: var(--frog-accent);
+  content: "";
+}
+
+.frog-pin--letters > .frog-pin__box {
+  font-family: var(--frog-font-mono);
+  font-size: var(--frog-pixel-sm);
+  font-weight: 700;
+}
+
+.frog-pin[data-selected]:has(:focus) > .frog-pin__box[data-filled] {
+  background: var(--frog-accent-deep);
+}
+
+.frog-pin:has([aria-invalid="true"]) .frog-pin__box {
+  border-color: var(--frog-danger);
+  color: var(--frog-danger);
+  text-shadow: none;
+}
+
+.frog-pin__input[aria-invalid="true"]:focus-visible
+  ~ .frog-pin__box[data-next] {
+  border-color: var(--frog-danger);
+  box-shadow:
+    var(--frog-well-shade),
+    0 0 0 3px color-mix(in srgb, var(--frog-danger) 32%, transparent);
+}
+
+.frog-pin__input[aria-invalid="true"]:focus-visible
+  ~ .frog-pin__box[data-next]:empty::before {
+  background: var(--frog-danger);
+}
+
+.frog-pin:has(:disabled) .frog-pin__box {
+  opacity: 0.5;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frog-pin__input:focus-visible ~ .frog-pin__box[data-next]:empty::before {
+    animation: frog-blink 1.05s step-end infinite;
+  }
+}
+
+.frog-pin[data-selected]:has([aria-invalid="true"]:focus)
+  > .frog-pin__box[data-filled] {
+  background: color-mix(
+    in srgb,
+    var(--frog-danger) 18%,
+    var(--frog-surface-sunken)
+  );
+}

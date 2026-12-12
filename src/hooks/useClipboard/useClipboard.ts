@@ -4,26 +4,30 @@ import { useEffect, useState } from "react";
 
 const COPIED_FOR = 2000;
 
-/** Copies text, says whether it worked and keeps the answer for a moment. */
+/** Copies text, says whether it worked. A failure stays until a copy works. */
 export function useClipboard() {
-  const [status, setStatus] = useState<"idle" | "copied" | "failed">("idle");
+  const [answer, setAnswer] = useState<{
+    status: "idle" | "copied" | "failed";
+  }>({ status: "idle" });
 
   useEffect(() => {
-    if (status === "idle") return;
-    const timer = setTimeout(() => setStatus("idle"), COPIED_FOR);
+    if (answer.status !== "copied") return;
+    const timer = setTimeout(() => setAnswer({ status: "idle" }), COPIED_FOR);
     return () => clearTimeout(timer);
-  }, [status]);
+  }, [answer]);
 
   const copy = async (text: string) => {
     try {
       await navigator.clipboard.writeText(text);
-      setStatus("copied");
+      setAnswer({ status: "copied" });
       return true;
     } catch {
-      setStatus("failed");
+      setAnswer({ status: "failed" });
       return false;
     }
   };
 
-  return { status, copy };
+  const forget = () => setAnswer({ status: "idle" });
+
+  return { status: answer.status, copy, forget };
 }

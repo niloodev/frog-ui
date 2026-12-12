@@ -47,6 +47,11 @@ const SHAPES: Record<string, Shape> = {
   Timeline: "tall",
   PosterCard: "tall",
   Terminal: "wide",
+  Combobox: "tall",
+  MultiSelect: "tall",
+  DatePicker: "tall",
+  Calendar: "tall",
+  FileUpload: "wide",
 };
 
 const SMALL = new Set([
@@ -192,9 +197,33 @@ export const CATALOG: CatalogEntry[] = [
   ),
   entry(
     "Forms",
+    "atoms",
+    "Textarea",
+    "Many lines of text. It can grow and count.",
+  ),
+  entry(
+    "Forms",
+    "molecules",
+    "NumberInput",
+    "An exact number, typed or stepped.",
+  ),
+  entry(
+    "Forms",
+    "molecules",
+    "PasswordInput",
+    "Secret text you can look at. Warns about Caps Lock.",
+  ),
+  entry(
+    "Forms",
     "molecules",
     "SearchField",
     "Text to filter by. Esc clears it.",
+  ),
+  entry(
+    "Forms",
+    "molecules",
+    "PinInput",
+    "A short code. Pasting it just works.",
   ),
   entry(
     "Forms",
@@ -202,7 +231,26 @@ export const CATALOG: CatalogEntry[] = [
     "Select",
     "One choice, with the native picker of the browser.",
   ),
+  entry(
+    "Forms",
+    "molecules",
+    "Combobox",
+    "One choice from a long list, found by typing.",
+  ),
+  entry(
+    "Forms",
+    "molecules",
+    "MultiSelect",
+    "Many choices from a list, found by typing.",
+  ),
+  entry("Forms", "molecules", "TagInput", "Free words, one tag each."),
   entry("Forms", "atoms", "Checkbox", "An option to turn on before saving."),
+  entry(
+    "Forms",
+    "molecules",
+    "RadioGroup",
+    "One choice out of a few, all in sight.",
+  ),
   entry("Forms", "atoms", "Switch", "Turns something on right away."),
   entry("Forms", "atoms", "Slider", "Picks a number by feel."),
   entry(
@@ -212,6 +260,21 @@ export const CATALOG: CatalogEntry[] = [
     "Switches between a few views of the same thing.",
   ),
   entry("Forms", "atoms", "Rating", "A score in stars or hearts."),
+  entry("Forms", "molecules", "Calendar", "A month to pick a day from."),
+  entry("Forms", "molecules", "DatePicker", "A day, typed or picked."),
+  entry(
+    "Forms",
+    "molecules",
+    "FileUpload",
+    "Files dropped or chosen. The sending is yours.",
+  ),
+  entry(
+    "Forms",
+    "molecules",
+    "AvatarUpload",
+    "A picture to change, shown as it will look.",
+  ),
+  entry("Forms", "molecules", "CopyField", "Text that is there to be taken."),
   entry("Feedback", "atoms", "Alert", "A message that stays in the page."),
   entry("Feedback", "atoms", "Badge", "The state of something, in one word."),
   entry(

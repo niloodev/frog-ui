@@ -19,7 +19,7 @@ export function Mosaic() {
         <Heading id="mosaic" size="lg">
           Go ahead, press things
         </Heading>
-        <Text>
+        <Text className="show-balance">
           Everything here works, and it is all{" "}
           <span className="show-nowrap">frog-ui</span>.
         </Text>

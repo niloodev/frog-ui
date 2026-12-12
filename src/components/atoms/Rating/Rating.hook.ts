@@ -20,7 +20,7 @@ export function useRating({
   ref,
 }: RatingHookProps) {
   const id = useId();
-  const [current, setCurrent] = useControllableState({
+  const [current, setCurrent, resetValue] = useControllableState({
     value,
     defaultValue,
     onChange: onValueChange,
@@ -31,7 +31,7 @@ export function useRating({
 
   const [resets, setResets] = useState(0);
   useFormReset(elementRef, () => {
-    setCurrent(defaultValue);
+    resetValue();
     setResets((count) => count + 1);
   });
 

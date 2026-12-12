@@ -42,11 +42,11 @@
     var(--frog-scanlines),
     radial-gradient(
       120% 120% at 25% 0%,
-      color-mix(in srgb, var(--frog-tone) 34%, var(--frog-surface-well)),
+      color-mix(in srgb, var(--frog-tone) 28%, var(--frog-surface-well)),
       color-mix(in srgb, var(--frog-tone) 8%, var(--frog-surface-card))
     );
   box-shadow: var(--frog-key-light-soft);
-  color: color-mix(in srgb, var(--frog-tone) 80%, var(--frog-text-strong));
+  color: color-mix(in srgb, var(--frog-tone) 62%, var(--frog-text-strong));
 }
 
 .frog-avatar__image {

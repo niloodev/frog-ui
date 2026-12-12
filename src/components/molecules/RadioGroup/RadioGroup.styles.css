@@ -1,0 +1,150 @@
+.frog-radio-group {
+  display: grid;
+  gap: 0.5rem;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font-family: var(--frog-font-mono);
+}
+
+.frog-radio-group__label {
+  margin-bottom: 0.4375rem;
+  padding: 0;
+  color: var(--frog-text-body);
+  font-family: var(--frog-font-label);
+  font-size: var(--frog-label-md);
+  line-height: 1.4;
+  letter-spacing: var(--frog-tracking-caps);
+  text-transform: uppercase;
+}
+
+.frog-radio-group__options {
+  display: grid;
+  gap: 0.375rem;
+}
+
+.frog-radio-group--inline > .frog-radio-group__options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem var(--frog-space-5);
+}
+
+.frog-radio {
+  position: relative;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.625rem;
+  min-height: 1.5rem;
+  color: var(--frog-text-strong);
+  font-size: var(--frog-text-sm);
+  line-height: 1.5rem;
+  cursor: pointer;
+}
+
+.frog-radio:has(:disabled) {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.frog-radio__input {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: 0.125rem 0;
+  border: 1px solid var(--frog-border-control);
+  border-radius: 50%;
+  background: var(--frog-surface-sunken);
+  box-shadow: var(--frog-well-shade);
+  cursor: inherit;
+  appearance: none;
+  transition-property: border-color, box-shadow;
+  transition-duration: var(--frog-dur-fast);
+}
+
+.frog-radio:hover > .frog-radio__input:enabled {
+  border-color: var(--frog-accent);
+}
+
+.frog-radio__input::before {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  background: var(--frog-surface-well);
+  transition-property: background-color, box-shadow;
+  transition-duration: var(--frog-dur-fast);
+  content: "";
+}
+
+.frog-radio__input:checked {
+  border-color: var(--frog-accent);
+}
+
+.frog-radio__input:checked::before {
+  background: var(--frog-accent);
+  box-shadow: 0 0 8px var(--frog-accent-glow);
+}
+
+.frog-radio__input:focus-visible {
+  outline: var(--frog-focus-ring);
+  outline-offset: 2px;
+}
+
+.frog-radio__text {
+  min-width: 0;
+}
+
+.frog-radio__description {
+  display: block;
+  color: var(--frog-text-dim);
+  font-size: var(--frog-text-xs);
+  line-height: 1.45;
+}
+
+.frog-radio-group--cards > .frog-radio-group__options {
+  gap: var(--frog-space-2);
+}
+
+.frog-radio-group--cards.frog-radio-group--inline > .frog-radio-group__options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+}
+
+.frog-radio-group--cards .frog-radio {
+  padding: 0.75rem 0.875rem;
+  border: 1px solid var(--frog-border);
+  border-radius: var(--frog-radius-md);
+  background: var(--frog-panel-sheen), var(--frog-surface-card);
+  box-shadow: var(--frog-panel-edge);
+  transition-property: border-color, background-color;
+  transition-duration: var(--frog-dur-fast);
+}
+
+.frog-radio-group--cards .frog-radio:hover:not(:has(:disabled)) {
+  border-color: var(--frog-border-control);
+}
+
+.frog-radio-group--cards .frog-radio:has(:checked) {
+  border-color: var(--frog-accent-dim);
+  background: var(--frog-accent-deep);
+}
+
+.frog-radio-group--cards .frog-radio:has(:checked) .frog-radio__description {
+  color: var(--frog-text-body);
+}
+
+.frog-radio-group[aria-invalid="true"] .frog-radio__input {
+  border-color: var(--frog-danger);
+}
+
+@media (forced-colors: active) {
+  .frog-radio__input {
+    appearance: auto;
+  }
+
+  .frog-radio__input::before {
+    display: none;
+  }
+}

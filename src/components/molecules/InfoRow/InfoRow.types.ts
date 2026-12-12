@@ -9,8 +9,10 @@ export interface InfoRowProps extends Omit<
   /** Short name of the fact, such as "Email". */
   label: ReactNode;
   value: ReactNode;
-  /** More about it, cut when there is no room. */
+  /** More about it. Goes under the value when there is no room. */
   note?: ReactNode;
+  /** `"plain"` leaves only a line between the facts. */
+  variant?: "framed" | "plain";
   /** Colors the label. */
   tone?: Tone;
   /** Makes the row a link. Needs to come from a source you trust. */

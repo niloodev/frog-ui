@@ -18,7 +18,7 @@ const NUMBER: Rule = ["number", `\\b\\d[\\w.%]*`];
 
 export const CODE_RULES: Record<CodeLanguage, readonly Rule[]> = {
   tsx: [
-    ["plain", `(?<=[^=]>\\s*)[^<>{}=;()]*[^<>{}=;()\\s](?=\\s*<)`],
+    ["plain", `(?<=[^=]>)[^<>{}=;()]+(?=<)`],
     ["comment", `//[^\\n]*|/\\*[^]*?\\*/`],
     STRING,
     ["tag", `(?<=</?)[A-Za-z][\\w.]*`],

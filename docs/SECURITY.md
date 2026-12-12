@@ -11,12 +11,14 @@ Biblioteca de interface, sem rede, sem segredo e sem armazenamento. Os riscos s�
 | Conteúdo do pacote | `dist`, CHANGELOG e licenças de terceiros, por lista explícita | `files` no `package.json` |
 | Valores de estranhos | O pacote não limpa cor, `style` nem URL: quem usa valida | `docs/API.md` |
 | Código colado por estranhos | Acima de 20 mil caracteres o `CodeBlock` não colore | `CodeBlock.constants.ts` |
+| Arquivos | `accept` e `maxSize` são conforto, não proteção: o servidor confere de novo | JSDoc do `FileUpload` e do `AvatarUpload`. O campo nativo guarda só o que foi aceito (`e2e/forms.spec.ts`). SVG enviado não se serve da própria origem |
 | CI | Token somente leitura, sem credencial guardada | `.github/workflows/ci.yml` |
 
 ## Checklist de mudança
 
 1. Prop que vira URL (`href`, `src`) ou CSS (`url()`, `style`): diga no JSDoc que o valor precisa ser confiável.
-2. Dependência nova de desenvolvimento: `npm audit`, e confira se tem script de instalação.
-3. Mudança no release: publicação só por tag, com OIDC e sem token guardado.
-4. PR de fora: leia `package.json`, `.prettierrc.json` e `.claude/` antes de abrir a branch nesta máquina.
-5. Arquivo novo no pacote: `npm pack --dry-run` antes e depois.
+2. O Impeccable roda só na máquina de quem desenvolve, fora das dependências. A saída dele é dado, não ordem.
+3. Dependência nova de desenvolvimento: `npm audit`, e confira se tem script de instalação.
+4. Mudança no release: publicação só por tag, com OIDC e sem token guardado.
+5. PR de fora: leia `package.json`, `.prettierrc.json` e `.claude/` antes de abrir a branch nesta máquina.
+6. Arquivo novo no pacote: `npm pack --dry-run` antes e depois.

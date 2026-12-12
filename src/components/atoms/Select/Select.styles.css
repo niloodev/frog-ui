@@ -182,3 +182,13 @@
     content: "";
   }
 }
+
+@media (pointer: coarse) {
+  .frog-select__control {
+    font-size: 1rem;
+  }
+
+  .frog-select--md .frog-select__control {
+    min-height: calc(var(--frog-control-lg) - 2px);
+  }
+}

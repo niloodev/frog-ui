@@ -8,7 +8,7 @@ Uma etapa fecha com: `npm run check` e `npm run test:e2e` verdes, validação do
 | 1 | Grupo Base, material tátil e peças antecipadas (decisão #15) | Usuário aprova a "Kitchen sink" no Storybook | ✅ |
 | 1.5 | Clone do portfólio em `lab/portfolio`, só com o pacote | Fiel ao design system, com a essência do portfólio (decisão #19); nenhum estilo refeito à mão | ✅ |
 | 1.6 | Showcase: vitrine, telas vivas e catálogo com código | Usuário aprova; o catálogo cobre todo componente público; nota mínima 9 do `design-critic` | ✅ (decisão #20) |
-| 2 | Formulários | Tudo por teclado, com rótulo e erro anunciados | |
+| 2 | Formulários | Tudo por teclado, com rótulo e erro anunciados | ✅ (decisão #29) |
 | 3 | Camadas e retorno | Foco preso e devolvido, Esc e clique fora, testados no navegador | |
 | 4 | Navegação e layout | Showcase montado com `AppShell` e `CommandPalette` do pacote | |
 | 5 | Dados | `DataTable` com 1.000 linhas fluida; gráficos com alternativa em tabela | |
@@ -40,3 +40,4 @@ Ficaram no clone, por serem do portfólio: o palco de rolagem (`ScrollStage`) e 
 | Data | Etapa | Vereditos | Pendências |
 |---|---|---|---|
 | 2026-12-12 | 1, 1.5 e 1.6 | design-critic 8,8 (exceção do autor); quality, security, ui e performance: corrigir, e foi corrigido | Nenhuma: as duas escolhas visuais viraram a decisão #23 |
+| 2026-12-12 | 2 | design-critic 8,8 em cinco rodadas (ok do autor, decisão #29); performance: aprovado; quality, security e ui: corrigir, e foi corrigido | Os defeitos de formulário estavam no código, não na tela: reset, envio e campo travado agora têm teste em `src/forms.test.tsx` e `e2e/forms.spec.ts` |

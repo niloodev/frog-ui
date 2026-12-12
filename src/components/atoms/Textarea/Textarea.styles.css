@@ -1,0 +1,69 @@
+.frog-textarea {
+  box-sizing: border-box;
+  width: 100%;
+  min-height: var(--frog-control-lg);
+  margin: 0;
+  padding: 0.625rem var(--frog-space-3);
+  border: 1px solid var(--frog-border-control);
+  border-radius: var(--frog-radius-sm);
+  outline: 2px solid transparent;
+  background: var(--frog-surface-sunken);
+  box-shadow: var(--frog-well-shade);
+  color: var(--frog-text-strong);
+  font-family: var(--frog-font-mono);
+  font-size: var(--frog-text-sm);
+  line-height: 1.6;
+  resize: vertical;
+  caret-color: var(--frog-accent-text);
+  transition-property: border-color, box-shadow;
+  transition-duration: var(--frog-dur-fast);
+  transition-timing-function: var(--frog-ease-out);
+}
+
+.frog-textarea--grow {
+  max-height: 24rem;
+  field-sizing: content;
+}
+
+.frog-textarea::placeholder {
+  color: var(--frog-text-dim);
+  opacity: 1;
+}
+
+.frog-textarea:hover {
+  border-color: var(--frog-text-dim);
+}
+
+.frog-textarea:focus-visible {
+  border-color: var(--frog-accent);
+  box-shadow:
+    var(--frog-well-shade),
+    0 0 0 3px var(--frog-accent-glow);
+}
+
+.frog-textarea[aria-invalid="true"] {
+  border-color: var(--frog-danger);
+}
+
+.frog-textarea[aria-invalid="true"]:focus-visible {
+  box-shadow:
+    var(--frog-well-shade),
+    0 0 0 3px color-mix(in srgb, var(--frog-danger) 32%, transparent);
+}
+
+.frog-textarea:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+@media (pointer: coarse) {
+  .frog-textarea {
+    font-size: 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .frog-textarea {
+    caret-animation: manual;
+  }
+}

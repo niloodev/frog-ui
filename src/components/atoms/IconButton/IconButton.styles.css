@@ -1,5 +1,6 @@
 .frog-icon-button {
   --frog-icon-button-edge: transparent;
+  --frog-icon-button-base: var(--frog-black);
 
   position: relative;
   display: inline-grid;
@@ -47,7 +48,7 @@
   background: var(--frog-surface-raised);
   box-shadow:
     var(--frog-key-light-soft),
-    0 var(--frog-key-depth) 0 var(--frog-black);
+    0 var(--frog-key-depth) 0 var(--frog-icon-button-base);
 }
 
 .frog-icon-button--outline:where(:not(:disabled)):hover {
@@ -57,7 +58,7 @@
 .frog-icon-button--outline:where(:not(:disabled)):active {
   box-shadow:
     var(--frog-key-light-soft),
-    0 min(1px, var(--frog-key-depth)) 0 var(--frog-black);
+    0 min(1px, var(--frog-key-depth)) 0 var(--frog-icon-button-base);
   transform: translateY(2px);
 }
 
