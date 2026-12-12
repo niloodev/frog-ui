@@ -1,0 +1,19 @@
+:root {
+  --frog-surface-app: var(--frog-gray-950);
+  --frog-surface-card: var(--frog-gray-900);
+  --frog-surface-raised: var(--frog-gray-850);
+  --frog-surface-well: var(--frog-gray-800);
+  --frog-overlay: rgb(7 8 10 / 0.66);
+
+  --frog-text-strong: var(--frog-gray-100);
+  --frog-text-body: var(--frog-gray-300);
+  --frog-text-dim: var(--frog-gray-400);
+  --frog-text-faint: var(--frog-gray-600);
+
+  --frog-border: var(--frog-gray-700);
+  --frog-border-strong: var(--frog-gray-600);
+  --frog-border-control: var(--frog-gray-500);
+
+  --frog-link: var(--frog-cyan);
+  --frog-danger: var(--frog-red);
+}

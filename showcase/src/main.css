@@ -1,0 +1,16 @@
+body {
+  margin: 0;
+}
+
+.show-page {
+  padding: var(--frog-space-6);
+}
+
+.show-title {
+  margin: 0;
+  color: var(--frog-accent);
+  font-family: var(--frog-font-pixel);
+  font-size: var(--frog-pixel-xl);
+  font-weight: 400;
+  line-height: 1;
+}

@@ -1,0 +1,39 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(npm run check)",
+      "Bash(npm run lint)",
+      "Bash(npm run format)",
+      "Bash(npm run format:check)",
+      "Bash(npm run typecheck)",
+      "Bash(npm run build)",
+      "Bash(npm run build:storybook)",
+      "Bash(npm run build:showcase)",
+      "Bash(npm run size)",
+      "Bash(npm run test:e2e)",
+      "Bash(npm test)",
+      "Bash(git status)",
+      "Bash(git status --short)",
+      "Bash(git diff)",
+      "Bash(git diff HEAD)",
+      "Bash(git diff HEAD --stat)",
+      "Bash(git diff main...HEAD)",
+      "Bash(git diff main...HEAD --stat)",
+      "Bash(git log --oneline main..HEAD)",
+      "Bash(git ls-files --others --exclude-standard)"
+    ]
+  },
+  "hooks": {
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash \"$CLAUDE_PROJECT_DIR/.claude/hooks/format.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,27 @@
+:root {
+  --frog-radius-sm: 3px;
+  --frog-radius-md: 5px;
+  --frog-radius-lg: 8px;
+  --frog-radius-full: 999px;
+
+  --frog-shadow-sm: 0 1px 2px rgb(0 0 0 / 0.45);
+  --frog-shadow-md: 0 6px 20px rgb(0 0 0 / 0.5);
+  --frog-shadow-lg: 0 16px 48px rgb(0 0 0 / 0.6);
+
+  --frog-ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --frog-ease-in-out: cubic-bezier(0.4, 0, 0.2, 1);
+  --frog-dur-fast: 110ms;
+  --frog-dur-med: 200ms;
+  --frog-dur-slow: 320ms;
+
+  --frog-grid-line: rgb(255 255 255 / 0.022);
+  --frog-scanline: rgb(0 0 0 / 0.16);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --frog-dur-fast: 0.01ms;
+    --frog-dur-med: 0.01ms;
+    --frog-dur-slow: 0.01ms;
+  }
+}

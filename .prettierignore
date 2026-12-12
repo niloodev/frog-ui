@@ -1,0 +1,9 @@
+node_modules
+dist
+storybook-static
+showcase/dist
+coverage
+test-results
+playwright-report
+package-lock.json
+*.md

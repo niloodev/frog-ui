@@ -1,0 +1,48 @@
+.frog-tone-accent {
+  --frog-tone: var(--frog-accent);
+  --frog-tone-on: var(--frog-accent-on);
+}
+
+.frog-tone-neutral {
+  --frog-tone: var(--frog-text-body);
+  --frog-tone-on: var(--frog-black);
+}
+
+.frog-tone-success {
+  --frog-tone: var(--frog-green);
+  --frog-tone-on: var(--frog-green-on);
+}
+
+.frog-tone-warning {
+  --frog-tone: var(--frog-amber);
+  --frog-tone-on: var(--frog-amber-on);
+}
+
+.frog-tone-danger {
+  --frog-tone: var(--frog-red);
+  --frog-tone-on: var(--frog-red-on);
+}
+
+.frog-tone-info {
+  --frog-tone: var(--frog-cyan);
+  --frog-tone-on: var(--frog-cyan-on);
+}
+
+.frog-tone-highlight {
+  --frog-tone: var(--frog-magenta);
+  --frog-tone-on: var(--frog-magenta-on);
+}
+
+[class*="frog-tone-"] {
+  --frog-tone-dim: color-mix(
+    in srgb,
+    var(--frog-tone) 46%,
+    var(--frog-surface-card)
+  );
+  --frog-tone-deep: color-mix(
+    in srgb,
+    var(--frog-tone) 12%,
+    var(--frog-surface-card)
+  );
+  --frog-tone-glow: color-mix(in srgb, var(--frog-tone) 28%, transparent);
+}

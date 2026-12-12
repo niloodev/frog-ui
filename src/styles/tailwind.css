@@ -1,0 +1,45 @@
+@theme inline {
+  --color-background: var(--frog-surface-app);
+  --color-foreground: var(--frog-text-strong);
+
+  --color-surface-card: var(--frog-surface-card);
+  --color-surface-raised: var(--frog-surface-raised);
+  --color-surface-well: var(--frog-surface-well);
+
+  --color-text-strong: var(--frog-text-strong);
+  --color-text-body: var(--frog-text-body);
+  --color-text-dim: var(--frog-text-dim);
+  --color-text-faint: var(--frog-text-faint);
+
+  --color-border-default: var(--frog-border);
+  --color-border-strong: var(--frog-border-strong);
+
+  --color-accent: var(--frog-accent);
+  --color-accent-bright: var(--frog-accent-bright);
+  --color-accent-dim: var(--frog-accent-dim);
+  --color-accent-deep: var(--frog-accent-deep);
+  --color-accent-glow: var(--frog-accent-glow);
+  --color-accent-on: var(--frog-accent-on);
+
+  --color-green: var(--frog-green);
+  --color-azure: var(--frog-azure);
+  --color-amber: var(--frog-amber);
+  --color-cyan: var(--frog-cyan);
+  --color-magenta: var(--frog-magenta);
+  --color-red: var(--frog-red);
+  --color-link: var(--frog-link);
+
+  --font-mono: var(--frog-font-mono);
+  --font-pixel: var(--frog-font-pixel);
+
+  --radius-sm: var(--frog-radius-sm);
+  --radius-md: var(--frog-radius-md);
+  --radius-lg: var(--frog-radius-lg);
+
+  --shadow-sm: var(--frog-shadow-sm);
+  --shadow-md: var(--frog-shadow-md);
+  --shadow-lg: var(--frog-shadow-lg);
+
+  --ease-out: var(--frog-ease-out);
+  --ease-in-out: var(--frog-ease-in-out);
+}

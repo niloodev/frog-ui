@@ -1,0 +1,27 @@
+:root {
+  --frog-black: #07080a;
+  --frog-gray-950: #0c0e12;
+  --frog-gray-900: #14171d;
+  --frog-gray-850: #1b1f27;
+  --frog-gray-800: #232833;
+  --frog-gray-700: #2a3039;
+  --frog-gray-600: #3a414d;
+  --frog-gray-500: #6c7686;
+  --frog-gray-400: #8791a1;
+  --frog-gray-300: #9aa4b2;
+  --frog-gray-100: #e8ecf1;
+
+  --frog-green: #4ee98a;
+  --frog-azure: #4d8bff;
+  --frog-amber: #f5c451;
+  --frog-cyan: #5cc8e8;
+  --frog-magenta: #e16bd0;
+  --frog-red: #ff6b6b;
+
+  --frog-green-on: #04160c;
+  --frog-azure-on: #08152e;
+  --frog-amber-on: #1c1403;
+  --frog-cyan-on: #04161c;
+  --frog-magenta-on: #1d0519;
+  --frog-red-on: #1f0505;
+}

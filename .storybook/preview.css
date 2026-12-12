@@ -1,0 +1,16 @@
+body.sb-show-main {
+  padding: 0 !important;
+  background: var(--frog-surface-app);
+}
+
+.frog-story {
+  padding: 32px;
+}
+
+.sb-main-fullscreen .frog-story {
+  padding: 0;
+}
+
+.docs-story .frog-story {
+  padding: 24px;
+}

@@ -1,0 +1,17 @@
+node_modules/
+dist/
+storybook-static/
+showcase/dist/
+coverage/
+test-results/
+playwright-report/
+*.tsbuildinfo
+*.tgz
+*.log
+.env*
+!.env.example
+.DS_Store
+.idea/
+.vscode/*
+!.vscode/extensions.json
+.claude/settings.local.json

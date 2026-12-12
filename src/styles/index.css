@@ -1,0 +1,7 @@
+@layer frog.tokens, frog.base, frog.components, frog.utilities;
+
+@import "./tokens/index.css" layer(frog.tokens);
+@import "./base.css" layer(frog.base);
+@import "./animations.css" layer(frog.base);
+@import "./components.css" layer(frog.components);
+@import "./utilities.css" layer(frog.utilities);

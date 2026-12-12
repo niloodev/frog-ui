@@ -1,0 +1,23 @@
+.frog-root {
+  color-scheme: dark;
+  background-color: var(--frog-surface-app);
+  color: var(--frog-text-body);
+  font-family: var(--frog-font-mono);
+  font-size: var(--frog-text-md);
+  line-height: var(--frog-leading-normal);
+  accent-color: var(--frog-accent);
+  scrollbar-width: thin;
+  scrollbar-color: var(--frog-border-strong) transparent;
+  -webkit-font-smoothing: antialiased;
+}
+
+.frog-root ::selection {
+  background: var(--frog-accent);
+  color: var(--frog-accent-on);
+}
+
+[class*="frog-"],
+[class*="frog-"]::before,
+[class*="frog-"]::after {
+  box-sizing: border-box;
+}

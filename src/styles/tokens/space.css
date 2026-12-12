@@ -1,0 +1,15 @@
+:root {
+  --frog-space-1: 0.25rem;
+  --frog-space-2: 0.5rem;
+  --frog-space-3: 0.75rem;
+  --frog-space-4: 1rem;
+  --frog-space-5: 1.5rem;
+  --frog-space-6: 2rem;
+  --frog-space-7: 3rem;
+  --frog-space-8: 4rem;
+  --frog-space-9: 6rem;
+
+  --frog-control-sm: 1.875rem;
+  --frog-control-md: 2.375rem;
+  --frog-control-lg: 2.75rem;
+}

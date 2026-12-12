@@ -1,0 +1,85 @@
+// @vitest-environment node
+import { readdirSync, readFileSync } from "node:fs";
+import { basename, join } from "node:path";
+
+import { describe, expect, it } from "vitest";
+
+import { contrast, mix, readTokens } from "./styles.utils";
+
+const STYLES = join(import.meta.dirname);
+const COMPONENTS = join(STYLES, "../components");
+
+const tokens = readTokens(
+  ["palette", "semantic"].map((file) =>
+    readFileSync(join(STYLES, `tokens/${file}.css`), "utf8"),
+  ),
+);
+const color = (name: string) => tokens(`--frog-${name}`);
+
+const SURFACES = [
+  "surface-app",
+  "surface-card",
+  "surface-raised",
+  "surface-well",
+];
+const ACCENTS = ["green", "azure", "amber", "cyan", "magenta", "red"];
+
+describe("contrast (WCAG 2.2 AA)", () => {
+  it.each(
+    ["text-strong", "text-body", "text-dim"].flatMap((text) =>
+      SURFACES.map((surface) => [text, surface] as const),
+    ),
+  )("%s on %s is at least 4.5:1", (text, surface) => {
+    expect(contrast(color(text), color(surface))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each(
+    ACCENTS.flatMap((accent) =>
+      SURFACES.slice(0, 3).map((surface) => [accent, surface] as const),
+    ),
+  )("%s as text on %s is at least 4.5:1", (accent, surface) => {
+    expect(contrast(color(accent), color(surface))).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each(ACCENTS)("text on a solid %s fill is at least 4.5:1", (accent) => {
+    expect(
+      contrast(color(`${accent}-on`), color(accent)),
+    ).toBeGreaterThanOrEqual(4.5);
+  });
+
+  it.each(ACCENTS)(
+    "%s text on its own tinted fill is at least 4.5:1",
+    (accent) => {
+      const fill = mix(color(accent), color("surface-card"), 0.12);
+
+      expect(contrast(color(accent), fill)).toBeGreaterThanOrEqual(4.5);
+    },
+  );
+
+  it.each(SURFACES.slice(0, 3))(
+    "control borders on %s are at least 3:1",
+    (surface) => {
+      expect(
+        contrast(color("border-control"), color(surface)),
+      ).toBeGreaterThanOrEqual(3);
+    },
+  );
+});
+
+describe("component styles", () => {
+  it("every unit stylesheet is listed in components.css", () => {
+    const listed = [
+      ...readFileSync(join(STYLES, "components.css"), "utf8").matchAll(
+        /@import "\.\.\/components\/([^"]+)"/g,
+      ),
+    ].map((match) => match[1]);
+    const existing = readdirSync(COMPONENTS, { recursive: true })
+      .map(String)
+      .filter((file) => file.endsWith(".styles.css"));
+
+    expect(listed.toSorted()).toEqual(existing.toSorted());
+    expect(new Set(listed.map((file) => basename(file!))).size).toBe(
+      listed.length,
+    );
+  });
+});

@@ -1,0 +1,46 @@
+:root,
+[data-accent="green"] {
+  --frog-accent: var(--frog-green);
+  --frog-accent-on: var(--frog-green-on);
+}
+
+[data-accent="azure"] {
+  --frog-accent: var(--frog-azure);
+  --frog-accent-on: var(--frog-azure-on);
+}
+
+[data-accent="amber"] {
+  --frog-accent: var(--frog-amber);
+  --frog-accent-on: var(--frog-amber-on);
+}
+
+[data-accent="cyan"] {
+  --frog-accent: var(--frog-cyan);
+  --frog-accent-on: var(--frog-cyan-on);
+}
+
+[data-accent="magenta"] {
+  --frog-accent: var(--frog-magenta);
+  --frog-accent-on: var(--frog-magenta-on);
+}
+
+[data-accent="custom"] {
+  --frog-accent-on: oklch(
+    from var(--frog-accent) clamp(0.14, (0.6 - l) * 1000, 1) 0 0
+  );
+}
+
+:root,
+[data-accent] {
+  --frog-accent-bright: color-mix(in srgb, var(--frog-accent) 78%, #ffffff);
+  --frog-accent-dim: color-mix(in srgb, var(--frog-accent) 62%, #000000);
+  --frog-accent-deep: color-mix(
+    in srgb,
+    var(--frog-accent) 20%,
+    var(--frog-black)
+  );
+  --frog-accent-glow: color-mix(in srgb, var(--frog-accent) 28%, transparent);
+  --frog-focus-ring:
+    0 0 0 2px var(--frog-surface-app), 0 0 0 4px var(--frog-accent);
+  --frog-field-ring: 0 0 0 3px var(--frog-accent-glow);
+}

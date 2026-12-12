@@ -1,0 +1,59 @@
+import { AxeBuilder } from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+const STORYBOOK = "http://localhost:6106";
+const ACCENTS = ["green", "azure", "amber", "cyan", "magenta"];
+const WIDTHS = [320, 768, 1280];
+
+interface StoryEntry {
+  id: string;
+  type: string;
+  tags?: string[];
+}
+
+const index = (await fetch(`${STORYBOOK}/index.json`).then((response) =>
+  response.json(),
+)) as { entries: Record<string, StoryEntry> };
+const stories = Object.values(index.entries).filter(
+  (entry) => entry.type === "story",
+);
+
+for (const story of stories) {
+  test(`${story.id} is accessible and fits every width`, async ({ page }) => {
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    await page.goto(`${STORYBOOK}/iframe.html?id=${story.id}&viewMode=story`);
+    const root = page.locator(".frog-story");
+    await expect(root).toBeAttached();
+
+    for (const accent of ACCENTS) {
+      await root.evaluate((element, value) => {
+        element.dataset.accent = value;
+      }, accent);
+      const { violations } = await new AxeBuilder({ page })
+        .disableRules(["region", "page-has-heading-one", "landmark-one-main"])
+        .analyze();
+      expect(
+        violations.map(
+          (violation) =>
+            `${accent}: ${violation.id} ${violation.nodes.map((node) => node.target).join(" | ")}`,
+        ),
+      ).toEqual([]);
+    }
+
+    for (const width of WIDTHS) {
+      await page.setViewportSize({ width, height: 800 });
+      const overflow = await page.evaluate(
+        () =>
+          document.documentElement.scrollWidth -
+          document.documentElement.clientWidth,
+      );
+      expect(overflow, `horizontal overflow at ${width}px`).toBeLessThanOrEqual(
+        0,
+      );
+    }
+
+    expect(errors).toEqual([]);
+  });
+}
