@@ -3,6 +3,7 @@
 import { useId } from "react";
 
 import { Field } from "@/components/atoms";
+import { fieldAria } from "@/components/atoms/Field";
 import { cx } from "@/tools";
 
 import { usePinInput } from "./PinInput.hook";
@@ -66,13 +67,7 @@ export function PinInput({
           autoCapitalize="characters"
           spellCheck={false}
           {...props}
-          aria-invalid={error ? true : props["aria-invalid"]}
-          aria-describedby={
-            cx(
-              props["aria-describedby"],
-              Boolean(error || hint) && `${controlId}-message`,
-            ) || undefined
-          }
+          {...fieldAria(controlId, { hint, error }, props)}
           className="frog-pin__input"
           value={pin.code}
           onChange={(event) => {

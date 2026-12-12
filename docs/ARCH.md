@@ -29,7 +29,7 @@ FOLHA       src/tools, src/styles          helpers genéricos; tokens e CSS glob
 | `X.utils.ts` | Funções puras da unidade | opcional |
 | `X.test.tsx` | Testes ao lado da unidade | quando há lógica |
 | `X.stories.tsx` | Estados, variações e casos extremos | todo componente público |
-| `subcomponents/` | Filhos usados só por X, nunca exportados | opcional |
+| `subcomponents/` | Filhos de X. Peças irmãs podem usar pelo barrel de X; `src/index.ts` nunca exporta | opcional |
 | `index.ts` | Única porta de entrada | sempre |
 
 Folha de estilo nova entra em `src/styles/components.css` (um teste cobra isso).

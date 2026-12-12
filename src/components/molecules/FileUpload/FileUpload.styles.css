@@ -45,7 +45,7 @@
   border-color: var(--frog-danger);
   box-shadow:
     var(--frog-well-shade),
-    0 0 0 3px color-mix(in srgb, var(--frog-danger) 32%, transparent);
+    0 0 0 3px var(--frog-danger-glow);
 }
 
 .frog-file-upload[data-invalid] > .frog-file-upload__icon {
@@ -115,7 +115,7 @@
 }
 
 .frog-file-upload__name > :first-child {
-  max-width: round(down, 100% - 10ch, 1ch);
+  max-width: round(down, 100% - var(--frog-file-tail), 1ch);
   overflow: hidden;
   text-overflow: ellipsis;
 }

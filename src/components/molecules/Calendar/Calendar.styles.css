@@ -3,7 +3,7 @@
   grid-template-columns: minmax(0, 1fr);
   gap: var(--frog-space-2);
   box-sizing: border-box;
-  width: min(100%, 18.5rem);
+  width: min(100%, var(--frog-calendar-width));
   padding: var(--frog-space-3);
   container-type: inline-size;
   border: 1px solid var(--frog-border);

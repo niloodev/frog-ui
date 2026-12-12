@@ -48,7 +48,7 @@
   border-color: var(--frog-danger);
   box-shadow:
     var(--frog-well-shade),
-    0 0 0 3px color-mix(in srgb, var(--frog-danger) 32%, transparent);
+    0 0 0 3px var(--frog-danger-glow);
 }
 
 .frog-input:has(.frog-input__control:disabled) {

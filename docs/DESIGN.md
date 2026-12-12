@@ -19,7 +19,7 @@ Camadas: paleta > semântico > destaque e tons > componente. Componente nunca us
 | Espaço | `space-1` a `space-9`, base de 4px. Altura de controle: `control-sm`, `-md`, `-lg` |
 | Forma | `radius-sm` 3px (controles), `-md` 5px (cartões), `-lg` 8px (janelas), `-full` (pontos e trilhos) |
 | Movimento | `dur-fast` 110ms, `-med` 200ms, `-slow` 320ms, `ease-out`. Com movimento reduzido viram ~0 |
-| Foco | `outline: var(--frog-focus-ring)`, com `outline-offset` |
+| Foco | `outline: var(--frog-focus-ring)`, com `outline-offset`. Campo: halo `accent-glow`, e `danger-glow` com erro |
 
 - **Destaque:** `data-accent` em qualquer subárvore (`green`, `azure`, `amber`, `cyan`, `magenta`). Cor própria: `data-accent="custom"` + `--frog-accent`.
 - `success` é sempre verde e `danger` sempre vermelho, qualquer que seja o destaque.

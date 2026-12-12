@@ -3,6 +3,7 @@
 import { useId } from "react";
 
 import { Avatar, Button, ImageIcon } from "@/components/atoms";
+import { fieldAria } from "@/components/atoms/Field";
 import { writeSize } from "@/components/molecules/FileUpload";
 import { cx } from "@/tools";
 
@@ -67,13 +68,7 @@ export function AvatarUpload({
           type="file"
           accept={accept}
           aria-label={`${label}: ${changeLabel}`}
-          aria-invalid={missing ? true : props["aria-invalid"]}
-          aria-describedby={
-            cx(
-              props["aria-describedby"],
-              Boolean(message) && `${controlId}-message`,
-            ) || undefined
-          }
+          {...fieldAria(controlId, { hint: message, error: missing }, props)}
           className="frog-avatar-upload__input"
           onChange={(event) => {
             onChange?.(event);

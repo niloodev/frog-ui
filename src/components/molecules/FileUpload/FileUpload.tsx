@@ -1,6 +1,7 @@
 "use client";
 
 import { useId } from "react";
+import type { CSSProperties } from "react";
 
 import {
   Field,
@@ -9,7 +10,7 @@ import {
   UploadIcon,
   XIcon,
 } from "@/components/atoms";
-import { FieldCount } from "@/components/atoms/Field";
+import { FieldCount, fieldAria } from "@/components/atoms/Field";
 import { cx } from "@/tools";
 
 import { useFileUpload } from "./FileUpload.hook";
@@ -17,6 +18,7 @@ import type { FileRejection, FileUploadProps } from "./FileUpload.types";
 import { writeSize } from "./FileUpload.utils";
 
 const TAIL = 10;
+const TAIL_ROOM = { "--frog-file-tail": `${TAIL}ch` } as CSSProperties;
 
 /** Files to send, dropped or chosen. It only collects them: the sending is yours. */
 export function FileUpload({
@@ -97,11 +99,16 @@ export function FileUpload({
           accept={accept}
           multiple={multiple}
           required={props.required && upload.files.length === 0}
-          aria-invalid={problem ? true : props["aria-invalid"]}
-          aria-describedby={cx(
-            props["aria-describedby"],
-            `${controlId}-prompt`,
-            Boolean(problem || hint) && `${controlId}-message`,
+          {...fieldAria(
+            controlId,
+            { hint, error: problem },
+            {
+              ...props,
+              "aria-describedby": cx(
+                props["aria-describedby"],
+                `${controlId}-prompt`,
+              ),
+            },
           )}
           className="frog-file-upload__input"
           onDragEnter={(event) => {
@@ -128,7 +135,7 @@ export function FileUpload({
         </span>
       </div>
       {upload.files.length > 0 && (
-        <ul className="frog-file-upload__list">
+        <ul className="frog-file-upload__list" style={TAIL_ROOM}>
           {upload.files.map((file) => {
             const status = renderStatus?.(file);
             return (

@@ -3,10 +3,9 @@
 import { useId } from "react";
 
 import { ChevronsUpDownIcon, Field } from "@/components/atoms";
-import { FieldCount } from "@/components/atoms/Field";
+import { FieldCount, fieldAria } from "@/components/atoms/Field";
 import { OptionList } from "@/components/molecules/Combobox";
 import { TagBox } from "@/components/molecules/TagInput";
-import { cx } from "@/tools";
 
 import { useMultiSelect } from "./MultiSelect.hook";
 import type { MultiSelectProps } from "./MultiSelect.types";
@@ -67,13 +66,7 @@ export function MultiSelect({
         id={controlId}
         {...props}
         {...box.field}
-        aria-invalid={error ? true : props["aria-invalid"]}
-        aria-describedby={
-          cx(
-            props["aria-describedby"],
-            Boolean(error || note) && `${controlId}-message`,
-          ) || undefined
-        }
+        {...fieldAria(controlId, { hint: note, error }, props)}
         tags={box.tags}
         onRemove={box.remove}
         removeLabel={removeLabel}

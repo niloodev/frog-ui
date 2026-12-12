@@ -17,4 +17,5 @@
 
   --frog-link: var(--frog-cyan);
   --frog-danger: var(--frog-red);
+  --frog-danger-glow: color-mix(in srgb, var(--frog-danger) 32%, transparent);
 }

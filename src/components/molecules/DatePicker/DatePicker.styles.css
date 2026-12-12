@@ -17,7 +17,11 @@
 .frog-date-picker__popup {
   position: fixed;
   inset: auto;
-  width: clamp(18.5rem, var(--frog-popup-anchor, 18.5rem), 22rem);
+  width: clamp(
+    var(--frog-calendar-width),
+    var(--frog-popup-anchor, 0rem),
+    22rem
+  );
   max-width: calc(100vw - 1rem);
   max-height: var(--frog-popup-room, none);
   overflow-y: auto;

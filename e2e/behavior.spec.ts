@@ -55,3 +55,38 @@ test("an address with an odd hash still opens the showcase", async ({
     page.getByRole("heading", { name: "Go ahead, press things" }),
   ).toBeVisible();
 });
+
+test("the scroll meter follows the page", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(story("molecules-scrollmeter--long-page"));
+  const value = page.locator(".frog-scroll-meter__value");
+  await expect(value).toHaveText("0%");
+
+  await page.evaluate(() => scrollTo(0, document.documentElement.scrollHeight));
+
+  await expect(value).toHaveText("100%");
+});
+
+test("the light of the grid follows the pointer, unless motion is reduced", async ({
+  page,
+}) => {
+  const light = () =>
+    page
+      .locator(".frog-grid")
+      .evaluate((grid) => grid.style.getPropertyValue("--frog-grid-x"));
+
+  await page.goto(story("molecules-gridbackground--interactive"));
+  await expect
+    .poll(async () => {
+      await page.mouse.move(300, 200);
+      await page.mouse.move(310, 210);
+      return light();
+    })
+    .not.toBe("");
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await page.mouse.move(300, 200);
+  await page.mouse.move(310, 210);
+  expect(await light()).toBe("");
+});

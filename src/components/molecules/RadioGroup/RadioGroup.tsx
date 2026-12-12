@@ -1,5 +1,6 @@
 "use client";
 
+import { fieldAria } from "@/components/atoms/Field";
 import { cx } from "@/tools";
 
 import { useRadioGroup } from "./RadioGroup.hook";
@@ -33,13 +34,9 @@ export function RadioGroup({
       role="radiogroup"
       disabled={disabled}
       aria-required={required}
-      aria-invalid={error ? true : undefined}
       {...props}
       aria-labelledby={`${id}-label`}
-      aria-describedby={
-        cx(props["aria-describedby"], Boolean(message) && `${id}-message`) ||
-        undefined
-      }
+      {...fieldAria(id, { hint, error }, props)}
       className={cx(
         "frog-radio-group",
         `frog-radio-group--${variant}`,

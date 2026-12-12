@@ -3,8 +3,7 @@
 import { useId } from "react";
 
 import { Field } from "@/components/atoms";
-import { FieldCount } from "@/components/atoms/Field";
-import { cx } from "@/tools";
+import { FieldCount, fieldAria } from "@/components/atoms/Field";
 
 import { TagBox } from "./subcomponents";
 import { useTagInput } from "./TagInput.hook";
@@ -68,13 +67,7 @@ export function TagInput({
         ref={inputRef}
         id={controlId}
         {...props}
-        aria-invalid={error ? true : props["aria-invalid"]}
-        aria-describedby={
-          cx(
-            props["aria-describedby"],
-            Boolean(problem || note) && `${controlId}-message`,
-          ) || undefined
-        }
+        {...fieldAria(controlId, { hint: problem || note, error }, props)}
         tags={box.tags.map((tag) => ({ value: tag, label: tag }))}
         called={box.refusal?.twin}
         onRemove={box.remove}

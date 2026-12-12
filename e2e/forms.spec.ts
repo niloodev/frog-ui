@@ -254,3 +254,28 @@ test("the calendar scrolls inside a short screen and its button closes it", asyn
   await button.click();
   await expect(popup).toBeHidden();
 });
+
+for (const { id, text } of [
+  { id: "combobox--inline", text: "mill" },
+  { id: "multiselect--inline", text: "arc" },
+]) {
+  test(`${id} keeps its size until the press outside ends`, async ({
+    page,
+  }) => {
+    await page.goto(story(`molecules-${id}`));
+    await expect(page.getByRole("listbox")).toBeVisible();
+    await page.evaluate(() => {
+      const button = document.createElement("button");
+      button.textContent = "Below";
+      button.onclick = () => (button.textContent = "Pressed");
+      document.querySelector(".frog-options")!.after(button);
+    });
+
+    await page.getByRole("combobox").fill(text);
+    await expect(page.getByRole("option")).toHaveCount(1);
+    await page.getByRole("button", { name: "Below" }).click();
+
+    await expect(page.getByRole("button", { name: "Pressed" })).toBeVisible();
+    await expect(page.getByRole("option")).not.toHaveCount(1);
+  });
+}
