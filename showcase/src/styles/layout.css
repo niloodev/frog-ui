@@ -32,6 +32,7 @@ body {
 
 .show-links {
   display: flex;
+  white-space: nowrap;
   gap: var(--frog-space-5);
   color: var(--frog-text-body);
 }
@@ -295,10 +296,6 @@ body {
     margin-left: auto;
   }
 
-  .show-links__wide {
-    display: inline;
-  }
-
   .show-search__text {
     display: inline-flex;
     gap: 0.25rem;
@@ -337,4 +334,15 @@ body {
   border-radius: var(--frog-radius-full);
   background: var(--frog-accent);
   box-shadow: 0 0 8px var(--frog-accent-glow);
+}
+
+@media (width >= 60rem) {
+  .show-links__wide {
+    display: inline;
+  }
+}
+
+.show-footer__row > nav {
+  flex-wrap: wrap;
+  row-gap: var(--frog-space-2);
 }

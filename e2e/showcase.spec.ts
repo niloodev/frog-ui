@@ -240,3 +240,19 @@ for (const name of COMPONENTS) {
     await expectNoOverflow(page);
   });
 }
+
+test("the changelog reads like a page and leads to the parts", async ({
+  page,
+}) => {
+  await page.goto(`${SHOWCASE}#/changelog`);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Changelog" }),
+  ).toBeVisible();
+  await expectAccessible(page);
+  await expectNoOverflow(page);
+
+  await page.getByRole("link", { name: "DataTable" }).first().click();
+  await expect(
+    page.getByRole("heading", { level: 1, name: "DataTable" }),
+  ).toBeVisible();
+});

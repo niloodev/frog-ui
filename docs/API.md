@@ -105,7 +105,8 @@ A barra é fixa. Para ela não cobrir o que recebe o foco, ponha `scroll-padding
 | Quero | Como |
 |---|---|
 | Ordenar no servidor | `sorted` com `sort` e `onSortChange` |
-| Muitas linhas | `pageSize`, ou `maxHeight` para rolar dentro. Até umas 1.000 linhas, sem virtualização. Com `columns` fora do render ou em `useMemo`: um array novo redesenha todas |
+| Muitas linhas | `pageSize`, ou `maxHeight` para rolar dentro. Com `columns` fora do render ou em `useMemo`: um array novo redesenha todas |
+| Dezenas de milhares de linhas | `virtual`: só as linhas à vista são desenhadas (até 100 mil testadas). Toda linha tem a mesma altura e texto longo é cortado. As colunas têm um piso (o nome até 12rem, colunas alinhadas à direita 6rem, o resto 9rem, ou o seu `width`); abaixo dele a tabela rola para o lado. O rodapé diz que linhas estão à vista, ordenar volta ao topo, e a linha com o foco fica desenhada enquanto se rola. Acima de umas 400 mil linhas, use páginas: o navegador para de crescer a página |
 | Uma cor para cada série | `tone`. Sem ele, a ordem é fixa: verde, magenta, âmbar, azul e vermelho (`--frog-series-1` a `-5`) |
 | Mais de cinco séries | Junte as menores ou divida em gráficos: a sexta repetiria a primeira cor |
 | Uma linha que não parte do zero | `min` no `LineChart`. Barras partem sempre do zero |

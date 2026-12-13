@@ -29,6 +29,15 @@ export function SiteActions({ path }: { path: string }) {
           Components
         </Link>
         <Link
+          href="#/changelog"
+          variant="quiet"
+          lettering="pixel"
+          className="show-links__wide"
+          aria-current={path.startsWith("changelog") ? "page" : undefined}
+        >
+          Changelog
+        </Link>
+        <Link
           href={SOURCE}
           variant="quiet"
           lettering="pixel"

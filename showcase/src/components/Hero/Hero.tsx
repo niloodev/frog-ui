@@ -3,6 +3,7 @@ import { Button, CodeBlock, CountUp, FrogMark, Text } from "@niloodev/frog-ui";
 import { CATALOG } from "../../catalog";
 import { useAppearance } from "../../hooks/useAppearance";
 import { useFrogGaze } from "../../hooks/useFrogGaze";
+import { LATEST } from "../../changelog";
 import sizes from "../../sizes.json";
 import { INSTALL } from "../SiteBar";
 
@@ -50,9 +51,18 @@ export function Hero() {
         <div className="show-hero__side">
           <CodeBlock
             language="bash"
-            title="Install, soon with v0.1.0"
+            title={
+              LATEST
+                ? `Install v${LATEST.version}`
+                : "Install, soon with v0.1.0"
+            }
             code={INSTALL}
           />
+          <a href="#/changelog" className="show-part show-hero__news">
+            {LATEST
+              ? `What is new in v${LATEST.version}`
+              : "What is coming in v0.1.0"}
+          </a>
           <dl className="show-facts">
             <div>
               <dt>components</dt>

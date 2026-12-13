@@ -115,7 +115,8 @@ describe("DataTable", () => {
   });
 
   it("offers the rows of the other pages once this page is chosen", async () => {
-    show({ pageSize: 2, selectable: true });
+    const onSelectedChange = vi.fn();
+    show({ pageSize: 2, selectable: true, onSelectedChange });
 
     await userEvent.click(
       screen.getByRole("checkbox", { name: "Select every row here" }),
@@ -124,6 +125,10 @@ describe("DataTable", () => {
 
     expect(screen.getByText("3 selected")).toBeVisible();
     expect(screen.queryByRole("button", { name: "Select all 3" })).toBeNull();
+    onSelectedChange.mockClear();
+    await userEvent.click(screen.getByRole("button", { name: "Clear" }));
+    expect(screen.getByText("1 to 2 of 3")).toBeVisible();
+    expect(onSelectedChange).toHaveBeenCalledExactlyOnceWith([]);
     expect(
       screen.getByRole("checkbox", { name: "Select every row here" }),
     ).toHaveFocus();
@@ -190,6 +195,103 @@ describe("DataTable", () => {
     expect(table).toHaveAttribute("aria-busy", "true");
     expect(within(table).getAllByRole("row")).toHaveLength(6);
     expect(screen.getByText("Loading")).toBeInTheDocument();
+  });
+});
+
+describe("a virtual DataTable", () => {
+  it("draws only some rows and tells how many there are", () => {
+    const many = Array.from({ length: 5_000 }, (_, index) => ({
+      id: `${index}`,
+      name: `Frog ${index}`,
+      weight: index,
+    }));
+    render(
+      <DataTable
+        virtual
+        caption="Frogs"
+        columns={columns}
+        rows={many}
+        rowId={({ id }: Frog) => id}
+      />,
+    );
+    const table = screen.getByRole("table", { name: "Frogs" });
+
+    expect(table).toHaveAttribute("aria-rowcount", "5001");
+    expect(screen.getAllByRole("rowheader").length).toBeLessThan(60);
+    expect(screen.getAllByRole("rowheader")[0]!.closest("tr")).toHaveAttribute(
+      "aria-rowindex",
+      "2",
+    );
+    expect(screen.getByText(/^1 to \d+ of 5,000$/)).toBeInTheDocument();
+    expect(
+      screen.queryByRole("checkbox", { name: "Select all 5,000" }),
+    ).toBeNull();
+  });
+
+  it("names the box of the head after every row, unless told otherwise", () => {
+    const props = {
+      virtual: true,
+      selectable: true,
+      caption: "Frogs",
+      columns,
+      rows: frogs,
+      rowId: ({ id }: Frog) => id,
+    };
+    const { rerender } = render(<DataTable {...props} />);
+    expect(
+      screen.getByRole("checkbox", { name: "Select all 3" }),
+    ).toBeInTheDocument();
+
+    rerender(<DataTable {...props} pageSize={2} />);
+    expect(
+      screen.getByRole("checkbox", { name: "Select every row here" }),
+    ).toBeInTheDocument();
+
+    rerender(<DataTable {...props} labels={{ selectAll: "Todas" }} />);
+    expect(screen.getByRole("checkbox", { name: "Todas" })).toBeInTheDocument();
+  });
+
+  it("goes back to the top only when the order really changes", () => {
+    const props = {
+      virtual: true,
+      caption: "Frogs",
+      columns,
+      rows: frogs,
+      rowId: ({ id }: Frog) => id,
+      onSortChange: () => undefined,
+    };
+    const { rerender } = render(
+      <DataTable {...props} sort={{ id: "name", direction: "ascending" }} />,
+    );
+    const box = screen.getByRole("region", { name: "Frogs" });
+    box.scrollTop = 500;
+
+    rerender(
+      <DataTable {...props} sort={{ id: "name", direction: "ascending" }} />,
+    );
+    expect(box.scrollTop).toBe(500);
+
+    rerender(
+      <DataTable {...props} sort={{ id: "name", direction: "descending" }} />,
+    );
+    expect(box.scrollTop).toBe(0);
+  });
+
+  it("does not read the rows in sight aloud while scrolling", () => {
+    render(
+      <DataTable
+        virtual
+        caption="Frogs"
+        columns={columns}
+        rows={frogs}
+        rowId={({ id }: Frog) => id}
+      />,
+    );
+
+    expect(screen.queryByRole("status", { name: /of 3/ })).toBeNull();
+    expect(
+      screen.getAllByRole("status").map((status) => status.textContent),
+    ).not.toContain(expect.stringMatching(/ of 3/));
   });
 });
 

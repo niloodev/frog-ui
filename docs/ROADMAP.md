@@ -12,6 +12,7 @@ Uma etapa fecha com: `npm run check` e `npm run test:e2e` verdes, validação do
 | 3 | Camadas e retorno | Foco preso e devolvido, Esc e clique fora, testados no navegador | ✅ (decisão #35) |
 | 4 | Navegação e layout | Showcase montado com `AppShell` e `CommandPalette` do pacote | ✅ (decisão #40) |
 | 5 | Dados | `DataTable` com 1.000 linhas fluida; gráficos com alternativa em tabela | ✅ (decisão #48) |
+| 5.5 | Muita informação | `DataTable virtual` com 100 mil linhas: abre, rola a 60 quadros, ordena e mantém o foco (decisão #50) | ✅ |
 | 6 | Assinatura retrô | Animações param com movimento reduzido | |
 | 7 | Release `v0.1.0` | Instala e roda num projeto Vite e num Next novos | |
 
@@ -33,9 +34,8 @@ Ficaram no clone, por serem do portfólio: o palco de rolagem (`ScrollStage`) e 
 |---|---|
 | 7 | Passar as camadas e os avisos num iPhone, num Android, no NVDA e no VoiceOver |
 | 7 | Actions do CI por tag, não por SHA: fixar antes do workflow de release, que não deve usar cache |
-| 6 | `DataTable` de 1.000 linhas sem `pageSize` tem 2.000 células presas no rolar: conferir as camadas no DevTools e, se pesar, prender só quando houver rolagem para o lado |
 | 6 | `ImageCropper` move a foto por `left`, `top`, `width` e `height`: trocar por `translate` se pesar com foto de 12 MP num notebook fraco |
-| 6 | Recolher a `Sidebar` anima a largura e refaz o layout da página por 200 ms: medir com a `DataTable` de 1.000 linhas ao lado |
+| 6 | Recolher a `Sidebar` anima a largura e refaz o layout da página por 200 ms: medir com uma `DataTable` grande ao lado |
 | 7 | `Topbar` com `backdrop-filter` sobre `GridBackground drift`: 60 quadros com a CPU 6 vezes mais lenta; conferir num celular fraco de verdade |
 | 7 | Tirar o "soon" do bloco de instalação, da paleta e das perguntas do showcase quando o pacote sair |
 
@@ -48,3 +48,4 @@ Ficaram no clone, por serem do portfólio: o palco de rolagem (`ScrollStage`) e 
 | 2026-12-12 | 3 | design-critic 8,3, 8,65 e 8,95 (ok do autor, decisão #35); quality, security, ui e performance: corrigir, e foi corrigido | Não testado em celular nem com leitor de tela de verdade: fazer antes da v0.1.0 |
 | 2026-12-12 | 4 | design-critic 8,45, 8,7 e 8,65 (ok do autor, decisão #40); quality, security, ui e performance: corrigir, e foi corrigido | Não testado em celular nem com leitor de tela de verdade: fazer antes da v0.1.0 |
 | 2026-12-13 | 5 | design-critic 8,1, 8,1 e 8,1 (ok do autor, decisão #48); security: aprovado; quality, ui e performance: corrigir, e foi corrigido | Três achados de desempenho seguem abertos para a etapa 6, acima |
+| 2026-12-13 | 5.5 e changelog | design-critic 7,3 (tabela virtual) e 6,0 (changelog), rodada única com todos os achados corrigidos (decisão #47), ok do autor; security: aprovado; quality, ui e performance: corrigir, e foi corrigido; pr-review: 2 avisos e 3 sugestões, corrigidos | A página de versões só foi vista com versões de mentira: conferir na v0.1.0 |

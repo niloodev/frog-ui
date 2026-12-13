@@ -51,17 +51,26 @@ export function useDataTable<TRow>({
   );
   const pages = Math.max(1, Math.ceil(rows.length / pageSize));
   const page = Math.min(askedPage, pages);
-  const shown =
-    pageSize === Infinity
-      ? ordered
-      : ordered.slice((page - 1) * pageSize, page * pageSize);
+  const shown = useMemo(
+    () =>
+      pageSize === Infinity
+        ? ordered
+        : ordered.slice((page - 1) * pageSize, page * pageSize),
+    [ordered, page, pageSize],
+  );
 
   const chosen = useMemo(() => new Set(selected), [selected]);
   const chosenCount = useMemo(
     () => ordered.filter((row) => chosen.has(rowId(row))).length,
     [ordered, chosen, rowId],
   );
-  const chosenHere = shown.filter((row) => chosen.has(rowId(row))).length;
+  const chosenHere = useMemo(
+    () =>
+      shown === ordered
+        ? chosenCount
+        : shown.filter((row) => chosen.has(rowId(row))).length,
+    [shown, ordered, chosen, chosenCount, rowId],
+  );
 
   const latest = useRef<(id: string, isOn: boolean) => void>(undefined);
   useEffect(() => {
@@ -100,6 +109,7 @@ export function useDataTable<TRow>({
       chosenHere === shown.length &&
       chosenCount < ordered.length,
     chooseEvery: () => setSelected(ordered.map(rowId)),
+    clearAll: () => setSelected([]),
     chooseAll: (isOn: boolean) => {
       const here = new Set(shown.map(rowId));
       const others = selected.filter((id) => !here.has(id));

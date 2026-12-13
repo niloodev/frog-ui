@@ -9,7 +9,7 @@ Every prop of every component is typed, and the types carry a one line descripti
 - A retro terminal design system for React 19: dark surfaces, one lit phosphor color at a time, pixel headings (VT323), body text in JetBrains Mono, short labels in Silkscreen, keys that sink when pressed.
 - Plain CSS in `@layer frog.*`, zero runtime dependencies, one module per component. You only pay for what you import.
 - **Dark only.** There is no light theme and there will not be one soon. Do not try to build one with overrides.
-- No rich text editor, drag and drop or virtualized table. Do not fake them with these parts.
+- No rich text editor and no drag and drop. Do not fake them with these parts.
 
 ## 2. Setup
 
@@ -68,7 +68,7 @@ The first line matters: it puts frog-ui above the Tailwind preflight and below i
 
 ### One component only
 
-`@niloodev/frog-ui/tokens.css` plus `@niloodev/frog-ui/css/<component>.css` (kebab case, such as `css/date-picker.css`). Parts that share styles need more than one file: the table "CSS avulso" in [`docs/API.md`](./docs/API.md) lists them (for example `DataTable` also needs `checkbox`, `pagination` and `skeleton`).
+`@niloodev/frog-ui/tokens.css` plus `@niloodev/frog-ui/css/<component>.css` (kebab case, such as `css/date-picker.css`). Parts that share styles need more than one file: the table "CSS avulso" in [`docs/API.md`](https://github.com/niloodev/frog-ui/blob/main/docs/API.md) lists them (for example `DataTable` also needs `checkbox`, `pagination` and `skeleton`).
 
 ## 3. The contract every component follows
 
@@ -160,7 +160,8 @@ const columns = useMemo<DataColumn<Save>[]>(() => [
 - The **first column names the row**: it becomes the row header, stays in place while the table scrolls sideways and names the selection checkbox.
 - `value` is what sorting compares and what shows without `render`. `sortable` needs `value`. Missing values always sort last.
 - Keep `columns` and `rowId` stable (`useMemo`, module constants). Rows are memoized: choosing one only redraws that row, unless the columns change.
-- Server sorting: `sorted` + `sort` + `onSortChange`. Up to about 1,000 rows work without virtualization; past that, use `pageSize` or paginate on the server.
+- Server sorting: `sorted` + `sort` + `onSortChange`.
+- Many rows: `virtual` draws only the rows in sight (tested with 100,000). Every row gets the same height and long text is cut with an ellipsis. Columns have a floor (the name up to 12rem, end-aligned columns 6rem, the rest 9rem, or your `width`); below it the table scrolls sideways. The footer says which rows are in sight. Pages (`pageSize`) are the other way, when people need to say "page 3", and the only one past about 400,000 rows, where browsers stop growing a page.
 - `caption` is required. Use `hideCaption` when a visible title is already next to it.
 
 ### Charts
@@ -213,7 +214,9 @@ The package does not clean what it receives, on purpose. You validate at the edg
 
 ## 13. Where to look next
 
+- `skill/frog-ui/SKILL.md`: the short version as a Claude Code skill, to copy into `.claude/skills/`.
+
 - [`README.md`](./README.md): install and overview.
-- [`docs/API.md`](./docs/API.md): entries, theme, layers, CSS per component, browsers (in Portuguese).
+- [`docs/API.md`](https://github.com/niloodev/frog-ui/blob/main/docs/API.md): entries, theme, layers, CSS per component, browsers (in Portuguese).
 - [`CHANGELOG.md`](./CHANGELOG.md): what changed.
 - The `.d.ts` files: every prop with its description.

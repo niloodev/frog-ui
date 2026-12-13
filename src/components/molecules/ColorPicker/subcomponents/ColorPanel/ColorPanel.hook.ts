@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react";
 import type { KeyboardEvent, PointerEvent } from "react";
 
+import { clamp } from "@/tools";
+
 import { readColor, toHex, toHsv } from "../../ColorPicker.utils";
 import type { Hsv } from "../../ColorPicker.utils";
 
@@ -13,7 +15,6 @@ interface EyeDropperWindow {
 const START: Hsv = { hue: 145, saturation: 0.75, brightness: 0.94 };
 const STEP = 0.01;
 const LEAP = 0.1;
-const clamp = (value: number) => Math.min(1, Math.max(0, value));
 const subscribe = () => () => undefined;
 
 export function useColorPanel(

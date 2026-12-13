@@ -14,7 +14,19 @@ import {
 } from "./LineChart.utils";
 import { ChartFrame, ChartPlot } from "./subcomponents";
 
-/** How numbers change along the time. */
+/**
+ * How numbers change along the time.
+ *
+ * @example
+ * ```tsx
+ * <LineChart
+ *   title="Hours in the pond"
+ *   categories={["Jan", "Feb", "Mar"]}
+ *   formatValue={(hours) => `${hours} h`}
+ *   series={[{ label: "Ines", values: [12, 19, null] }]}
+ * />
+ * ```
+ */
 export function LineChart({
   categories,
   series,

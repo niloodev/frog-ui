@@ -1,6 +1,6 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 
 import { LineChart } from "./LineChart";
 import { drawRun, roundScale, runsOf } from "./LineChart.utils";
@@ -24,6 +24,8 @@ const cells = () =>
     .map((row) => row.textContent);
 
 describe("LineChart", () => {
+  afterEach(() => void vi.restoreAllMocks());
+
   it("always carries its numbers as a table, and shows it when asked", async () => {
     show();
     expect(screen.getByRole("figure", { name: "Hours" })).toBeVisible();
@@ -49,6 +51,23 @@ describe("LineChart", () => {
     expect(screen.getByRole("status")).toHaveTextContent("Tue- Ines5 h Otto");
     await userEvent.keyboard("{Escape}");
     expect(screen.getByRole("status")).toBeEmptyDOMElement();
+  });
+
+  it("keeps the reading of a finger until a touch outside", () => {
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
+      new DOMRect(0, 0, 300, 100),
+    );
+    show();
+    const field = screen.getByRole("group", { name: /^Hours/ });
+    const tip = () => document.querySelector(".frog-chart__tip");
+
+    fireEvent.pointerDown(field, { pointerType: "touch", clientX: 250 });
+    expect(tip()).toHaveTextContent("Wed3 h Ines6 h Otto");
+    fireEvent.pointerLeave(field, { pointerType: "touch" });
+    expect(tip()).toBeInTheDocument();
+
+    fireEvent.pointerDown(document.body);
+    expect(tip()).toBeNull();
   });
 
   it("says when there is nothing to draw", () => {

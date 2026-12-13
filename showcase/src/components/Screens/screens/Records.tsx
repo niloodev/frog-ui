@@ -86,7 +86,7 @@ const sumByMonth = (saves: SaveFile[]) =>
 export function Records() {
   const [saves, setSaves] = useState(SAVES);
   const [chosen, setChosen] = useState<string[]>([]);
-  const [folder, setFolder] = useState("all");
+  const [folder, setFolder] = useState<Place | "all">("all");
   const here = saves.filter(
     ({ place }) => folder === "all" || place === folder,
   );
@@ -133,7 +133,7 @@ export function Records() {
           defaultExpanded={["all"]}
           selected={folder}
           onSelect={(id) => {
-            setFolder(id);
+            setFolder(PLACES.find((place) => place === id) ?? "all");
             setChosen([]);
           }}
         />
@@ -163,15 +163,13 @@ export function Records() {
               series={
                 here.length === 0
                   ? []
-                  : (folder === "all" ? PLACES : [folder as Place]).map(
-                      (place) => ({
-                        label: PLACE_LABELS[place],
-                        tone: PLACE_TONES[place],
-                        values: sumByMonth(
-                          here.filter((save) => save.place === place),
-                        ),
-                      }),
-                    )
+                  : (folder === "all" ? PLACES : [folder]).map((place) => ({
+                      label: PLACE_LABELS[place],
+                      tone: PLACE_TONES[place],
+                      values: sumByMonth(
+                        here.filter((save) => save.place === place),
+                      ),
+                    }))
               }
             />
           </Card>
@@ -206,7 +204,7 @@ export function Records() {
                     : [
                         {
                           label: "Hours",
-                          tone: PLACE_TONES[folder as Place],
+                          tone: PLACE_TONES[folder],
                           values: OWNERS.map((owner) =>
                             here
                               .filter((save) => save.owner === owner)

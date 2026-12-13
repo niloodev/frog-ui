@@ -19,6 +19,9 @@ export function SiteFooter() {
           <Link href={SOURCE} variant="quiet" lettering="pixel">
             GitHub
           </Link>
+          <Link href="#/changelog" variant="quiet" lettering="pixel">
+            Changelog
+          </Link>
           <Link href={`${SOURCE}/issues`} variant="quiet" lettering="pixel">
             Report a bug
           </Link>

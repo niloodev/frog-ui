@@ -1,4 +1,6 @@
+export * from "./clamp";
 export * from "./cx";
+export * from "./focusable";
 export * from "./initials";
 export * from "./mergeProps";
 export * from "./pixels";

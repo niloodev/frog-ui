@@ -52,7 +52,7 @@ Camadas: paleta > semântico > destaque e tons > componente. Componente nunca us
 | Modal | `<dialog>` com a classe `frog-modal`: painel com o fio do fósforo na borda de onde nasce, título em pixel, rodapé em `surface-raised`. Fundo em `overlay` com scanlines |
 | Moldura | `AppShell`: barra em cima, lateral ao lado ou na gaveta, página e rodapé. Lateral `panel` em app, `plain` em página de texto |
 | Paleta de comandos | Campo grande em poço, grupos em Silkscreen, linha atual em `accent-deep`. Teclas no rodapé só com mouse e teclado |
-| Tabela de dados | Cabeçalho em Silkscreen sobre `surface-raised`, preso no topo. Linha escolhida em `accent-deep`. Número à direita, com algarismos da mesma largura |
+| Tabela de dados | Com `virtual`, linhas de altura igual e texto cortado com reticências. Cabeçalho em Silkscreen sobre `surface-raised`, preso no topo. Linha escolhida em `accent-deep`. Número à direita, com algarismos da mesma largura |
 | Gráfico | Grade de 1px, linha de 2px com brilho, barras em células acesas de 4px. Uma série usa o destaque; várias, a ordem `series-1` a `-5`. Texto nunca na cor da série, e tabela sempre junto |
 | Recorte de imagem | Janela com cantos de visor no destaque, o resto da foto escurecido atrás, terços só enquanto se move |
 | Menu | Item com uma coluna só à esquerda (ícone ou visto). Perigo em vermelho, no fim, depois de uma linha |

@@ -4,13 +4,15 @@ import {
   Scanlines,
   Toaster,
 } from "@niloodev/frog-ui";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
+import { CATALOG } from "./catalog";
 import { SiteActions, SiteBrand } from "./components/SiteBar";
 import { SiteFooter } from "./components/SiteFooter";
 import { useAppearance } from "./hooks/useAppearance";
 import { useRoute, useScrollMemory } from "./hooks/useRoute";
 import { CatalogPage, CatalogSidebar } from "./pages/CatalogPage";
+import { ChangelogPage } from "./pages/ChangelogPage";
 import { HomePage } from "./pages/HomePage";
 
 export function App() {
@@ -24,6 +26,13 @@ export function App() {
     .join("");
 
   useScrollMemory(`${page}/${name}`);
+  useEffect(() => {
+    const titles: Record<string, string> = {
+      components: `${CATALOG.find(({ id }) => id === name)?.name ?? "Components"}, frog-ui`,
+      changelog: "Changelog, frog-ui",
+    };
+    document.title = titles[page ?? ""] ?? "frog-ui";
+  }, [page, name]);
 
   return (
     <>
@@ -53,6 +62,8 @@ export function App() {
       >
         {isCatalog ? (
           <CatalogPage name={name} query={query} onQueryChange={setQuery} />
+        ) : page === "changelog" ? (
+          <ChangelogPage version={name} />
         ) : (
           <HomePage />
         )}

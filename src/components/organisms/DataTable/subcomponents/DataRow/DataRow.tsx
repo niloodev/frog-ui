@@ -10,6 +10,8 @@ import { writeValue } from "../../DataTable.utils";
 interface DataRowProps<TRow> {
   row: TRow;
   id: string;
+  /** Place among all the rows, counted from 0, or -1 when every row is drawn. */
+  index: number;
   columns: readonly DataColumn<TRow>[];
   selectable: boolean;
   isChosen: boolean;
@@ -20,6 +22,7 @@ interface DataRowProps<TRow> {
 function Row<TRow>({
   row,
   id,
+  index,
   columns,
   selectable,
   isChosen,
@@ -30,6 +33,8 @@ function Row<TRow>({
 
   return (
     <tr
+      data-row-index={index < 0 ? undefined : index}
+      aria-rowindex={index < 0 ? undefined : index + 2}
       aria-selected={selectable ? isChosen : undefined}
       className="frog-table__row"
     >

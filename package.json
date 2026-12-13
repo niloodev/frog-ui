@@ -28,6 +28,7 @@
     "dist",
     "CHANGELOG.md",
     "HANDBOOK.md",
+    "skill",
     "THIRD-PARTY-NOTICES.md"
   ],
   "exports": {

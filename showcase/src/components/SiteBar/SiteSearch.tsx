@@ -47,6 +47,21 @@ const PLACES: CommandItem[] = [
     onSelect: () => navigate("#/components"),
   },
   {
+    id: "changelog",
+    label: "Changelog",
+    group: "Go to",
+    icon: <FileIcon />,
+    keywords: [
+      "releases",
+      "release notes",
+      "version",
+      "what's new",
+      "what is new",
+      "news",
+    ],
+    onSelect: () => navigate("#/changelog"),
+  },
+  {
     id: "github",
     label: "GitHub",
     group: "Go to",

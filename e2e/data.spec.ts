@@ -198,3 +198,36 @@ test("the records follow the folder, and a removal can be undone", async ({
   await undo.click();
   await films(17);
 });
+
+test("a hundred thousand rows scroll, sort and keep the focus", async ({
+  page,
+}) => {
+  await page.goto(story("organisms-datatable--hundred-thousand"));
+  const table = page.getByRole("table");
+  await expect(table).toHaveAttribute("aria-rowcount", "100001");
+  expect(await page.locator("tbody tr").count()).toBeLessThan(80);
+
+  const check = page.getByRole("checkbox", { name: "Select Otto 2" });
+  await check.focus();
+  await page
+    .getByRole("region", { name: "Every frog that ever lived here" })
+    .evaluate((box) => box.scrollTo(0, box.scrollHeight));
+  await expect(
+    page.getByRole("rowheader", { name: "Eva 100000" }),
+  ).toBeVisible();
+  await expect(check).toBeFocused();
+
+  await page.keyboard.press("Space");
+  await expect(page.getByText("1 selected")).toBeVisible();
+  const sorted = await page.evaluate(
+    () =>
+      new Promise<number>((done) => {
+        const start = performance.now();
+        document.querySelector<HTMLElement>(".frog-table__sort")!.click();
+        requestAnimationFrame(() =>
+          setTimeout(() => done(performance.now() - start)),
+        );
+      }),
+  );
+  expect(sorted).toBeLessThan(1500);
+});

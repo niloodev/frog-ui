@@ -8,7 +8,7 @@ Biblioteca de interface, sem rede, sem segredo e sem armazenamento. Os riscos s�
 |---|---|---|
 | HTML | Nenhum `dangerouslySetInnerHTML`; todo conteúdo passa pelo React | `eslint.config.js` |
 | Dependências | Zero em runtime, conferido a cada build | `scripts/measure-size.mjs` |
-| Conteúdo do pacote | `dist`, CHANGELOG, HANDBOOK e licenças de terceiros, por lista explícita | `files` no `package.json` |
+| Conteúdo do pacote | `dist`, CHANGELOG, HANDBOOK, a skill para agentes e licenças de terceiros. O `HANDBOOK.md` e a `skill/` são lidos e seguidos pelos agentes de quem instala: revise-os como código, por lista explícita | `files` no `package.json` |
 | Valores de estranhos | O pacote não limpa cor, `style` nem URL: quem usa valida | `docs/API.md` |
 | Código colado por estranhos | Acima de 20 mil caracteres o `CodeBlock` não colore | `CodeBlock.constants.ts` |
 | Texto colado na busca | A `CommandPalette` lê só os primeiros 200 caracteres | `CommandPalette.utils.ts` |
@@ -23,3 +23,4 @@ Biblioteca de interface, sem rede, sem segredo e sem armazenamento. Os riscos s�
 4. Mudança no release: publicação só por tag, com OIDC e sem token guardado.
 5. PR de fora: leia `package.json`, `.prettierrc.json` e `.claude/` antes de abrir a branch nesta máquina.
 6. Arquivo novo no pacote: `npm pack --dry-run` antes e depois.
+7. `HANDBOOK.md` e `skill/`: nenhum comando de shell, URL de fora do projeto nem instrução além do uso da API.

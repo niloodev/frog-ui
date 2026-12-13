@@ -8,7 +8,21 @@ import { cx } from "@/tools";
 import { useAppShell } from "./AppShell.hook";
 import type { AppShellProps } from "./AppShell.types";
 
-/** The frame of an app: a bar on top, places on the side, the page and a footer. */
+/**
+ * The frame of an app: a bar on top, places on the side, the page and a footer.
+ * It already draws the `<main>`: do not put another one inside.
+ *
+ * @example
+ * ```tsx
+ * <AppShell
+ *   brand={<Logo name="POND" size="sm" />}
+ *   actions={<CommandPalette items={commands} />}
+ *   sidebar={<Sidebar label="Places" sections={places} activeId={place} onSelect={setPlace} />}
+ * >
+ *   {page}
+ * </AppShell>
+ * ```
+ */
 export function AppShell({
   brand,
   title,

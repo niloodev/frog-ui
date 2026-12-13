@@ -20,7 +20,7 @@ Para quem é e por quê: `docs/PRODUCT.md`.
 
 ### Fora de escopo
 
-Não construa sem decisão registrada: editor de texto rico, drag and drop, tabela virtualizada, tema claro, versão para outros frameworks, migração do Vee e do portfólio para o pacote (é feita nos repositórios deles).
+Não construa sem decisão registrada: editor de texto rico, drag and drop, tema claro, versão para outros frameworks, migração do Vee e do portfólio para o pacote (é feita nos repositórios deles).
 
 ## Vocabulário
 

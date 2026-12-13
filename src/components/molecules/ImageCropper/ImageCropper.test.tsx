@@ -160,6 +160,31 @@ describe("ImageCropper", () => {
     expect(document.querySelector("img")!.style.rotate).toBe("90deg");
   });
 
+  it("zooms with the wheel, and with two fingers", () => {
+    vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
+      new DOMRect(0, 0, 100, 100),
+    );
+    vi.spyOn(HTMLElement.prototype, "setPointerCapture").mockImplementation(
+      () => undefined,
+    );
+    render(<ImageCropper label="Cover" />);
+    choose();
+    const stage = screen.getByRole("application");
+    const zoom = () =>
+      Number(
+        screen.getByRole<HTMLInputElement>("slider", { name: "Zoom" }).value,
+      );
+
+    fireEvent.wheel(stage, { deltaY: -20, ctrlKey: true });
+    expect(zoom()).toBeGreaterThan(1);
+
+    const before = zoom();
+    fireEvent.pointerDown(stage, { pointerId: 1, clientX: 0, clientY: 0 });
+    fireEvent.pointerDown(stage, { pointerId: 2, clientX: 40, clientY: 0 });
+    fireEvent.pointerMove(stage, { pointerId: 2, clientX: 80, clientY: 0 });
+    expect(zoom()).toBeCloseTo(before * 2);
+  });
+
   it("is emptied by the form, and lets go of the pictures", async () => {
     const { container } = render(
       <form>

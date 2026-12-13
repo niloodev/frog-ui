@@ -9,7 +9,19 @@ import { CommandList } from "./subcomponents";
 
 const HINTS = { move: "move", choose: "choose", close: "close" };
 
-/** Goes anywhere and does anything by typing a few letters. Opens with Ctrl K. */
+/**
+ * Goes anywhere and does anything by typing a few letters. Opens with Ctrl K.
+ *
+ * @example
+ * ```tsx
+ * <CommandPalette
+ *   items={[
+ *     { id: "inbox", label: "Inbox", group: "Go to", href: "/inbox" },
+ *     { id: "new", label: "New save", group: "Do", keywords: ["create"], onSelect: create },
+ *   ]}
+ * />
+ * ```
+ */
 export function CommandPalette({
   items,
   trigger,

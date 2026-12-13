@@ -18,7 +18,20 @@ import { useImageCropper } from "./ImageCropper.hook";
 import type { ImageCropperProps } from "./ImageCropper.types";
 import { CropStage } from "./subcomponents";
 
-/** Takes a picture and cuts it to fit, right where it was dropped. */
+/**
+ * Takes a picture and cuts it to fit, right where it was dropped.
+ *
+ * @example
+ * ```tsx
+ * <ImageCropper
+ *   label="Cover"
+ *   name="cover"
+ *   aspect={16 / 9}
+ *   maxSize={5 * 1024 * 1024}
+ *   onFileChange={(file) => setCover(file)}
+ * />
+ * ```
+ */
 export function ImageCropper({
   label,
   hint,

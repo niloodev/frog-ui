@@ -16,6 +16,7 @@ import {
 import componentProps from "virtual:component-props";
 
 import { CATALOG, GROUPS, searchCatalog } from "../../catalog";
+import { firstAdded, NEW_IN_LATEST } from "../../changelog";
 import type { CatalogEntry } from "../../catalog";
 
 const STORYBOOK = import.meta.env.DEV
@@ -96,6 +97,7 @@ function PropsTable({ name }: { name: string }) {
 
 function Detail({ entry }: { entry: CatalogEntry }) {
   const index = CATALOG.indexOf(entry);
+  const since = firstAdded(entry.name);
   const next = CATALOG[(index + 1) % CATALOG.length]!;
   const previous = CATALOG.at(index - 1)!;
 
@@ -113,9 +115,17 @@ function Detail({ entry }: { entry: CatalogEntry }) {
             { label: entry.name },
           ]}
         />
-        <Heading level={1} size="xl">
-          {entry.name}
-        </Heading>
+        <div className="show-row">
+          <Heading level={1} size="xl">
+            {entry.name}
+          </Heading>
+          {since && since.version !== "Unreleased" && (
+            <Badge tone={NEW_IN_LATEST.has(entry.name) ? "success" : "neutral"}>
+              {NEW_IN_LATEST.has(entry.name) ? "New in" : "Since"} v
+              {since.version}
+            </Badge>
+          )}
+        </div>
         <Text size="lg">{entry.summary}</Text>
       </header>
       {entry.examples.map(({ title, Component, code }, position) => (
@@ -241,6 +251,11 @@ function Shelf({ entries }: { entries: CatalogEntry[] }) {
                         >
                           {entry.name}
                         </a>
+                        {NEW_IN_LATEST.has(entry.name) && (
+                          <Badge tone="success" className="show-shelf__new">
+                            New
+                          </Badge>
+                        )}
                         <span className="show-shelf__summary">
                           {entry.summary}
                         </span>

@@ -8,3 +8,4 @@ export * from "./usePopup";
 export * from "./useRovingFocus";
 export * from "./useTopModal";
 export * from "./useTriggeredPopup";
+export * from "./useVirtualRows";

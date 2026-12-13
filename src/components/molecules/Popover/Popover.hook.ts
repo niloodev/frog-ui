@@ -3,11 +3,9 @@
 import { useEffect } from "react";
 
 import { useTriggeredPopup } from "@/hooks";
+import { FOCUSABLE } from "@/tools";
 
 import type { PopoverProps } from "./Popover.types";
-
-const FOCUSABLE =
-  "a[href], button:enabled, input:enabled, select:enabled, textarea:enabled, [tabindex='0']";
 
 export function usePopover(
   options: Pick<

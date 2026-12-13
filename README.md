@@ -45,7 +45,16 @@ export function App() {
 
 Tailwind v4, `next/font` and single-component CSS are covered in [`docs/API.md`](./docs/API.md).
 
-Writing an app with an AI agent? Point it to [`HANDBOOK.md`](./HANDBOOK.md): setup, the contract every component follows, recipes and the pitfalls we hit. It ships inside the package too.
+### With an AI agent
+
+The package ships a guide for agents: [`HANDBOOK.md`](./HANDBOOK.md) has the setup, the contract every component follows, recipes and the pitfalls we hit. To make your agent read it, add this to your `AGENTS.md`, `CLAUDE.md` or Cursor rules:
+
+```md
+UI is built with @niloodev/frog-ui. Before writing or changing UI, read
+node_modules/@niloodev/frog-ui/HANDBOOK.md.
+```
+
+For Claude Code there is also a ready skill: copy `node_modules/@niloodev/frog-ui/skill/frog-ui` into your project's `.claude/skills/`.
 
 ## Development
 

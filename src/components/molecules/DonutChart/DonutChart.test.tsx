@@ -70,3 +70,21 @@ it("reads each part with the arrow keys", async () => {
     "2 hFilm",
   );
 });
+
+it("keeps the part a finger chose after the finger leaves", () => {
+  const { container } = render(
+    <DonutChart title="Titles" parts={[part("Film", 2), part("Series", 8)]} />,
+  );
+  const whole = screen.getByRole("group", { name: /^Titles/ });
+
+  fireEvent.pointerEnter(container.querySelectorAll("circle")[0]!);
+  fireEvent.pointerLeave(whole, { pointerType: "touch" });
+  expect(container.querySelector(".frog-chart__total")).toHaveTextContent(
+    "2Film",
+  );
+
+  fireEvent.pointerLeave(whole, { pointerType: "mouse" });
+  expect(container.querySelector(".frog-chart__total")).toHaveTextContent(
+    "10total",
+  );
+});

@@ -1,4 +1,5 @@
-import { DataTable } from "@niloodev/frog-ui";
+import { DataTable, Stack, StatusDot, Text } from "@niloodev/frog-ui";
+import { useMemo } from "react";
 
 export function Example() {
   return (
@@ -30,5 +31,65 @@ export function Example() {
         },
       ]}
     />
+  );
+}
+
+export function Virtual() {
+  const frogs = useMemo(
+    () =>
+      Array.from({ length: 20_000 }, (_, index) => ({
+        id: `${index}`,
+        name: `Frog ${index + 1}`,
+        pond: ["Old mill", "North reeds", "Station"][index % 3]!,
+        awake: index % 3 !== 0,
+        weight: 18 + ((index * 37) % 61),
+      })),
+    [],
+  );
+
+  return (
+    <Stack gap={3}>
+      <Text size="sm">20,000 rows. Only the ones in sight are drawn.</Text>
+      <DataTable
+        virtual
+        selectable
+        size="sm"
+        maxHeight="28rem"
+        caption="Every frog of the pond"
+        rows={frogs}
+        rowId={(frog) => frog.id}
+        columns={[
+          {
+            id: "name",
+            label: "Name",
+            value: (frog) => frog.name,
+            sortable: true,
+          },
+          {
+            id: "pond",
+            label: "Pond",
+            value: (frog) => frog.pond,
+            sortable: true,
+          },
+          {
+            id: "awake",
+            label: "Status",
+            value: (frog) => frog.awake,
+            render: (frog) => (
+              <StatusDot tone={frog.awake ? "success" : "neutral"}>
+                {frog.awake ? "Awake" : "Asleep"}
+              </StatusDot>
+            ),
+          },
+          {
+            id: "weight",
+            label: "Grams",
+            value: (frog) => frog.weight,
+            sortable: true,
+            align: "end",
+          },
+        ]}
+      />
+    </Stack>
   );
 }

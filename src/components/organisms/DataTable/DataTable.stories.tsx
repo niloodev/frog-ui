@@ -98,6 +98,16 @@ export const Thousand: Story = {
     size: "sm",
   },
 };
+export const HundredThousand: Story = {
+  tags: ["heavy", "!autodocs"],
+  args: {
+    rows: frogs(100_000),
+    virtual: true,
+    selectable: true,
+    size: "sm",
+    caption: "Every frog that ever lived here",
+  },
+};
 export const Loading: Story = { args: { loading: true, rows: [] } };
 export const Empty: Story = {
   args: {

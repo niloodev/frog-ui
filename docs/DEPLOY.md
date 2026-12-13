@@ -9,7 +9,19 @@ Nada foi publicado ainda. Sem variável de ambiente.
 
 ## Versão
 
-SemVer no `package.json`. No release, mova o `[Unreleased]` do `CHANGELOG.md` para a versão. O que conta como quebra está em `docs/API.md`.
+SemVer no `package.json`. O que conta como quebra está em `docs/API.md`.
+
+## Changelog a cada release
+
+O `CHANGELOG.md` é a página "Changelog" do showcase (`#/changelog`): ela lê o arquivo e liga cada componente à página dele no catálogo. Os componentes adicionados na última versão ganham o selo "New" no catálogo.
+
+| Quando | Faça |
+|---|---|
+| Em todo commit que muda o pacote | Um item no `[Unreleased]`, em inglês, para quem usa: o que muda para ele, com o nome do componente entre crases |
+| No release | Troque `[Unreleased]` por `[X.Y.Z] - AAAA-MM-DD` e abra um `[Unreleased]` novo e vazio em cima |
+| Mudança que quebra | Em `Changed` ou `Removed`, com o caminho de migração |
+
+`src/changelog.test.ts` barra versão sem data, seção fora do Keep a Changelog e nome que o pacote não exporta.
 
 ## Conferir o pacote antes de publicar
 

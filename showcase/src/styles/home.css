@@ -246,3 +246,7 @@
     flex: 1 0 100%;
   }
 }
+
+.show-hero__news {
+  justify-self: start;
+}

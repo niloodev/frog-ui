@@ -21,9 +21,12 @@ export interface DataSort {
 }
 
 export interface DataTableLabels {
+  /** Box that chooses every row in sight. In a `virtual` table without pages, it is `selectEvery`. */
   selectAll?: string;
   selectRow?: (name: string) => string;
   selected?: (count: number) => string;
+  /** Button that lets go of every chosen row. */
+  clear?: string;
   /** Button that chooses the rows of the other pages too. */
   selectEvery?: (total: number) => string;
   /** How many rows there are, when they fit in one page. */
@@ -62,6 +65,12 @@ export interface DataTableProps<TRow> extends Omit<
   pageSize?: number;
   /** Scrolls inside past this height, with the names of the columns in place. */
   maxHeight?: string;
+  /**
+   * Draws only the rows in sight, for tens of thousands of them. Every row gets the same height,
+   * long text is cut, and each column keeps a floor (`width`, or a default) and scrolls sideways below it.
+   * Browsers cap the height of one element, so past about 400,000 rows use pages too.
+   */
+  virtual?: boolean;
   size?: "sm" | "md";
   /** In place of the rows when there are none. */
   empty?: ReactNode;

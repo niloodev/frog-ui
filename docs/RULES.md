@@ -2,7 +2,7 @@
 
 ## Código
 
-1. Sem comentários. Exceção: JSDoc de 1 a 3 linhas em API pública (aparece no Storybook e no editor).
+1. Sem comentários. Exceção: JSDoc de 1 a 3 linhas em API pública (aparece no Storybook e no editor). Os componentes de entrada (`AppShell`, `DataTable`, `CommandPalette`, `Dialog`, `ImageCropper`, `LineChart`) também levam um `@example` curto: é o que o agente de quem usa lê primeiro (decisão #51).
 2. Nomes que se explicam, sem abreviações.
 3. Sem `any`. Exports nomeados; `export default` só onde a ferramenta exige.
 4. Fora da unidade, import por `@/` e pelo barrel. Caminho relativo só dentro dela.

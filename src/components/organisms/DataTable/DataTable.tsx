@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useId, useRef } from "react";
+import { Fragment, useEffect, useId, useMemo, useRef } from "react";
 
 import {
   ArrowDownIcon,
@@ -11,6 +11,7 @@ import {
   Skeleton,
 } from "@/components/atoms";
 import { Pagination } from "@/components/molecules";
+import { useVirtualRows } from "@/hooks";
 import { cx } from "@/tools";
 
 import { useDataTable } from "./DataTable.hook";
@@ -25,7 +26,18 @@ const ARROWS = {
 };
 const nameSelection = (name: string) => `Select ${name}`;
 
-/** Many things with the same facts, to compare, sort and choose. */
+/**
+ * Many things with the same facts, to compare, sort and choose.
+ *
+ * @example
+ * ```tsx
+ * const columns: DataColumn<Frog>[] = [ // outside the render, or in useMemo
+ *   { id: "name", label: "Name", value: (frog) => frog.name, sortable: true },
+ *   { id: "grams", label: "Grams", value: (frog) => frog.grams, align: "end" },
+ * ];
+ * <DataTable caption="Frogs" columns={columns} rows={frogs} rowId={(frog) => frog.id} pageSize={20} selectable />
+ * ```
+ */
 export function DataTable<TRow>({
   caption,
   hideCaption = false,
@@ -43,6 +55,7 @@ export function DataTable<TRow>({
   actions,
   pageSize,
   maxHeight,
+  virtual = false,
   size = "md",
   empty = "Nothing here yet",
   loading = false,
@@ -53,12 +66,14 @@ export function DataTable<TRow>({
   const {
     selectAll = "Select every row here",
     selectRow = nameSelection,
-    selected: selectedLabel = (count: number) => `${count} selected`,
-    selectEvery = (total: number) => `Select all ${total}`,
+    selected: selectedLabel = (count: number) =>
+      `${count.toLocaleString("en")} selected`,
+    clear = "Clear",
+    selectEvery = (total: number) => `Select all ${total.toLocaleString("en")}`,
     count = (total: number) =>
       `${total.toLocaleString("en")} ${total === 1 ? "row" : "rows"}`,
     range = (first: number, last: number, total: number) =>
-      `${first} to ${last} of ${total}`,
+      `${first.toLocaleString("en")} to ${last.toLocaleString("en")} of ${total.toLocaleString("en")}`,
     loading: loadingLabel = "Loading",
     pagination: pagesLabel = `${caption}, pages`,
   } = labels;
@@ -77,6 +92,31 @@ export function DataTable<TRow>({
     pageSize,
   });
   const isEmpty = !loading && rows.length === 0;
+  const scrollRef = useRef<HTMLDivElement>(null);
+  const isVirtual = virtual && !loading;
+  const { lines, gapAfter, sight, focusProps } = useVirtualRows({
+    count: table.shown.length,
+    scrollRef,
+    enabled: isVirtual,
+    measureKey: size,
+  });
+  const span = columns.length + Number(selectable);
+  const floors = useMemo(() => {
+    const widths = columns.map(
+      ({ width, align }, index) =>
+        width ??
+        (index === 0
+          ? "clamp(8rem, 40cqi, 12rem)"
+          : align === "end"
+            ? "6rem"
+            : "9rem"),
+    );
+    const total = `calc(${[...widths, selectable ? "3rem" : "0px"].join(" + ")})`;
+    return { widths, total };
+  }, [columns, selectable]);
+  useEffect(() => {
+    if (isVirtual && scrollRef.current) scrollRef.current.scrollTop = 0;
+  }, [isVirtual, table.sort?.id, table.sort?.direction]);
   const headRef = useRef<HTMLInputElement>(null);
   const wasHere = useRef(false);
   const hasActions = table.chosenCount > 0;
@@ -87,28 +127,53 @@ export function DataTable<TRow>({
   }, [hasActions]);
 
   return (
-    <div data-size={size} className={cx("frog-table", className)} {...props}>
+    <div
+      data-size={size}
+      data-selectable={selectable || undefined}
+      data-virtual={isVirtual || undefined}
+      className={cx("frog-table", className)}
+      {...props}
+    >
+      {!hideCaption && (
+        <div id={captionId} aria-hidden="true" className="frog-table__caption">
+          {caption}
+        </div>
+      )}
       <div
+        ref={scrollRef}
         role="region"
-        aria-labelledby={captionId}
+        aria-labelledby={hideCaption ? undefined : captionId}
+        aria-label={hideCaption ? caption : undefined}
         tabIndex={0}
         className="frog-table__scroll"
-        style={{ maxHeight }}
+        style={{ maxHeight: maxHeight ?? (isVirtual ? "32rem" : undefined) }}
       >
-        <table aria-busy={loading || undefined} className="frog-table__grid">
-          <caption
-            id={captionId}
-            className={hideCaption ? "frog-sr-only" : "frog-table__caption"}
-          >
-            {caption}
-          </caption>
+        <table
+          aria-busy={loading || undefined}
+          aria-rowcount={isVirtual ? table.shown.length + 1 : undefined}
+          className="frog-table__grid"
+          style={isVirtual ? { minWidth: floors.total } : undefined}
+        >
+          {isVirtual && (
+            <colgroup>
+              {selectable && <col style={{ width: "3rem" }} />}
+              {floors.widths.map((width, index) => (
+                <col key={columns[index]!.id} style={{ width }} />
+              ))}
+            </colgroup>
+          )}
+          <caption className="frog-sr-only">{caption}</caption>
           <thead>
-            <tr>
+            <tr aria-rowindex={isVirtual ? 1 : undefined}>
               {selectable && (
                 <td className="frog-table__head frog-table__check">
                   <Checkbox
                     ref={headRef}
-                    aria-label={selectAll}
+                    aria-label={
+                      isVirtual && !pageSize && !labels.selectAll
+                        ? selectEvery(rows.length)
+                        : selectAll
+                    }
                     checked={table.hasAll}
                     indeterminate={table.hasSome}
                     disabled={loading || isEmpty}
@@ -135,7 +200,7 @@ export function DataTable<TRow>({
                         className="frog-table__sort"
                         onClick={() => table.sortBy(id)}
                       >
-                        {label}
+                        <span className="frog-table__sort-label">{label}</span>
                         {ARROWS[direction ?? "none"]}
                       </button>
                     ) : (
@@ -146,7 +211,7 @@ export function DataTable<TRow>({
               })}
             </tr>
           </thead>
-          <tbody>
+          <tbody {...focusProps}>
             {loading
               ? WAITING.map((width, line) => (
                   <tr key={width} className="frog-table__row">
@@ -164,27 +229,37 @@ export function DataTable<TRow>({
                     ))}
                   </tr>
                 ))
-              : table.shown.map((row) => {
+              : lines.map(({ index, gapBefore }) => {
+                  const row = table.shown[index]!;
                   const id = rowId(row);
                   return (
-                    <DataRow
-                      key={id}
-                      row={row}
-                      id={id}
-                      columns={columns}
-                      selectable={selectable}
-                      isChosen={table.chosen.has(id)}
-                      selectLabel={selectRow}
-                      onChoose={table.choose}
-                    />
+                    <Fragment key={id}>
+                      {gapBefore > 0 && (
+                        <tr aria-hidden="true" className="frog-table__gap">
+                          <td colSpan={span} style={{ height: gapBefore }} />
+                        </tr>
+                      )}
+                      <DataRow
+                        row={row}
+                        id={id}
+                        index={isVirtual ? index : -1}
+                        columns={columns}
+                        selectable={selectable}
+                        isChosen={table.chosen.has(id)}
+                        selectLabel={selectRow}
+                        onChoose={table.choose}
+                      />
+                    </Fragment>
                   );
                 })}
+            {gapAfter > 0 && (
+              <tr aria-hidden="true" className="frog-table__gap">
+                <td colSpan={span} style={{ height: gapAfter }} />
+              </tr>
+            )}
             {isEmpty && (
               <tr>
-                <td
-                  colSpan={columns.length + Number(selectable)}
-                  className="frog-table__empty"
-                >
+                <td colSpan={span} className="frog-table__empty">
                   {empty}
                 </td>
               </tr>
@@ -195,7 +270,7 @@ export function DataTable<TRow>({
       <span role="status" className="frog-sr-only">
         {loading && loadingLabel}
       </span>
-      {(table.pages > 1 || (selectable && rows.length > 0)) && (
+      {(table.pages > 1 || ((selectable || isVirtual) && rows.length > 0)) && (
         <div className="frog-table__foot">
           <div
             className="frog-table__chosen"
@@ -207,12 +282,17 @@ export function DataTable<TRow>({
             }}
           >
             <span role="status">
-              {table.chosenCount > 0
-                ? selectedLabel(table.chosenCount)
-                : table.pages > 1
-                  ? range(...table.range, rows.length)
-                  : count(rows.length)}
+              {table.chosenCount > 0 && selectedLabel(table.chosenCount)}
             </span>
+            {table.chosenCount === 0 && (
+              <span>
+                {table.pages > 1
+                  ? range(...table.range, rows.length)
+                  : isVirtual && rows.length > 0
+                    ? range(sight[0] + 1, sight[1] + 1, rows.length)
+                    : count(rows.length)}
+              </span>
+            )}
             {table.canChooseEvery && (
               <Button
                 size="sm"
@@ -223,6 +303,18 @@ export function DataTable<TRow>({
                 }}
               >
                 {selectEvery(rows.length)}
+              </Button>
+            )}
+            {table.chosenCount > 0 && (
+              <Button
+                size="sm"
+                variant="ghost"
+                onClick={() => {
+                  table.clearAll();
+                  headRef.current?.focus();
+                }}
+              >
+                {clear}
               </Button>
             )}
             {table.chosenCount > 0 && actions}

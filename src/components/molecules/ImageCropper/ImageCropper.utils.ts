@@ -1,3 +1,5 @@
+import { clamp } from "@/tools";
+
 export interface Size {
   width: number;
   height: number;
@@ -12,9 +14,6 @@ export interface Crop {
 }
 
 export const WHOLE: Crop = { x: 0.5, y: 0.5, zoom: 1, turn: 0 };
-
-const clamp = (value: number, least: number, most: number) =>
-  Math.min(most, Math.max(least, value));
 
 /** Size of the picture after its quarter turns. */
 export const turned = ({ width, height }: Size, turn: number): Size =>

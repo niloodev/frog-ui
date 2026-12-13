@@ -13,7 +13,10 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - Layers: `Dialog`, `AlertDialog`, `Drawer`, `Popover`, `DropdownMenu`, `ContextMenu` and `Tooltip`.
 - Messages: `Toaster` with the `toast` function, `Banner` and `EmptyState`.
 - Navigation and layout: `AppShell`, `Sidebar`, `CommandPalette`, `Accordion`, `Breadcrumb`, `Pagination`, `Stepper`, `UserMenu`, `Grid` and `Container`.
-- `HANDBOOK.md`, a guide for AI agents that write apps with frog-ui, shipped in the package.
+- `HANDBOOK.md`, a guide for AI agents that write apps with frog-ui, and a `frog-ui` skill for Claude Code, both shipped in the package.
+- `@example` in the JSDoc of `AppShell`, `DataTable`, `CommandPalette`, `Dialog`, `ImageCropper` and `LineChart`.
+- A changelog page in the showcase, read from this file, and a "New" badge in the catalog for what the latest version added.
+- `virtual` on `DataTable`, which draws only the rows in sight.
 - Data: `DataTable`, `TreeView`, `DescriptionList`, `Sparkline`, `LineChart`, `BarChart` and `DonutChart`.
 - `ImageCropper`, which cuts a picture where it was dropped, and `ColorPicker`.
 - `iconsOnly` on `NavList` and `side="right"` on `Tooltip`.

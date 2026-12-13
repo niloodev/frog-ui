@@ -17,7 +17,7 @@ Stack: React 19 (peer), TypeScript strict, CSS puro com `@layer`, tsdown, Storyb
 | O que vem agora e o histórico | `docs/ROADMAP.md` |
 | Por que algo é assim | `docs/DECISIONS.md` |
 | Release, npm e GitHub Pages | `docs/DEPLOY.md` |
-| Como quem usa o pacote deve usá-lo (para IAs, em inglês, vai no pacote) | `HANDBOOK.md` |
+| Como quem usa o pacote deve usá-lo (para IAs, em inglês, vai no pacote) | `HANDBOOK.md` e `skill/frog-ui/SKILL.md` |
 | Cadeia de suprimentos e entradas não confiáveis | `docs/SECURITY.md` |
 
 Leia a doc do assunto antes de mexer nele.
@@ -48,7 +48,7 @@ npm run format           # Prettier
 
 - Docs mudam no mesmo commit do comportamento que descrevem. Todo comportamento novo tem teste.
 - Nenhuma dependência em runtime sem decisão registrada.
-- Mudança que quebra quem usa o pacote vai no `CHANGELOG.md` com o caminho de migração.
+- Todo commit que muda o pacote ganha um item no `[Unreleased]` do `CHANGELOG.md`, que vira a página Changelog do showcase. Mudança que quebra leva o caminho de migração. O release segue `docs/DEPLOY.md`.
 - Conventional Commits em inglês, nunca direto na `main`.
 - O autor é a pessoa: sem assinatura nem menção a ferramentas de IA em commits, branches, PRs ou código.
 - Nada do "Fora de escopo" de `docs/DOMAIN.md` sem decisão registrada. Pedido que contradiz `docs/DECISIONS.md`: pare e pergunte.
