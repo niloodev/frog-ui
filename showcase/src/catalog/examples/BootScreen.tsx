@@ -14,18 +14,25 @@ const LINES = ["frog bios v0.1.0", "checking 640K of memory... ok", "ready"];
 export function Example() {
   const [isIn, setIsIn] = useState(false);
   const placeRef = useRef<HTMLDivElement>(null);
-  useEffect(() => placeRef.current?.focus({ preventScroll: true }), [isIn]);
+  const hasMoved = useRef(false);
+  useEffect(() => {
+    if (hasMoved.current) placeRef.current?.focus({ preventScroll: true });
+  }, [isIn]);
+  const go = (next: boolean) => {
+    hasMoved.current = true;
+    setIsIn(next);
+  };
 
   if (isIn) {
     return (
-      <Reveal effect="crt">
+      <Reveal effect="crt" style={{ width: "100%" }}>
         <Window
           ref={placeRef}
           tabIndex={-1}
           title="~/pond"
           style={{ minHeight: "26rem" }}
           aside={
-            <Button size="sm" variant="ghost" onClick={() => setIsIn(false)}>
+            <Button size="sm" variant="ghost" onClick={() => go(false)}>
               Boot again
             </Button>
           }
@@ -37,11 +44,15 @@ export function Example() {
     );
   }
   return (
-    <div ref={placeRef} tabIndex={-1}>
+    <div
+      ref={placeRef}
+      tabIndex={-1}
+      style={{ width: "100%", outline: "none" }}
+    >
       <BootScreen
         title={<Logo name="frog-ui" size="xl" />}
         lines={LINES}
-        onEnter={() => setIsIn(true)}
+        onEnter={() => go(true)}
         style={{ minHeight: "26rem" }}
       />
     </div>

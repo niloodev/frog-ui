@@ -34,6 +34,7 @@ Ficaram no clone, por serem do portfólio: o palco de rolagem (`ScrollStage`) e 
 |---|---|
 | 7 | Passar as camadas, os avisos e a troca de Skip para Start do `BootScreen` num iPhone, num Android, no NVDA e no VoiceOver |
 | 7 | Workflow de release (a tag publica no npm; o site sai pela Vercel): actions por SHA, como no CI, e sem cache. Só quando o autor pedir a publicação |
+| 7 | Actions do CI na versão 4 rodam forçadas no Node 24 (aviso do GitHub): subir para as versões novas, de novo por SHA |
 
 ## Histórico
 

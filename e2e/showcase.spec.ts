@@ -308,3 +308,24 @@ test("links move between pages without loading the site again", async ({
   ).toBeVisible();
   await expect(page.locator("body")).toHaveAttribute("data-stayed", "yes");
 });
+
+test("the opening screen fills its stage, before and after coming in", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(`${SHOWCASE}components/bootscreen/`);
+  const stage = page.locator(".show-stage").first();
+  const wide = async (selector: string) => {
+    const box = await stage.locator(selector).first().boundingBox();
+    const room = await stage.boundingBox();
+    return (box?.width ?? 0) / (room?.width ?? 1);
+  };
+
+  await expect.poll(() => wide(".frog-boot-screen")).toBeGreaterThan(0.8);
+  const start = stage.getByRole("button", { name: "Start" });
+  await expect(start).toBeVisible();
+  await page.waitForTimeout(400);
+  await start.click();
+  await expect.poll(() => wide(".frog-window")).toBeGreaterThan(0.8);
+  await expect(stage.locator(".frog-window")).toBeFocused();
+});
