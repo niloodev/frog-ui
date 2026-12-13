@@ -1,4 +1,6 @@
-<h1 align="center">frog-ui_</h1>
+<p align="center">
+  <img src="./docs/assets/frog-ui-banner.png" alt="frog-ui: a pixel frog and the name, glowing green on a dark terminal" width="100%">
+</p>
 
 <h4 align="center">A retro terminal design system for React: one phosphor lit at a time, pixel headings, zero runtime dependencies. Built with <a href="https://react.dev/" target="_blank">React</a> and plain CSS.</h4>
 
@@ -6,6 +8,7 @@
   <a href="#about">About</a> •
   <a href="#setup">Setup</a> •
   <a href="#development">Development</a> •
+  <a href="#production">Production</a> •
   <a href="#architecture">Architecture</a> •
   <a href="#tools">Tools</a> •
   <a href="#author">Author</a>
@@ -18,8 +21,14 @@
 - **Plain CSS**: works with or without Tailwind. An optional theme file exposes the tokens as Tailwind v4 utilities.
 - **One accent at a time**: set `data-accent` on any element to swap green, azure, amber, cyan, magenta or your own color.
 - **Accessible**: contrast is tested per token pair, and every story runs through axe.
+- **Built for a lot of data**: `DataTable virtual` scrolls 100,000 rows, charts always carry a table view.
+- **Ready for AI agents**: a handbook and a skill ship inside the package.
 
-> **Status: early development.** Nothing is published to npm yet. See the [roadmap](./docs/ROADMAP.md).
+Browse every component at **[frog-ui.niloo.dev](https://frog-ui.niloo.dev)**, every state in the **[Storybook](https://frog-ui.niloo.dev/storybook/)**, and what each version brought in the **[changelog](https://frog-ui.niloo.dev/changelog/)**.
+
+| Built only with frog-ui | Catalog | Each component |
+|---|---|---|
+| ![A media library screen built only with the package](./docs/assets/home.png) | ![The catalog of components](./docs/assets/catalog.png) | ![The DataTable page with a live example and its code](./docs/assets/component.png) |
 
 ## Setup
 
@@ -63,6 +72,23 @@ For Claude Code there is also a ready skill: copy `node_modules/@niloodev/frog-u
 - Run (`npm run storybook`) to browse each component at http://localhost:6006.
 - Run (`npm run dev`) to open the showcase at http://localhost:5180.
 - Run (`npm run check`) before every commit: lint, format, types, tests, build, size budgets and package checks.
+- Run (`npm run build:storybook && npm run build:showcase && npm run test:e2e`) for axe, keyboard and layout checks in the browser.
+
+## Production
+
+Build the package (`dist/`):
+
+```bash
+npm run build
+```
+
+Build the site for [Vercel](https://vercel.com/) (`showcase/dist`, with the Storybook in `/storybook/`). Every page is drawn to HTML at build time, with its sitemap, `robots.txt` and `llms.txt`:
+
+```bash
+npm run build:site
+```
+
+Release steps are in [`docs/DEPLOY.md`](./docs/DEPLOY.md).
 
 ## Architecture
 
@@ -70,7 +96,7 @@ For Claude Code there is also a ready skill: copy `node_modules/@niloodev/frog-u
 src/styles       tokens and global layers
 src/hooks        shared behavior
 src/components   atoms > molecules > organisms
-showcase         full screens built only with the package
+showcase         full screens built only with the package, drawn to HTML at build time
 ```
 
 Dependencies flow one way, and ESLint enforces it. Full guide in [`docs/ARCH.md`](./docs/ARCH.md) (docs for contributors are in Portuguese).
