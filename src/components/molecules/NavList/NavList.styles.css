@@ -7,19 +7,29 @@
 }
 
 .frog-nav__label {
+  position: relative;
   display: flex;
   gap: var(--frog-space-3);
   align-items: center;
+  min-height: 1em;
   margin-bottom: var(--frog-space-2);
+  white-space: nowrap;
   color: var(--frog-text-strong);
   font-family: var(--frog-font-pixel);
   font-size: var(--frog-pixel-sm);
   line-height: 1;
 }
 
+.frog-nav__label > span,
+.frog-nav__text,
+.frog-nav__count {
+  transition: opacity var(--frog-dur-fast) var(--frog-ease-out);
+}
+
 .frog-nav__label::after {
   flex: 1;
   order: 1;
+  min-width: 0;
   height: 1px;
   background: var(--frog-border-strong);
   content: "";
@@ -39,6 +49,7 @@
 
 .frog-nav__items {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 0.1875rem;
   margin: 0;
   padding: 0;
@@ -84,7 +95,7 @@
   background: var(--frog-accent);
   box-shadow:
     var(--frog-key-light),
-    0 0 18px var(--frog-accent-glow);
+    0 0 var(--frog-nav-glow, 18px) var(--frog-accent-glow);
   color: var(--frog-accent-on);
   font-weight: 700;
 }
@@ -121,5 +132,50 @@
   .frog-nav__item[aria-current] {
     border-color: highlight;
     outline: 1px solid highlight;
+  }
+}
+
+.frog-nav--icons {
+  width: 2.5rem;
+}
+
+.frog-nav--icons
+  :is(.frog-nav__label > span, .frog-nav__text, .frog-nav__count) {
+  opacity: 0;
+}
+
+.frog-nav--icons .frog-nav__label > span {
+  position: absolute;
+}
+
+.frog-nav--icons
+  .frog-nav__item:has(> .frog-nav__count:not([data-empty]))::after {
+  position: absolute;
+  top: 0.4375rem;
+  right: 0.4375rem;
+  width: 0.3125rem;
+  height: 0.3125rem;
+  border-radius: var(--frog-radius-full);
+  background: var(--frog-accent-text);
+  content: "";
+}
+
+.frog-nav--icons
+  .frog-nav__item[aria-current]:has(
+    > .frog-nav__count:not([data-empty])
+  )::after {
+  background: currentcolor;
+}
+
+.frog-nav--icons .frog-nav__item {
+  position: relative;
+  padding-right: 0;
+  padding-left: 0.6875rem;
+  overflow: clip;
+}
+
+@media (pointer: coarse) {
+  .frog-nav__item {
+    min-height: var(--frog-control-lg);
   }
 }

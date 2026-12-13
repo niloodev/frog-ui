@@ -6,7 +6,10 @@ import { Button } from "@/components/atoms";
 import { Tooltip } from "./Tooltip";
 
 beforeEach(() => void vi.useFakeTimers());
-afterEach(() => void vi.useRealTimers());
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
 
 const after = (time: number) => act(() => vi.advanceTimersByTime(time));
 
@@ -62,4 +65,49 @@ describe("Tooltip", () => {
 
     expect(screen.getByText("Cannot be undone").style.display).toBe("");
   });
+
+  it.each([undefined, null, false, ""])(
+    "with %j to say, leaves the control and the Escape key alone",
+    (content) => {
+      render(
+        <Tooltip content={content} delay={0}>
+          <Button>Delete</Button>
+        </Tooltip>,
+      );
+      const button = screen.getByRole("button", { name: "Delete" });
+      fireEvent.pointerEnter(button, { pointerType: "mouse" });
+      after(10);
+
+      expect(fireEvent.keyDown(button, { key: "Escape" })).toBe(true);
+      expect(button).not.toHaveAttribute("aria-describedby");
+      expect(screen.queryByRole("tooltip", { hidden: true })).toBeNull();
+    },
+  );
+
+  it.each([
+    [1024, "right"],
+    [60, "bottom"],
+  ])(
+    "in a window %i wide, asked for the right, goes to the %s",
+    (width, side) => {
+      const root = document.documentElement;
+      vi.spyOn(root, "clientWidth", "get").mockReturnValue(width);
+      vi.spyOn(root, "clientHeight", "get").mockReturnValue(800);
+      vi.spyOn(HTMLElement.prototype, "getBoundingClientRect").mockReturnValue(
+        new DOMRect(0, 0, 60, 20),
+      );
+      render(
+        <Tooltip content="Saves" side="right" delay={0}>
+          <Button>Open</Button>
+        </Tooltip>,
+      );
+
+      fireEvent.pointerEnter(screen.getByRole("button"), {
+        pointerType: "mouse",
+      });
+      after(0);
+
+      expect(screen.getByText("Saves")).toHaveAttribute("data-side", side);
+    },
+  );
 });

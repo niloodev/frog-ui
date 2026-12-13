@@ -25,6 +25,15 @@ const SURFACES = [
 ];
 const ACCENTS = ["green", "azure", "amber", "cyan", "magenta", "red"];
 
+it("folds the sidebar at the same width in the code and in the styles", () => {
+  const read = (file: string) =>
+    readFileSync(join(COMPONENTS, "organisms/AppShell", file), "utf8");
+  const wide = /"(\(width >= \w+\))"/.exec(read("AppShell.hook.ts"))?.[1];
+
+  expect(wide).toBeDefined();
+  expect(read("AppShell.styles.css")).toContain(`@media ${wide} {`);
+});
+
 describe("contrast (WCAG 2.2 AA)", () => {
   it.each(
     ["text-strong", "text-body", "text-dim"].flatMap((text) =>

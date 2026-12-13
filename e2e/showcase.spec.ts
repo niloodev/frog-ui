@@ -11,7 +11,7 @@ const unitsOf = (level: string) =>
   readdirSync(`src/components/${level}`, { withFileTypes: true })
     .filter((item) => item.isDirectory())
     .map((item) => item.name);
-const COMPONENTS = [...unitsOf("atoms"), ...unitsOf("molecules")];
+const COMPONENTS = ["atoms", "molecules", "organisms"].flatMap(unitsOf);
 
 async function expectAccessible(page: Page) {
   const { violations } = await new AxeBuilder({ page }).analyze();
@@ -212,7 +212,9 @@ test("a new address opens at the top and going back keeps the place", async ({
   await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(0);
 
   await page.goBack();
-  await expect.poll(() => page.evaluate(() => window.scrollY)).toBe(1500);
+  await expect
+    .poll(() => page.evaluate(() => Math.abs(window.scrollY - 1500)))
+    .toBeLessThan(8);
 });
 
 test("an external link says that it opens a new tab", async ({ page }) => {

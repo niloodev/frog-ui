@@ -13,21 +13,24 @@ export function useTooltip({
   side,
   delay,
   ref,
-}: Pick<TooltipProps, "side" | "ref"> & { delay: number }) {
+  isEmpty,
+}: Pick<TooltipProps, "side" | "ref"> & { delay: number; isEmpty: boolean }) {
   const id = useId();
   const triggerRef = useRef<HTMLElement>(null);
   const popupRef = useRef<HTMLDivElement>(null);
   useImperativeHandle(ref, () => popupRef.current!);
-  const [open, setOpen] = useState(false);
+  const [asked, setOpen] = useState(false);
+  const open = asked && !isEmpty;
   const timer = useRef<ReturnType<typeof setTimeout>>(undefined);
 
   const later = (next: boolean, wait: number) => {
     clearTimeout(timer.current);
+    if (next && isEmpty) return;
     timer.current = setTimeout(() => setOpen(next), wait);
   };
   const now = (next: boolean) => {
     clearTimeout(timer.current);
-    setOpen(next);
+    setOpen(next && !isEmpty);
   };
   usePopup({
     open,

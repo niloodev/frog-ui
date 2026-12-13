@@ -21,6 +21,11 @@ Peças que dividem estilo pedem mais de um arquivo:
 | `ContextMenu` | `css/dropdown-menu.css` |
 | `DatePicker` | `css/calendar.css` |
 | `MultiSelect` | `css/combobox.css` e `css/tag-input.css` |
+| `Breadcrumb` | `css/dropdown-menu.css` e `css/icon-button.css` |
+| `UserMenu` | `css/dropdown-menu.css` e `css/avatar.css` |
+| `Sidebar`, `NavList` com `iconsOnly` | `css/nav-list.css` e `css/tooltip.css` |
+| `AppShell` | `css/topbar.css`, `css/dialog.css`, `css/drawer.css` e `css/icon-button.css` |
+| `CommandPalette` | `css/dialog.css`, `css/icon-button.css` e `css/kbd.css` |
 
 ## Uso
 
@@ -70,6 +75,20 @@ Um `<Toaster />` no app, dentro de `.frog-root`. De qualquer lugar do navegador,
 
 Uma camada pode envolver outra: `trigger={<Tooltip content="More"><IconButton ... /></Tooltip>}`, ou um `Tooltip` em volta de um `DropdownMenu`. No Next, monte essa combinação num componente com `"use client"`.
 
+## Moldura do app
+
+`AppShell` desenha a barra, o `<main>` e o rodapé (que fica embaixo da página, ao lado da lateral): não ponha outro `<main>` dentro. O mesmo `sidebar` fica ao lado a partir de 60rem e, abaixo disso, numa gaveta que fecha quando alguém escolhe um lugar. Como ele aparece nos dois lugares, guarde fora dele o estado que precisa durar, como uma busca. Na gaveta, a `Sidebar` mostra sempre os nomes. A `CommandPalette` mora fora da lateral, como em `actions`: dentro dela, some junto em tela estreita.
+
+A barra é fixa. Para ela não cobrir o que recebe o foco, ponha `scroll-padding-top: 3.5rem` no `html`.
+
+| Variável | Serve para |
+|---|---|
+| `--frog-shell-width` | Largura máxima da página com a lateral |
+| `--frog-sidebar-width` | Largura da lateral aberta |
+| `--frog-container-width`, `--frog-container-gutter` | Largura máxima do `Container` de tamanho `lg` (o padrão), e o respiro de todos |
+
+`CommandPalette` abre com Ctrl K ou Command K (`hotkey` troca a letra, `null` desliga). `shortcut` só desenha as teclas: quem escuta é você. Acha por começo do nome, começo de palavra (`men` acha `DropdownMenu`), meio da palavra e por fim `keywords` e grupo, sem ligar para acentos. Se nada bate, aceita letras puladas, a partir de três. Só os primeiros 200 caracteres contam. `searchOnly` deixa um item fora da lista até alguém procurar por ele.
+
 ## Sapo
 
 `FrogMark` move as pupilas com `--frog-mark-look-x` (-1 a 1) e `--frog-mark-look-y` (0 a 1). Exemplo no `Hero` do showcase.
@@ -84,7 +103,7 @@ O pacote não limpa o que recebe.
 
 | Onde | Risco | Faça |
 |---|---|---|
-| `--frog-accent`, `--frog-tone`, `width` e `height` do `Skeleton`, qualquer `style` | No servidor, o React escreve o texto como veio: `red;position:fixed;...` vira CSS na página de todos | Aceite só o formato esperado, como `/^#[0-9a-f]{6}$/i` |
+| `--frog-accent`, `--frog-tone`, `width` e `height` do `Skeleton`, `min` do `Grid`, qualquer `style` | No servidor, o React escreve o texto como veio: `red;position:fixed;...` vira CSS na página de todos | Aceite só o formato esperado, como `/^#[0-9a-f]{6}$/i` |
 | `src` e `href` | A imagem avisa o servidor do dono; o link leva para onde ele quiser | Aceite só endereços seus ou `https:` de origens conhecidas |
 
 ## O que quebra quem usa

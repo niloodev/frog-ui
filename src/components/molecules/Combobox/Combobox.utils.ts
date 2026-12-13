@@ -1,13 +1,9 @@
+import { plainText } from "@/tools";
+
 import type { ComboboxOption } from "./Combobox.types";
 
-const plain = (text: string) =>
-  text
-    .normalize("NFD")
-    .replaceAll(/\p{Diacritic}/gu, "")
-    .toLowerCase();
-
 export const matches = (option: ComboboxOption, query: string) =>
-  plain(option.label).includes(plain(query.trim()));
+  plainText(option.label).includes(plainText(query.trim()));
 
 export const toOption = (option: ComboboxOption | string): ComboboxOption =>
   typeof option === "string" ? { value: option, label: option } : option;

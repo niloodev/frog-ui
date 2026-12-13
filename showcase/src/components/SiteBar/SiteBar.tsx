@@ -1,30 +1,31 @@
-import { IconButton, Link, Logo, Topbar } from "@niloodev/frog-ui";
+import { IconButton, Link, Logo } from "@niloodev/frog-ui";
 
 import { useAppearance } from "../../hooks/useAppearance";
 import { PaletteIcon } from "../icons";
+import { SOURCE } from "./SiteBar.constants";
+import { SiteSearch } from "./SiteSearch";
 import { Tubes } from "./Tubes";
 
-export const SOURCE = "https://github.com/niloodev/frog-ui";
+export function SiteBrand() {
+  return (
+    <a href="#/" className="show-brand" aria-label="frog-ui, home">
+      <Logo name="FROG-UI" size="sm" cursor={false} />
+    </a>
+  );
+}
 
-export function SiteBar({ page }: { page?: string }) {
+export function SiteActions({ path }: { path: string }) {
   const { accent } = useAppearance();
 
   return (
-    <Topbar
-      sticky
-      title={page ? `frog@ui: ~/${page}` : "frog@ui: ~"}
-      brand={
-        <a href="#/" className="show-brand" aria-label="frog-ui, home">
-          <Logo name="FROG-UI" size="sm" cursor={false} />
-        </a>
-      }
-    >
+    <>
+      <SiteSearch here={path} />
       <nav aria-label="Site" className="show-links">
         <Link
           href="#/components"
           variant="quiet"
           lettering="pixel"
-          aria-current={page?.startsWith("components") ? "page" : undefined}
+          aria-current={path.startsWith("components") ? "page" : undefined}
         >
           Components
         </Link>
@@ -54,6 +55,6 @@ export function SiteBar({ page }: { page?: string }) {
       <div className="show-links__wide">
         <Tubes name="phosphor" />
       </div>
-    </Topbar>
+    </>
   );
 }

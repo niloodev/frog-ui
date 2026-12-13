@@ -26,6 +26,7 @@ FOLHA       src/tools, src/styles          helpers genéricos; tokens e CSS glob
 | `X.types.ts` | Props e tipos | sempre que há props |
 | `X.styles.css` | Classes `frog-x`, só com tokens | quando há estilo |
 | `X.constants.ts` | Valores fixos e mapas | opcional |
+| `X.context.ts` | Contexto do React que a unidade divide com peças irmãs, pelo barrel dela; `src/index.ts` nunca exporta | opcional |
 | `X.utils.ts` | Funções puras da unidade | opcional |
 | `X.test.tsx` | Testes ao lado da unidade | quando há lógica |
 | `X.stories.tsx` | Estados, variações e casos extremos | todo componente público |
@@ -59,8 +60,8 @@ Medidos por `npm run size` no build de produção; o CI falha se passar.
 |---|---|---|
 | Dependências em runtime | 0 | 0 |
 | Só o `Button` (JS) | 1,5 KB | 0,7 KB (etapa 3) |
-| Todos os componentes (JS) | 60 KB | 33,8 KB (etapa 3) |
-| `styles.css` | 32 KB | 18,9 KB (etapa 3) |
+| Todos os componentes (JS) | 60 KB | 38,8 KB (etapa 4) |
+| `styles.css` | 32 KB | 21,7 KB (etapa 4) |
 
 ## Definition of Done
 

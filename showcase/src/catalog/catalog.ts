@@ -1,5 +1,7 @@
 import type { ComponentType } from "react";
 
+import { ALIASES } from "./aliases";
+
 export const GROUPS = [
   "Actions",
   "Forms",
@@ -25,7 +27,9 @@ export interface CatalogEntry {
   name: string;
   summary: string;
   group: Group;
-  level: "atoms" | "molecules";
+  /** Other names for it. */
+  aliases: readonly string[];
+  level: "atoms" | "molecules" | "organisms";
   /** Room it takes on the shelf. Each group adds up to full rows. */
   shape: Shape;
   /** Fits in half of a phone. */
@@ -54,6 +58,14 @@ const SHAPES: Record<string, Shape> = {
   Drawer: "tall",
   EmptyState: "full",
   Banner: "wide",
+  CommandPalette: "wide",
+  Sidebar: "tall",
+  Stepper: "wide",
+  Pagination: "wide",
+  Breadcrumb: "wide",
+  Tabs: "wide",
+  Accordion: "tall",
+  AppShell: "wide",
   Combobox: "tall",
   MultiSelect: "tall",
   DatePicker: "tall",
@@ -159,13 +171,15 @@ const entry = (
     name,
     summary,
     group,
+    aliases: ALIASES[name] ?? [],
     level,
     shape: SHAPES[name] ?? "one",
     small: SMALL.has(name),
     examples,
     imports: readImport(name, examples),
     Preview: modules[`./examples/${name}.tsx`]!.Preview,
-    opens: group === "Layers" || name === "Toaster",
+    opens:
+      group === "Layers" || name === "Toaster" || name === "CommandPalette",
   };
 };
 
@@ -347,6 +361,42 @@ export const CATALOG: CatalogEntry[] = [
     "The same actions, on right click.",
   ),
   entry("Layers", "molecules", "Tooltip", "A few words about a control."),
+  entry(
+    "Navigation",
+    "organisms",
+    "CommandPalette",
+    "Anywhere and anything, in a few letters.",
+  ),
+  entry(
+    "Navigation",
+    "organisms",
+    "Sidebar",
+    "The places of an app, with room above and below.",
+  ),
+  entry(
+    "Navigation",
+    "molecules",
+    "Breadcrumb",
+    "The way here, written like a path.",
+  ),
+  entry(
+    "Navigation",
+    "molecules",
+    "Pagination",
+    "Moves through pages of results.",
+  ),
+  entry(
+    "Navigation",
+    "molecules",
+    "Stepper",
+    "Where you are in a task with an order.",
+  ),
+  entry(
+    "Navigation",
+    "molecules",
+    "UserMenu",
+    "Who is signed in, and what they can do.",
+  ),
   entry("Navigation", "molecules", "Topbar", "The bar at the top of a page."),
   entry(
     "Navigation",
@@ -365,6 +415,30 @@ export const CATALOG: CatalogEntry[] = [
     "molecules",
     "Tabs",
     "One panel at a time. Arrow keys change it.",
+  ),
+  entry(
+    "Layout",
+    "organisms",
+    "AppShell",
+    "The frame of an app: bar, places, page and footer.",
+  ),
+  entry(
+    "Layout",
+    "molecules",
+    "Accordion",
+    "Titles that open what is under them.",
+  ),
+  entry(
+    "Layout",
+    "atoms",
+    "Container",
+    "Centers the page and keeps it off the edges.",
+  ),
+  entry(
+    "Layout",
+    "atoms",
+    "Grid",
+    "Equal columns that make room for themselves.",
   ),
   entry(
     "Layout",
@@ -474,12 +548,15 @@ export function searchCatalog(text: string): CatalogEntry[] {
   const words = text.trim().toLowerCase();
   if (!words) return CATALOG;
 
-  const rank = ({ name, group, summary }: CatalogEntry) => {
+  const rank = ({ name, group, summary, aliases }: CatalogEntry) => {
     const title = name.toLowerCase();
+    const parts = name.split(/(?=[A-Z])/).map((part) => part.toLowerCase());
     if (title.startsWith(words)) return 0;
-    if (title.includes(words)) return 1;
-    if (group.toLowerCase().startsWith(words)) return 2;
-    return ` ${summary.toLowerCase()}`.includes(` ${words}`) ? 3 : undefined;
+    if (parts.some((part) => part.startsWith(words))) return 1;
+    if (aliases.some((alias) => alias.startsWith(words))) return 2;
+    if (title.includes(words)) return 3;
+    if (group.toLowerCase().startsWith(words)) return 4;
+    return ` ${summary.toLowerCase()}`.includes(` ${words}`) ? 5 : undefined;
   };
 
   return CATALOG.map((item) => ({ item, place: rank(item) }))

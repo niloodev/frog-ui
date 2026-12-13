@@ -40,3 +40,8 @@ Só se acrescenta: para mudar uma decisão, crie outra linha que substitui a ant
 | 34 | 2026-12-12 | `Button` carregando não fala sozinho: marca `aria-busy`, e quem anuncia o fim é um `toast` ou `role="status"` | Região viva dentro de botão mudaria o nome dele. Resolve o achado aberto da etapa 1 |
 | 35 | 2026-12-12 | O autor aprovou as camadas e os avisos com a nota em 8,95 | Ele usou a tela e gostou. Vale a #28. No fim pediu títulos de grupo mais claros no menu do catálogo, e o `NavList` mudou para todos |
 | 36 | 2026-12-12 | Aviso com `action` fica até alguém fechar. No máximo 20 esperam na fila, e o mais antigo da espera sai | Seis segundos não dão para quem chega pelo teclado (WCAG 2.2.1). Um erro que se repete não pode encher a memória |
+| 37 | 2026-12-12 | `AppShell` desenha a lateral uma vez ao lado e outra na gaveta, esta só enquanto aberta | Uma cópia só, movida por CSS, não ficaria na camada de cima nem prenderia o foco. O custo é o estado interno da lateral não passar de uma para a outra |
+| 38 | 2026-12-12 | `CommandPalette` filtra dentro do pacote, com nota por posição do texto, e mostra no máximo 50 linhas | Evita dependência de busca e mantém a digitação leve com centenas de comandos |
+| 39 | 2026-12-12 | `Accordion` usa `<details>` nativo | A busca da página acha o texto fechado, e funciona sem JavaScript. Onde falta `::details-content`, abre sem animar |
+| 40 | 2026-12-12 | O autor aprovou a navegação e o layout com a nota em 8,65 | Ele usou a tela e gostou. Vale a #28 |
+| 41 | 2026-12-12 | Todo item do `NavList` passa pelo `Tooltip`, que fica desligado quando não há o que dizer | Trocar a árvore ao recolher remontaria os itens, e o foco e a animação se perderiam. Custa 1,8 KB a quem importa só o `NavList` |

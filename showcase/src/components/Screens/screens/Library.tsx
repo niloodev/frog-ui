@@ -1,6 +1,5 @@
 import {
   AlertDialog,
-  Avatar,
   Banner,
   Button,
   CheckIcon,
@@ -9,8 +8,8 @@ import {
   Logo,
   NavList,
   PlayIcon,
-  Text,
   TrashIcon,
+  UserMenu,
 } from "@niloodev/frog-ui";
 import { useRef, useState } from "react";
 
@@ -22,8 +21,11 @@ import { LibraryShelf } from "./LibraryShelf";
 import { LibraryTools } from "./LibraryTools";
 import { TapeDrawer } from "./TapeDrawer";
 
+const PEOPLE = ["Ines Prado", "Otto Lund", "Bea Lund"];
+
 export function Library() {
   const library = useLibrary();
+  const [who, setWho] = useState(PEOPLE[0]!);
   const [returned, setReturned] = useState(false);
   const searchRef = useRef<HTMLInputElement>(null);
   const shelfRef = useRef<HTMLDivElement>(null);
@@ -79,17 +81,21 @@ export function Library() {
             },
           ]}
         />
-        <div className="show-app__who">
-          <Avatar decorative name="Ines Prado" status="online" />
-          <div>
-            <Text as="div" size="sm" color="strong">
-              Ines Prado
-            </Text>
-            <Text as="div" size="xs">
-              on this machine
-            </Text>
-          </div>
-        </div>
+        <UserMenu
+          name={who}
+          detail="this machine"
+          status="online"
+          side="top"
+          className="show-app__who"
+          items={[
+            { type: "heading", label: "Watching as", single: true },
+            ...PEOPLE.map((name) => ({
+              label: name,
+              checked: name === who,
+              onSelect: () => setWho(name),
+            })),
+          ]}
+        />
       </aside>
 
       <div className="show-app__main">

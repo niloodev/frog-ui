@@ -19,7 +19,7 @@ export interface PopupOptions {
   /** It can scroll inside, so it stays below with less room. */
   shrinks?: boolean;
   /** Side to try first. */
-  side?: "top" | "bottom";
+  side?: "top" | "bottom" | "right";
   /** Edge of the anchor it lines up with. */
   align?: "start" | "center" | "end";
   /** Opens at this point of the screen, not beside the anchor. */
@@ -73,6 +73,15 @@ export function usePopup({
           ? wanted <= above || above > below
           : wanted > below && above > below;
 
+      if (side === "right" && box.right + GAP + offsetWidth <= clientWidth) {
+        const middle = box.top + (box.height - offsetHeight) / 2;
+        const lowest = clientHeight - offsetHeight - EDGE;
+        popup.dataset.side = side;
+        popup.style.left = `${box.right + GAP}px`;
+        popup.style.top = `${Math.max(EDGE, Math.min(middle, lowest))}px`;
+        popup.style.bottom = "auto";
+        return;
+      }
       const spare = box.width - offsetWidth;
       const shift = { start: 0, center: spare / 2, end: spare }[align];
       const left = Math.min(box.left + shift, clientWidth - offsetWidth - EDGE);

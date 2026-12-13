@@ -320,10 +320,6 @@
 
   .show-app__who {
     display: flex;
-    gap: var(--frog-space-3);
-    align-items: center;
-    padding-top: var(--frog-space-4);
-    border-top: 1px solid var(--frog-border);
   }
 
   .show-panel--live {

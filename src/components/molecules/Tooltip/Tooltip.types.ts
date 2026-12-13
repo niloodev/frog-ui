@@ -6,9 +6,9 @@ export interface TooltipProps extends Omit<
   HTMLAttributes<HTMLDivElement>,
   "content" | "children"
 > {
-  /** A few words. Anything to press belongs in a `Popover`. */
+  /** A few words. Anything to press belongs in a `Popover`. With nothing, there is no tooltip. */
   content: ReactNode;
-  side?: "top" | "bottom";
+  side?: "top" | "bottom" | "right";
   /** Milliseconds the pointer rests before it shows. */
   delay?: number;
   /** One element that can take the focus, such as a `Button`. */

@@ -1,0 +1,225 @@
+.frog-stepper {
+  --frog-stepper-mark: 2rem;
+
+  display: grid;
+  margin: 0;
+  padding: 0;
+  color: var(--frog-text-dim);
+  font-family: var(--frog-font-mono);
+  font-size: var(--frog-text-sm);
+  line-height: 1.45;
+  list-style: none;
+}
+
+.frog-stepper__step {
+  position: relative;
+  min-width: 0;
+}
+
+.frog-stepper__step:not(:last-child)::after {
+  position: absolute;
+  background: var(--frog-border-strong);
+  content: "";
+}
+
+.frog-stepper__step[data-done]:not([data-invalid], :last-child)::after {
+  background: var(--frog-accent);
+  box-shadow: 0 0 10px var(--frog-accent-glow);
+}
+
+.frog-stepper__body {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  gap: var(--frog-space-3);
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: var(--frog-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+}
+
+button.frog-stepper__body {
+  width: fit-content;
+  max-width: 100%;
+  cursor: pointer;
+}
+
+button.frog-stepper__body:focus-visible {
+  outline: var(--frog-focus-ring);
+  outline-offset: 4px;
+}
+
+.frog-stepper__mark {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: var(--frog-stepper-mark);
+  height: var(--frog-stepper-mark);
+  border: 1px solid var(--frog-border-control);
+  border-radius: var(--frog-radius-sm);
+  background: var(--frog-surface-sunken);
+  box-shadow: var(--frog-well-shade);
+  color: var(--frog-text-body);
+  font-family: var(--frog-font-pixel);
+  font-size: var(--frog-pixel-sm);
+  line-height: 1;
+}
+
+.frog-stepper__mark > svg {
+  width: 1rem;
+  height: 1rem;
+}
+
+.frog-stepper__text {
+  display: grid;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.frog-stepper__label {
+  color: var(--frog-text-body);
+  font-weight: 700;
+}
+
+.frog-stepper__description {
+  font-size: var(--frog-text-xs);
+}
+
+.frog-stepper__step[data-done] .frog-stepper__mark {
+  border-color: var(--frog-accent-dim);
+  background: var(--frog-accent-deep);
+  color: var(--frog-accent-text);
+}
+
+.frog-stepper__step[aria-current] .frog-stepper__mark {
+  border-color: var(--frog-accent-bright);
+  background: var(--frog-accent);
+  box-shadow:
+    var(--frog-key-light),
+    0 0 16px var(--frog-accent-glow);
+  color: var(--frog-accent-on);
+}
+
+.frog-stepper__step[aria-current] .frog-stepper__label {
+  color: var(--frog-text-strong);
+}
+
+.frog-stepper__step[data-invalid] .frog-stepper__mark {
+  border-color: var(--frog-danger);
+  background: color-mix(
+    in srgb,
+    var(--frog-danger) 14%,
+    var(--frog-surface-sunken)
+  );
+  box-shadow: none;
+  color: var(--frog-danger);
+}
+
+.frog-stepper__step[data-invalid] .frog-stepper__label {
+  color: var(--frog-danger);
+}
+
+.frog-stepper--column > .frog-stepper__step:not(:last-child) {
+  padding-bottom: var(--frog-space-5);
+}
+
+.frog-stepper--column > .frog-stepper__step:not(:last-child)::after {
+  top: calc(var(--frog-stepper-mark) + 0.25rem);
+  bottom: 0.25rem;
+  left: calc(var(--frog-stepper-mark) / 2 - 1px);
+  width: 2px;
+}
+
+.frog-stepper--column .frog-stepper__body {
+  min-height: 2.75rem;
+}
+
+.frog-stepper--column .frog-stepper__text {
+  padding-top: 0.3125rem;
+}
+
+@media (width < 40rem) {
+  .frog-stepper--row > .frog-stepper__step:not(:last-child) {
+    padding-bottom: var(--frog-space-5);
+  }
+
+  .frog-stepper--row > .frog-stepper__step:not(:last-child)::after {
+    top: calc(var(--frog-stepper-mark) + 0.25rem);
+    bottom: 0.25rem;
+    left: calc(var(--frog-stepper-mark) / 2 - 1px);
+    width: 2px;
+  }
+
+  .frog-stepper--row .frog-stepper__body {
+    min-height: 2.75rem;
+  }
+
+  .frog-stepper--row .frog-stepper__text {
+    padding-top: 0.3125rem;
+  }
+}
+
+@media (width >= 40rem) {
+  .frog-stepper--row {
+    display: flex;
+    gap: var(--frog-space-3);
+  }
+
+  .frog-stepper--row > .frog-stepper__step:not(:last-child) {
+    flex: 1 1 0;
+  }
+
+  .frog-stepper--row > .frog-stepper__step:last-child {
+    flex: 0 1 auto;
+    max-width: 14rem;
+  }
+
+  .frog-stepper--row > .frog-stepper__step:not(:last-child)::after {
+    top: calc(var(--frog-stepper-mark) / 2 - 1px);
+    right: -0.5rem;
+    left: calc(var(--frog-stepper-mark) + 0.25rem);
+    height: 2px;
+  }
+
+  .frog-stepper--row .frog-stepper__body {
+    flex-direction: column;
+    gap: var(--frog-space-2);
+  }
+}
+
+button.frog-stepper__body > .frog-stepper__mark {
+  box-shadow:
+    var(--frog-key-light-soft),
+    0 var(--frog-key-depth) 0 var(--frog-black);
+  transition-property: background-color, border-color, box-shadow, translate;
+  transition-duration: var(--frog-dur-fast);
+  transition-timing-function: var(--frog-ease-out);
+}
+
+button.frog-stepper__body:hover > .frog-stepper__mark {
+  border-color: currentcolor;
+  background: color-mix(in srgb, currentcolor 28%, var(--frog-surface-sunken));
+}
+
+button.frog-stepper__body:hover .frog-stepper__label {
+  color: var(--frog-text-strong);
+}
+
+button.frog-stepper__body:active > .frog-stepper__mark {
+  translate: 0 2px;
+  box-shadow:
+    var(--frog-key-light-soft),
+    0 min(1px, var(--frog-key-depth)) 0 var(--frog-black);
+}
+
+@media (forced-colors: active) {
+  .frog-stepper__step[aria-current] .frog-stepper__mark {
+    border: 2px solid highlight;
+  }
+}

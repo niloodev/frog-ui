@@ -29,5 +29,7 @@ export interface NavListProps extends Omit<
   sections: readonly NavListSection[];
   activeId?: string;
   onSelect?: (id: string) => void;
+  /** Leaves only the icons, with the names and counts on hover. Every item needs one. */
+  iconsOnly?: boolean;
   ref?: Ref<HTMLElement>;
 }

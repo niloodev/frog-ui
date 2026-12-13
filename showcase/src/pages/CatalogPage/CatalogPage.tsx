@@ -1,5 +1,6 @@
 import {
   Badge,
+  Breadcrumb,
   Button,
   Card,
   ChevronLeftIcon,
@@ -9,22 +10,24 @@ import {
   ExternalLinkIcon,
   FrogMark,
   Heading,
-  NavList,
-  SearchField,
   SectionHead,
-  Select,
   Text,
 } from "@niloodev/frog-ui";
-import { useEffect, useRef, useState } from "react";
 import componentProps from "virtual:component-props";
 
 import { CATALOG, GROUPS, searchCatalog } from "../../catalog";
 import type { CatalogEntry } from "../../catalog";
-import { navigate } from "../../hooks/useRoute";
 
 const STORYBOOK = import.meta.env.DEV
   ? "http://localhost:6006/"
   : "./storybook/";
+
+/** Parts that shape a whole page, shown as a drawing. */
+const CAPTIONS: Record<string, string> = {
+  AppShell:
+    "You are inside a real one. On a narrow screen its places move into a drawer.",
+  Container: "48, 64 and 84 rem at most, with room at the edges.",
+};
 
 function Note({ text }: { text: string }) {
   return (
@@ -96,16 +99,24 @@ function Detail({ entry }: { entry: CatalogEntry }) {
   const next = CATALOG[(index + 1) % CATALOG.length]!;
   const previous = CATALOG.at(index - 1)!;
 
+  const Drawing = entry.name in CAPTIONS ? entry.Preview : undefined;
   const Still = entry.opens ? entry.Preview : undefined;
 
   return (
     <article className="show-detail">
       <header className="show-stack">
+        <Breadcrumb
+          label="You are here"
+          items={[
+            { label: "Components", href: "#/components" },
+            { label: entry.group },
+            { label: entry.name },
+          ]}
+        />
         <Heading level={1} size="xl">
           {entry.name}
         </Heading>
         <Text size="lg">{entry.summary}</Text>
-        <CodeBlock title="Import" code={entry.imports} />
       </header>
       {entry.examples.map(({ title, Component, code }, position) => (
         <section key={title} className="show-example">
@@ -125,13 +136,25 @@ function Detail({ entry }: { entry: CatalogEntry }) {
                 <Text size="sm">That is how it looks. Now try it:</Text>
               </>
             )}
-            <Component />
+            {Drawing ? (
+              <>
+                <Drawing />
+                <Text size="sm">{CAPTIONS[entry.name]}</Text>
+              </>
+            ) : (
+              <Component />
+            )}
           </div>
           <CodeBlock
             title="Code"
             copyLabel={`Copy the ${title} code`}
             code={code}
           />
+          {position === 0 && (
+            <div className="show-example__import">
+              <CodeBlock title="Import" code={entry.imports} />
+            </div>
+          )}
         </section>
       ))}
       <PropsTable name={entry.name} />
@@ -237,121 +260,49 @@ function Shelf({ entries }: { entries: CatalogEntry[] }) {
   );
 }
 
-export function CatalogPage({ name }: { name?: string }) {
-  const [query, setQuery] = useState("");
+interface CatalogPageProps {
+  name?: string;
+  query: string;
+  onQueryChange: (query: string) => void;
+}
+
+export function CatalogPage({ name, query, onQueryChange }: CatalogPageProps) {
   const entry = CATALOG.find(({ id }) => id === name);
   const found = searchCatalog(query);
 
-  const navRef = useRef<HTMLElement>(null);
-
-  useEffect(() => {
-    const nav = navRef.current;
-    const active = nav?.querySelector<HTMLElement>("[aria-current]");
-    if (!nav) return;
-    if (!active) {
-      nav.scrollTop = 0;
-      return;
-    }
-    const offset =
-      active.getBoundingClientRect().top - nav.getBoundingClientRect().top;
-    nav.scrollTop += offset - nav.clientHeight / 3;
-  }, [entry?.id]);
-
-  const search = (text: string) => {
-    setQuery(text);
-    if (!entry) window.scrollTo({ top: 0, behavior: "instant" });
-  };
-
-  const go = (id: string) =>
-    navigate(id ? `#/components/${id}` : "#/components");
-
   return (
-    <main className="show-catalog">
-      <div className="show-catalog__side">
-        <SearchField
-          aria-label="Search components"
-          placeholder="Search"
-          value={query}
-          onValueChange={search}
-        />
-        <div className="show-catalog__pick">
-          <Select
-            aria-label="Component"
-            value={entry?.id ?? ""}
-            onValueChange={go}
-            options={[
-              { value: "", label: "All components" },
-              ...found.map(({ id, name: label }) => ({ value: id, label })),
-            ]}
-          />
+    <div className="show-catalog">
+      {name && !entry ? (
+        <div className="show-empty">
+          <FrogMark size={64} animated />
+          <Heading level={1} size="lg">
+            There is no "{name}" here
+          </Heading>
+          <Text>It may have another name. Try the search.</Text>
+          <Button variant="secondary" href="#/components">
+            See all components
+          </Button>
         </div>
-        <NavList
-          label="Catalog"
-          className="show-catalog__all"
-          activeId={name ? undefined : "all"}
-          sections={[
-            {
-              items: [
-                {
-                  id: "all",
-                  label: "All components",
-                  href: "#/components",
-                  count: found.length,
-                },
-              ],
-            },
-          ]}
-        />
-        <NavList
-          ref={navRef}
-          label="Components"
-          className="show-catalog__nav"
-          activeId={entry?.id}
-          sections={[
-            ...GROUPS.map((group) => {
-              const items = found.filter((item) => item.group === group);
-              return {
-                label: group,
-                count: items.length,
-                items: items.map((item) => ({
-                  id: item.id,
-                  label: item.name,
-                  href: `#/components/${item.id}`,
-                })),
-              };
-            }).filter((section) => section.items.length > 0),
-          ]}
-        />
-      </div>
-      <div className="show-catalog__main">
-        {name && !entry ? (
-          <div className="show-empty">
-            <FrogMark size={64} animated />
-            <Heading level={1} size="lg">
-              There is no "{name}" here
-            </Heading>
-            <Text>It may have another name. Try the search.</Text>
-            <Button variant="secondary" href="#/components">
-              See all components
-            </Button>
-          </div>
-        ) : entry ? (
-          <Detail key={entry.id} entry={entry} />
-        ) : found.length > 0 ? (
-          <Shelf entries={found} />
-        ) : (
-          <div className="show-empty">
-            <FrogMark size={64} animated />
-            <Heading level={1} size="lg">
-              No match
-            </Heading>
-            <Text>Nothing answers to "{query}".</Text>
-            <Button variant="secondary" size="sm" onClick={() => search("")}>
-              Clear the search
-            </Button>
-          </div>
-        )}
-      </div>
-    </main>
+      ) : entry ? (
+        <Detail key={entry.id} entry={entry} />
+      ) : found.length > 0 ? (
+        <Shelf entries={found} />
+      ) : (
+        <div className="show-empty">
+          <FrogMark size={64} animated />
+          <Heading level={1} size="lg">
+            No match
+          </Heading>
+          <Text>Nothing answers to "{query}".</Text>
+          <Button
+            variant="secondary"
+            size="sm"
+            onClick={() => onQueryChange("")}
+          >
+            Clear the search
+          </Button>
+        </div>
+      )}
+    </div>
   );
 }

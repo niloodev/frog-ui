@@ -15,27 +15,35 @@ export function Tooltip({
   ref,
   ...props
 }: TooltipProps) {
-  const { triggerRef, popupRef, ...tooltip } = useTooltip({ side, delay, ref });
+  const isEmpty = content == null || content === false || content === "";
+  const { triggerRef, popupRef, ...tooltip } = useTooltip({
+    side,
+    delay,
+    ref,
+    isEmpty,
+  });
 
   return (
     <>
       <Slot
         element={children}
         ref={triggerRef}
-        aria-describedby={tooltip.id}
+        aria-describedby={isEmpty ? undefined : tooltip.id}
         {...tooltip.triggerProps}
       />
-      <div
-        ref={popupRef}
-        id={tooltip.id}
-        popover="manual"
-        role="tooltip"
-        {...props}
-        {...mergeProps(props, tooltip.popupProps)}
-        className={cx("frog-tooltip frog-popup", className)}
-      >
-        {content}
-      </div>
+      {!isEmpty && (
+        <div
+          ref={popupRef}
+          id={tooltip.id}
+          popover="manual"
+          role="tooltip"
+          {...props}
+          {...mergeProps(props, tooltip.popupProps)}
+          className={cx("frog-tooltip frog-popup", className)}
+        >
+          {content}
+        </div>
+      )}
     </>
   );
 }

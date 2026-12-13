@@ -7,6 +7,11 @@ import { useModal } from "./Modal.hook";
 import type { ModalProps } from "./Modal.types";
 import { Frozen } from "./subcomponents";
 
+interface BareProps {
+  /** Only the content. The title is still read aloud. */
+  bare?: boolean;
+}
+
 /** What `Dialog`, `AlertDialog` and `Drawer` share: a native modal with a title, a body and an end. */
 export function Modal({
   trigger,
@@ -19,12 +24,13 @@ export function Modal({
   dismissible = true,
   escapable = dismissible,
   closeLabel = "Close",
+  bare = false,
   finalFocus,
   className,
   children,
   ref,
   ...props
-}: ModalProps) {
+}: ModalProps & BareProps) {
   const { dialogRef, ...modal } = useModal({
     open,
     defaultOpen,
@@ -56,7 +62,7 @@ export function Modal({
         {modal.present && (
           <Frozen still={!modal.open}>
             <div className="frog-modal__panel">
-              <header className="frog-modal__head">
+              <div className={bare ? "frog-sr-only" : "frog-modal__head"}>
                 <h2 id={`${modal.id}-title`} className="frog-modal__title">
                   {title}
                 </h2>
@@ -68,7 +74,7 @@ export function Modal({
                     {description}
                   </p>
                 )}
-              </header>
+              </div>
               {children && (
                 <div
                   className="frog-modal__body"
@@ -77,10 +83,8 @@ export function Modal({
                   {fill(children)}
                 </div>
               )}
-              {footer && (
-                <footer className="frog-modal__foot">{fill(footer)}</footer>
-              )}
-              {dismissible && (
+              {footer && <div className="frog-modal__foot">{fill(footer)}</div>}
+              {dismissible && !bare && (
                 <IconButton
                   label={closeLabel}
                   icon={<XIcon />}

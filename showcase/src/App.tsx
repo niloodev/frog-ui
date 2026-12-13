@@ -1,15 +1,27 @@
-import { GridBackground, Scanlines, Toaster } from "@niloodev/frog-ui";
+import {
+  AppShell,
+  GridBackground,
+  Scanlines,
+  Toaster,
+} from "@niloodev/frog-ui";
+import { useState } from "react";
 
-import { SiteBar } from "./components/SiteBar";
+import { SiteActions, SiteBrand } from "./components/SiteBar";
 import { SiteFooter } from "./components/SiteFooter";
 import { useAppearance } from "./hooks/useAppearance";
 import { useRoute, useScrollMemory } from "./hooks/useRoute";
-import { CatalogPage } from "./pages/CatalogPage";
+import { CatalogPage, CatalogSidebar } from "./pages/CatalogPage";
 import { HomePage } from "./pages/HomePage";
 
 export function App() {
   const { scanlines } = useAppearance();
   const [page, name] = useRoute();
+  const [query, setQuery] = useState("");
+  const isCatalog = page === "components";
+  const place = [page, name]
+    .filter(Boolean)
+    .map((part) => `/${part}`)
+    .join("");
 
   useScrollMemory(`${page}/${name}`);
 
@@ -22,9 +34,29 @@ export function App() {
         fade
         style={{ opacity: page ? 0.55 : 1 }}
       />
-      <SiteBar page={name ? `${page}/${name}` : page} />
-      {page === "components" ? <CatalogPage name={name} /> : <HomePage />}
-      <SiteFooter />
+      <AppShell
+        className="show-shell"
+        brand={<SiteBrand />}
+        title={`frog@ui: ~${place}`}
+        actions={<SiteActions path={place.slice(1) || "home"} />}
+        sidebar={
+          isCatalog && (
+            <CatalogSidebar
+              name={name}
+              query={query}
+              onQueryChange={setQuery}
+            />
+          )
+        }
+        menuLabel="All the parts"
+        footer={<SiteFooter />}
+      >
+        {isCatalog ? (
+          <CatalogPage name={name} query={query} onQueryChange={setQuery} />
+        ) : (
+          <HomePage />
+        )}
+      </AppShell>
       <Toaster />
       {scanlines && <Scanlines fixed vignette />}
     </>

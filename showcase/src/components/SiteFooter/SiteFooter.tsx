@@ -4,7 +4,7 @@ import { SOURCE } from "../SiteBar";
 
 export function SiteFooter() {
   return (
-    <footer className="show-footer">
+    <div className="show-footer">
       <Divider variant="fade" />
       <div className="show-footer__row">
         <FrogMark size={36} animated />
@@ -24,6 +24,6 @@ export function SiteFooter() {
           </Link>
         </nav>
       </div>
-    </footer>
+    </div>
   );
 }

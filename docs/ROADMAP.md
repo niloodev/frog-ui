@@ -10,7 +10,7 @@ Uma etapa fecha com: `npm run check` e `npm run test:e2e` verdes, validação do
 | 1.6 | Showcase: vitrine, telas vivas e catálogo com código | Usuário aprova; o catálogo cobre todo componente público; nota mínima 9 do `design-critic` | ✅ (decisão #20) |
 | 2 | Formulários | Tudo por teclado, com rótulo e erro anunciados | ✅ (decisão #29) |
 | 3 | Camadas e retorno | Foco preso e devolvido, Esc e clique fora, testados no navegador | ✅ (decisão #35) |
-| 4 | Navegação e layout | Showcase montado com `AppShell` e `CommandPalette` do pacote | |
+| 4 | Navegação e layout | Showcase montado com `AppShell` e `CommandPalette` do pacote | ✅ (decisão #40) |
 | 5 | Dados | `DataTable` com 1.000 linhas fluida; gráficos com alternativa em tabela | |
 | 6 | Assinatura retrô | Animações param com movimento reduzido | |
 | 7 | Release `v0.1.0` | Instala e roda num projeto Vite e num Next novos | |
@@ -33,7 +33,9 @@ Ficaram no clone, por serem do portfólio: o palco de rolagem (`ScrollStage`) e 
 |---|---|
 | 7 | Passar as camadas e os avisos num iPhone, num Android, no NVDA e no VoiceOver |
 | 7 | Actions do CI por tag, não por SHA: fixar antes do workflow de release, que não deve usar cache |
-| 4 | `Topbar` com `backdrop-filter` sobre `GridBackground drift`: medir o custo do desfoque num aparelho fraco |
+| 5 | Recolher a `Sidebar` anima a largura e refaz o layout da página por 200 ms: medir com a `DataTable` de 1.000 linhas ao lado |
+| 7 | `Topbar` com `backdrop-filter` sobre `GridBackground drift`: 60 quadros com a CPU 6 vezes mais lenta; conferir num celular fraco de verdade |
+| 7 | Tirar o "soon" do bloco de instalação, da paleta e das perguntas do showcase quando o pacote sair |
 
 ## Histórico
 
@@ -42,3 +44,4 @@ Ficaram no clone, por serem do portfólio: o palco de rolagem (`ScrollStage`) e 
 | 2026-12-12 | 1, 1.5 e 1.6 | design-critic 8,8 (exceção do autor); quality, security, ui e performance: corrigir, e foi corrigido | Nenhuma: as duas escolhas visuais viraram a decisão #23 |
 | 2026-12-12 | 2 | design-critic 8,8 em cinco rodadas (ok do autor, decisão #29); performance: aprovado; quality, security e ui: corrigir, e foi corrigido | Os defeitos de formulário estavam no código, não na tela: reset, envio e campo travado agora têm teste em `src/forms.test.tsx` e `e2e/forms.spec.ts` |
 | 2026-12-12 | 3 | design-critic 8,3, 8,65 e 8,95 (ok do autor, decisão #35); quality, security, ui e performance: corrigir, e foi corrigido | Não testado em celular nem com leitor de tela de verdade: fazer antes da v0.1.0 |
+| 2026-12-12 | 4 | design-critic 8,45, 8,7 e 8,65 (ok do autor, decisão #40); quality, security, ui e performance: corrigir, e foi corrigido | Não testado em celular nem com leitor de tela de verdade: fazer antes da v0.1.0 |

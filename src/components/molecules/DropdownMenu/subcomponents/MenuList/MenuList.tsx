@@ -23,7 +23,11 @@ interface MenuListProps {
 export function MenuList({ label, items, onClose, onLeave }: MenuListProps) {
   const id = useId();
   const { listRef, onKeyDown } = useMenuList(onLeave);
-  const leads = items.some((item) => "icon" in item || "checked" in item);
+  const leads = items.some(
+    (item) =>
+      ("icon" in item && item.icon !== undefined) ||
+      ("checked" in item && item.checked !== undefined),
+  );
 
   const renderItem = (item: MenuItem, index: number, single = false) => {
     const content = (
