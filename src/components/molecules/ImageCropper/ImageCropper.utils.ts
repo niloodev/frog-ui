@@ -52,17 +52,21 @@ export const turnOnce = (crop: Crop): Crop => ({
   turn: (crop.turn + 1) % 4,
 });
 
-/** Where the picture goes behind the window, in percentages of the window. */
+/**
+ * Where the picture goes behind the window. The size is in percentages of the window;
+ * the move is a translate in percentages of the picture, so dragging never redoes the layout.
+ */
 export function placeBehind(natural: Size, aspect: number, crop: Crop) {
   const { width, height } = turned(natural, crop.turn);
   const cut = cutSize(natural, aspect, crop);
+  const across = width / cut.width;
+  const down = height / cut.height;
   const percent = (value: number) => `${value * 100}%`;
   return {
     sheet: {
-      width: percent(width / cut.width),
-      height: percent(height / cut.height),
-      left: percent(0.5 - (crop.x * width) / cut.width),
-      top: percent(0.5 - (crop.y * height) / cut.height),
+      width: percent(across),
+      height: percent(down),
+      translate: `${percent(0.5 / across - crop.x)} ${percent(0.5 / down - crop.y)}`,
     },
     picture: {
       width: percent(natural.width / width),

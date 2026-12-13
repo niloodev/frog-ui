@@ -31,6 +31,10 @@ Peças que dividem estilo pedem mais de um arquivo:
 | `Sidebar`, `NavList` com `iconsOnly` | `css/nav-list.css` e `css/tooltip.css` |
 | `AppShell` | `css/topbar.css`, `css/dialog.css`, `css/drawer.css` e `css/icon-button.css` |
 | `CommandPalette` | `css/dialog.css`, `css/icon-button.css` e `css/kbd.css` |
+| `Window` | `css/titlebar.css` e `css/window-dots.css` |
+| `Titlebar`, `Topbar` | `css/window-dots.css` |
+| `Terminal` | `css/terminal-prompt.css` |
+| `BootScreen` | `css/boot-log.css`, `css/button.css` e `css/kbd.css` |
 
 ## Uso
 

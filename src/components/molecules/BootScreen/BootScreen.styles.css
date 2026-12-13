@@ -1,0 +1,189 @@
+.frog-boot-screen {
+  --frog-boot-mark: linear-gradient(var(--frog-accent-text) 0 0);
+  --frog-boot-grid: linear-gradient(var(--frog-grid-line) 1px, transparent 1px);
+
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  min-height: 100%;
+  padding: var(--frog-space-8) var(--frog-space-5);
+  overflow: hidden;
+  border: 1px solid var(--frog-border-strong);
+  border-radius: var(--frog-radius-lg);
+  background:
+    var(--frog-vignette),
+    var(--frog-vignette),
+    radial-gradient(
+      ellipse 50% 45% at 50% 50%,
+      color-mix(in srgb, var(--frog-accent-glow) 70%, transparent),
+      transparent
+    ),
+    var(--frog-boot-grid) 0 0 / 100% 2.5rem,
+    linear-gradient(90deg, var(--frog-grid-line) 1px, transparent 1px) 0 0 /
+      2.5rem 100%,
+    var(--frog-surface-sunken);
+  font-family: var(--frog-font-mono);
+  container-type: inline-size;
+}
+
+.frog-boot-screen::after {
+  position: absolute;
+  inset: 0;
+  background: var(--frog-scanlines), var(--frog-scanlines);
+  content: "";
+  pointer-events: none;
+}
+
+.frog-boot-screen--fullscreen {
+  min-height: 100dvh;
+  border: 0;
+  border-radius: 0;
+}
+
+.frog-boot-screen__panel {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: var(--frog-space-6);
+  justify-items: start;
+  width: fit-content;
+  min-width: 0;
+  max-width: min(100%, 48rem);
+  padding: var(--frog-space-6) var(--frog-space-6) var(--frog-space-5);
+  background:
+    var(--frog-boot-mark) 0 0 / 1rem 2px,
+    var(--frog-boot-mark) 0 0 / 2px 1rem,
+    var(--frog-boot-mark) 100% 0 / 1rem 2px,
+    var(--frog-boot-mark) 100% 0 / 2px 1rem,
+    var(--frog-boot-mark) 0 100% / 1rem 2px,
+    var(--frog-boot-mark) 0 100% / 2px 1rem,
+    var(--frog-boot-mark) 100% 100% / 1rem 2px,
+    var(--frog-boot-mark) 100% 100% / 2px 1rem;
+  background-repeat: no-repeat;
+}
+
+.frog-boot-screen__title {
+  max-width: 100%;
+  text-shadow:
+    0 0 0.3em var(--frog-accent-glow),
+    0 0 1.2em var(--frog-accent-glow);
+}
+
+.frog-boot-screen__title .frog-logo__name {
+  color: color-mix(
+    in srgb,
+    var(--frog-accent-text) 70%,
+    var(--frog-text-strong)
+  );
+}
+
+.frog-boot-screen__title .frog-logo__tile {
+  border-color: var(--frog-accent-deep);
+  background: var(--frog-surface-sunken);
+}
+
+.frog-boot-screen__title .frog-logo--lg {
+  --frog-logo-size: clamp(2.5rem, 12cqi, 4rem);
+}
+
+.frog-boot-screen__title .frog-logo--xl {
+  --frog-logo-size: clamp(2.75rem, 14cqi, 8rem);
+}
+
+.frog-boot-screen .frog-boot-log {
+  max-width: 100%;
+  font-size: var(--frog-text-md);
+  overflow-wrap: anywhere;
+}
+
+.frog-boot-screen__enter {
+  display: flex;
+  gap: var(--frog-space-3);
+  align-items: center;
+}
+
+.frog-boot-screen[data-ready]:not([data-skipped]) .frog-boot-screen__enter {
+  animation: frog-popup var(--frog-dur-med) var(--frog-ease-out);
+  --frog-popup-from: 0.5rem;
+}
+
+.frog-boot-screen__hint {
+  color: var(--frog-text-dim);
+  font-size: var(--frog-text-xs);
+}
+
+.frog-boot-screen[data-ready]
+  .frog-boot-screen__enter:not(:has(:focus-visible))
+  .frog-boot-screen__hint,
+.frog-boot-screen:not([data-ready], [data-fullscreen], :focus-within)
+  .frog-boot-screen__hint {
+  visibility: hidden;
+}
+
+.frog-boot-screen__panel::before {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  background: var(--frog-accent-text-bright);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .frog-boot-screen[data-leaving] > .frog-boot-screen__panel {
+    animation: frog-boot-off var(--frog-dur-slow) ease-in forwards;
+  }
+
+  .frog-boot-screen[data-leaving] > .frog-boot-screen__panel::before {
+    animation: frog-boot-flash var(--frog-dur-slow) ease-in forwards;
+  }
+}
+
+@keyframes frog-boot-off {
+  45%,
+  55% {
+    scale: 1 0.01;
+  }
+
+  to {
+    opacity: 0;
+    scale: 0 0.01;
+  }
+}
+
+@keyframes frog-boot-flash {
+  45% {
+    opacity: 0;
+  }
+
+  55%,
+  to {
+    opacity: 1;
+  }
+}
+
+@container (width < 30rem) {
+  .frog-boot-screen__panel {
+    gap: var(--frog-space-5);
+    padding: var(--frog-space-5) var(--frog-space-4) var(--frog-space-4);
+  }
+}
+
+@media (width < 30rem) {
+  .frog-boot-screen {
+    padding: var(--frog-space-7) var(--frog-space-4);
+  }
+
+  .frog-boot-screen:not(.frog-boot-screen--fullscreen) {
+    padding-inline: var(--frog-space-3);
+    border: 0;
+  }
+}
+
+@media (hover: none) {
+  .frog-boot-screen__hint {
+    display: none;
+  }
+}

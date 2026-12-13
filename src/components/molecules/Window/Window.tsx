@@ -1,6 +1,6 @@
 import { useId } from "react";
 
-import { WindowDots } from "@/components/atoms";
+import { Titlebar } from "@/components/atoms";
 import { cx } from "@/tools";
 
 import type { WindowProps } from "./Window.types";
@@ -24,13 +24,7 @@ export function Window({
       className={cx("frog-window", active && "frog-window--active", className)}
       {...props}
     >
-      <header className="frog-window__bar">
-        <WindowDots size="sm" />
-        <span id={titleId} className="frog-window__title">
-          {title}
-        </span>
-        {aside && <div className="frog-window__aside">{aside}</div>}
-      </header>
+      <Titlebar title={title} titleId={titleId} aside={aside} />
       <div
         className={cx("frog-window__body", flush && "frog-window__body--flush")}
       >

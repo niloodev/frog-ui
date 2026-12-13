@@ -5,20 +5,20 @@
 }
 
 .frog-mark__light {
-  fill: var(--frog-accent-bright);
+  fill: var(--frog-accent-text-bright);
 }
 
 .frog-mark__body,
 .frog-mark__lids {
-  fill: var(--frog-accent);
+  fill: var(--frog-accent-text);
 }
 
 .frog-mark__shade {
-  fill: color-mix(in srgb, var(--frog-accent) 78%, var(--frog-black));
+  fill: color-mix(in srgb, var(--frog-accent-text) 78%, var(--frog-black));
 }
 
 .frog-mark__ink {
-  fill: var(--frog-accent-base);
+  fill: color-mix(in srgb, var(--frog-accent-text) 48%, var(--frog-black));
 }
 
 .frog-mark__eyes {

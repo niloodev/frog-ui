@@ -60,8 +60,8 @@ Medidos por `npm run size` no build de produção; o CI falha se passar.
 |---|---|---|
 | Dependências em runtime | 0 | 0 |
 | Só o `Button` (JS) | 1,5 KB | 0,7 KB (etapa 3) |
-| Todos os componentes (JS) | 60 KB | 52,7 KB (etapa 5.5) |
-| `styles.css` | 32 KB | 26,5 KB (etapa 5.5) |
+| Todos os componentes (JS) | 60 KB | 54,2 KB (etapa 6) |
+| `styles.css` | 32 KB | 27,5 KB (etapa 6) |
 
 ## Definition of Done
 

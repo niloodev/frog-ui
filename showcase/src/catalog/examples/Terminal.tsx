@@ -1,4 +1,4 @@
-import { Terminal } from "@niloodev/frog-ui";
+import { Terminal, Window } from "@niloodev/frog-ui";
 import type { TerminalLine } from "@niloodev/frog-ui";
 import { useState } from "react";
 
@@ -14,7 +14,11 @@ export function Example() {
       { id: lines.length + 1, kind: "success", content: `${command}? ribbit.` },
     ]);
 
-  return <Terminal lines={lines} onCommand={answer} style={{ height: 180 }} />;
+  return (
+    <Window flush title="bash: ~/pond">
+      <Terminal lines={lines} onCommand={answer} style={{ height: 180 }} />
+    </Window>
+  );
 }
 
 export function EveryKind() {

@@ -31,13 +31,16 @@ export function useBootLog({
     let timer: ReturnType<typeof setTimeout>;
 
     const next = () => {
-      shownRef.current = still ? total : shownRef.current + 1;
+      shownRef.current = still || interval === 0 ? total : shownRef.current + 1;
       setCount(shownRef.current);
       if (shownRef.current < total) timer = setTimeout(next, interval);
       else onDoneRef.current?.();
     };
 
-    timer = setTimeout(next, still ? 0 : started ? interval : delay);
+    timer = setTimeout(
+      next,
+      still || interval === 0 ? 0 : started ? interval : delay,
+    );
     return () => clearTimeout(timer);
   }, [total, interval, delay]);
 

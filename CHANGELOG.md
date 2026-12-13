@@ -18,6 +18,11 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - A changelog page in the showcase, read from this file, and a "New" badge in the catalog for what the latest version added.
 - `virtual` on `DataTable`, which draws only the rows in sight.
 - `clearable` on `Rating`: picking the chosen score again takes it back to zero.
+- `Titlebar`, the bar on top of a `Window`, for panels of your own.
+- `TerminalPrompt`, the line to type commands in of a `Terminal`, on its own.
+- `BootScreen`, the first screen of an app: the name, a `BootLog` and a start button.
+- `size="xl"` on `Logo`, for an opening screen.
+- `BootLog` lights the "ok" at the end of a line.
 - Data: `DataTable`, `TreeView`, `DescriptionList`, `Sparkline`, `LineChart`, `BarChart` and `DonutChart`.
 - `ImageCropper`, which cuts a picture where it was dropped, and `ColorPicker`.
 - `iconsOnly` on `NavList` and `side="right"` on `Tooltip`.

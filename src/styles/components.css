@@ -35,6 +35,8 @@
 @import "../components/atoms/Textarea/Textarea.styles.css";
 @import "../components/atoms/TypingText/TypingText.styles.css";
 @import "../components/atoms/WindowDots/WindowDots.styles.css";
+@import "../components/atoms/Titlebar/Titlebar.styles.css";
+@import "../components/atoms/TerminalPrompt/TerminalPrompt.styles.css";
 @import "../components/molecules/BarChart/BarChart.styles.css";
 @import "../components/molecules/ColorPicker/ColorPicker.styles.css";
 @import "../components/molecules/DescriptionList/DescriptionList.styles.css";
@@ -44,6 +46,7 @@
 @import "../components/molecules/AvatarUpload/AvatarUpload.styles.css";
 @import "../components/molecules/Banner/Banner.styles.css";
 @import "../components/molecules/BootLog/BootLog.styles.css";
+@import "../components/molecules/BootScreen/BootScreen.styles.css";
 @import "../components/molecules/Breadcrumb/Breadcrumb.styles.css";
 @import "../components/molecules/Calendar/Calendar.styles.css";
 @import "../components/molecules/Card/Card.styles.css";

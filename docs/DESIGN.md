@@ -50,6 +50,7 @@ Camadas: paleta > semântico > destaque e tons > componente. Componente nunca us
 | Silkscreen | Uma a três palavras, caixa alta, `tracking-caps`. Nunca em frase |
 | Lista que abre | `surface-raised`, `border-strong`, `radius-md`, base de `key-depth` e `shadow-lg`. O item com o foco usa `surface-well` e contorno `border-control`; o escolhido, `accent-deep` e o visto. Classe `frog-popup` para a entrada |
 | Modal | `<dialog>` com a classe `frog-modal`: painel com o fio do fósforo na borda de onde nasce, título em pixel, rodapé em `surface-raised`. Fundo em `overlay` com scanlines |
+| Abertura | `BootScreen` no lugar do app, só na primeira visita: `Logo size="xl"` com fósforo, log curto e um botão. Pular e entrar no mesmo lugar, dica de tecla só onde a tecla funciona, e nada se mexe com movimento reduzido |
 | Moldura | `AppShell`: barra em cima, lateral ao lado ou na gaveta, página e rodapé. Lateral `panel` em app, `plain` em página de texto |
 | Paleta de comandos | Campo grande em poço, grupos em Silkscreen, linha atual em `accent-deep`. Teclas no rodapé só com mouse e teclado |
 | Tabela de dados | Com `virtual`, linhas de altura igual e texto cortado com reticências. Cabeçalho em Silkscreen sobre `surface-raised`, preso no topo. Linha escolhida em `accent-deep`. Número à direita, com algarismos da mesma largura |

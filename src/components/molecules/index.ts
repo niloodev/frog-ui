@@ -4,6 +4,7 @@ export * from "./AvatarUpload";
 export * from "./Banner";
 export * from "./BarChart";
 export * from "./BootLog";
+export * from "./BootScreen";
 export * from "./Breadcrumb";
 export { Calendar } from "./Calendar";
 export type { CalendarProps } from "./Calendar";

@@ -31,6 +31,33 @@ for (const story of stories) {
     const root = page.locator(".frog-story");
     await expect(root).toBeAttached();
 
+    const moving = await page.evaluate(() =>
+      document
+        .getAnimations()
+        .filter(
+          (animation) =>
+            animation.playState === "running" &&
+            animation.timeline === document.timeline,
+        )
+        .map((animation) => {
+          const timing = animation.effect?.getComputedTiming();
+          const target = (animation.effect as KeyframeEffect | null)?.target;
+          return {
+            name:
+              (animation as CSSAnimation).animationName ??
+              (animation as CSSTransition).transitionProperty,
+            on: target?.className.toString().split(" ")[0] ?? "",
+            iterations: timing?.iterations,
+            duration: Number(timing?.duration ?? 0),
+          };
+        })
+        .filter(
+          ({ iterations, duration }) =>
+            iterations === Infinity || duration > 50,
+        ),
+    );
+    expect(moving, "still moving with reduced motion").toEqual([]);
+
     const isHeavy = story.tags?.includes("heavy") ?? false;
     if (isHeavy) test.setTimeout(90_000);
     for (const accent of isHeavy ? ACCENTS.slice(0, 1) : ACCENTS) {

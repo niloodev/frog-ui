@@ -1,0 +1,39 @@
+.frog-titlebar {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--frog-space-4);
+  min-width: 0;
+  min-height: var(--frog-control-md);
+  padding: 0 var(--frog-space-5);
+  border-bottom: 1px solid var(--frog-border);
+  background: var(--frog-surface-raised);
+  box-shadow: var(--frog-panel-edge);
+  font-family: var(--frog-font-mono);
+}
+
+.frog-titlebar__title {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--frog-text-body);
+  font-size: var(--frog-text-sm);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.frog-titlebar__aside {
+  display: flex;
+  flex: none;
+  align-items: center;
+  gap: var(--frog-space-2);
+  margin-left: auto;
+  font-size: var(--frog-text-xs);
+}
+
+.frog-titlebar[data-plain] > .frog-titlebar__title {
+  color: var(--frog-text-strong);
+  font-family: var(--frog-font-label);
+  font-size: var(--frog-label-sm);
+  letter-spacing: var(--frog-tracking-caps);
+  text-transform: uppercase;
+}

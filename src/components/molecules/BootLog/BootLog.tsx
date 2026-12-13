@@ -5,7 +5,19 @@ import { cx } from "@/tools";
 import { useBootLog } from "./BootLog.hook";
 import type { BootLogProps } from "./BootLog.types";
 
-/** Start up messages, one at a time. */
+/** A line that ends in "ok" lights that word, like a check that passed. */
+function BootLine({ text }: { text: string }) {
+  const passed = /^(?!.*\bnot ok$)(.*\s)(ok)$/i.exec(text);
+  if (!passed) return text;
+  return (
+    <>
+      {passed[1]}
+      <span className="frog-boot-log__ok frog-tone-success">{passed[2]}</span>
+    </>
+  );
+}
+
+/** Start up messages, one at a time. A line that ends in "ok" lights it. */
 export function BootLog({
   lines,
   prompt,
@@ -20,7 +32,11 @@ export function BootLog({
   const rendered = reserve ? lines : lines.slice(0, count);
 
   return (
-    <div className={cx("frog-boot-log", className)} {...props}>
+    <div
+      data-prompt={prompt ? true : undefined}
+      className={cx("frog-boot-log", className)}
+      {...props}
+    >
       {rendered.map((line, index) => (
         <div
           key={index}
@@ -33,7 +49,7 @@ export function BootLog({
               {prompt}{" "}
             </span>
           )}
-          {line}
+          <BootLine text={line} />
         </div>
       ))}
     </div>

@@ -43,4 +43,36 @@ describe("BootLog", () => {
     act(() => vi.advanceTimersByTime(50));
     expect(screen.getByText("one more")).toBeInTheDocument();
   });
+
+  it("lights the ok at the end of a line", () => {
+    render(<BootLog lines={["checking memory... ok"]} delay={0} />);
+    act(() => void vi.advanceTimersByTime(0));
+
+    expect(screen.getByText("ok")).toHaveClass("frog-boot-log__ok");
+  });
+
+  it("leaves a failed check unlit", () => {
+    render(<BootLog lines={["database... not ok"]} delay={0} />);
+    act(() => void vi.advanceTimersByTime(0));
+
+    expect(screen.getByText("database... not ok")).toBeInTheDocument();
+    expect(document.querySelector(".frog-boot-log__ok")).toBeNull();
+  });
+
+  it("shows every line at once with no interval", () => {
+    const onDone = vi.fn();
+    render(
+      <BootLog
+        lines={["one", "two", "three"]}
+        interval={0}
+        delay={500}
+        reserve={false}
+        onDone={onDone}
+      />,
+    );
+    act(() => void vi.advanceTimersByTime(0));
+
+    expect(screen.getByText("three")).toBeInTheDocument();
+    expect(onDone).toHaveBeenCalledOnce();
+  });
 });

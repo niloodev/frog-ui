@@ -13,7 +13,7 @@ Uma etapa fecha com: `npm run check` e `npm run test:e2e` verdes, validação do
 | 4 | Navegação e layout | Showcase montado com `AppShell` e `CommandPalette` do pacote | ✅ (decisão #40) |
 | 5 | Dados | `DataTable` com 1.000 linhas fluida; gráficos com alternativa em tabela | ✅ (decisão #48) |
 | 5.5 | Muita informação | `DataTable virtual` com 100 mil linhas: abre, rola a 60 quadros, ordena e mantém o foco (decisão #50) | ✅ |
-| 6 | Assinatura retrô | Animações param com movimento reduzido | |
+| 6 | Assinatura retrô | Animações param com movimento reduzido | ✅ (decisão #54) |
 | 7 | Release `v0.1.0` | Instala e roda num projeto Vite e num Next novos | |
 
 A lista de componentes de cada grupo está em `docs/DOMAIN.md`. As etapas 2 a 6 ficam com o que a etapa 1 não antecipou.
@@ -32,10 +32,10 @@ Ficaram no clone, por serem do portfólio: o palco de rolagem (`ScrollStage`) e 
 
 | Etapa | Achado |
 |---|---|
-| 7 | Passar as camadas e os avisos num iPhone, num Android, no NVDA e no VoiceOver |
+| 7 | Passar as camadas, os avisos e a troca de Skip para Start do `BootScreen` num iPhone, num Android, no NVDA e no VoiceOver |
 | 7 | Actions do CI por tag, não por SHA: fixar antes do workflow de release, que não deve usar cache |
-| 6 | `ImageCropper` move a foto por `left`, `top`, `width` e `height`: trocar por `translate` se pesar com foto de 12 MP num notebook fraco |
-| 6 | Recolher a `Sidebar` anima a largura e refaz o layout da página por 200 ms: medir com uma `DataTable` grande ao lado |
+| 7 | `Terminal` com mil linhas: a máscara do topo anima uma propriedade registrada na rolagem. Confirmar num trace do DevTools se a rolagem sai do compositor |
+| 7 | Recolher a `Sidebar` ao lado de mil linhas, CPU 4x mais lenta: 4 a 9 quadros acima de 20 ms com a animação, 4 a 6 sem ela. Quem pesa é a tabela refazer o layout, não a animação. Medido com a máquina ocupada: medir de novo com ela livre |
 | 7 | `Topbar` com `backdrop-filter` sobre `GridBackground drift`: 60 quadros com a CPU 6 vezes mais lenta; conferir num celular fraco de verdade |
 | 7 | Tirar o "soon" do bloco de instalação, da paleta e das perguntas do showcase quando o pacote sair |
 
@@ -49,3 +49,4 @@ Ficaram no clone, por serem do portfólio: o palco de rolagem (`ScrollStage`) e 
 | 2026-12-12 | 4 | design-critic 8,45, 8,7 e 8,65 (ok do autor, decisão #40); quality, security, ui e performance: corrigir, e foi corrigido | Não testado em celular nem com leitor de tela de verdade: fazer antes da v0.1.0 |
 | 2026-12-13 | 5 | design-critic 8,1, 8,1 e 8,1 (ok do autor, decisão #48); security: aprovado; quality, ui e performance: corrigir, e foi corrigido | Três achados de desempenho seguem abertos para a etapa 6, acima |
 | 2026-12-13 | 5.5 e changelog | design-critic 7,3 (tabela virtual) e 6,0 (changelog), rodada única com todos os achados corrigidos (decisão #47), ok do autor; security: aprovado; quality, ui e performance: corrigir, e foi corrigido; pr-review: 2 avisos e 3 sugestões, corrigidos | A página de versões só foi vista com versões de mentira: conferir na v0.1.0 |
+| 2026-12-13 | 6 | design-critic 6,8, 7,5 e 7,5 em três rodadas com todos os achados corrigidos (decisões #47 e #54), ok do autor; security: aprovado; quality, ui e performance: corrigir, e foi corrigido | A saída do `BootScreen` por `animationend` só se confere no navegador; a máscara do `Terminal` com mil linhas pede um trace |

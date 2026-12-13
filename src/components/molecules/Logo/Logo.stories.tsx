@@ -18,6 +18,8 @@ export const Sizes: Story = {
       <Logo {...args} size="sm" />
       <Logo {...args} size="md" />
       <Logo {...args} size="lg" name="FROG" />
+      <Logo {...args} size="xl" name="FROG" />
     </div>
   ),
 };
+export const Opening: Story = { args: { size: "xl" } };

@@ -56,6 +56,7 @@ const SHAPES: Record<string, Shape> = {
   Timeline: "tall",
   PosterCard: "tall",
   Terminal: "wide",
+  BootScreen: "wide",
   DropdownMenu: "tall",
   Drawer: "tall",
   EmptyState: "full",
@@ -105,6 +106,7 @@ const SMALL = new Set([
   "CountUp",
   "Reveal",
   "TypingText",
+  "Titlebar",
   "WindowDots",
 ]);
 
@@ -469,6 +471,12 @@ export const CATALOG: CatalogEntry[] = [
     "Even space between things, in a column or a row.",
   ),
   entry("Layout", "molecules", "Window", "A terminal window around anything."),
+  entry(
+    "Layout",
+    "atoms",
+    "Titlebar",
+    "The bar on top of a window: dots, a title and what goes at the end.",
+  ),
   entry("Layout", "molecules", "Card", "Keeps one subject together."),
   entry(
     "Layout",
@@ -564,6 +572,12 @@ export const CATALOG: CatalogEntry[] = [
   ),
   entry(
     "Retro",
+    "molecules",
+    "Logo",
+    "Mark and name, for the corner of your app.",
+  ),
+  entry(
+    "Retro",
     "atoms",
     "FrogMark",
     "The pixel frog. It blinks, hops and follows your theme.",
@@ -571,16 +585,23 @@ export const CATALOG: CatalogEntry[] = [
   entry(
     "Retro",
     "molecules",
-    "Logo",
-    "Mark and name, for the corner of your app.",
+    "BootScreen",
+    "The first screen of an app: the name, a boot log and a way in.",
   ),
+  entry("Retro", "molecules", "BootLog", "Start up messages, one at a time."),
   entry(
     "Retro",
     "molecules",
     "Terminal",
     "Lines of a session, with a place to type.",
   ),
-  entry("Retro", "molecules", "BootLog", "Start up messages, one at a time."),
+  entry(
+    "Retro",
+    "atoms",
+    "TerminalPrompt",
+    "A line to type commands in. Arrow keys bring back the last ones.",
+  ),
+  entry("Retro", "atoms", "WindowDots", "Three lights, for a bar of your own."),
   entry("Retro", "atoms", "TypingText", "Types the text out."),
   entry("Retro", "atoms", "CountUp", "A number that counts when you reach it."),
   entry(
@@ -589,7 +610,6 @@ export const CATALOG: CatalogEntry[] = [
     "Reveal",
     "Brings content in like a tube being switched on.",
   ),
-  entry("Retro", "atoms", "WindowDots", "Three lights, for a bar of your own."),
 ];
 
 /** Parts that answer to some words, the ones with that name first. */

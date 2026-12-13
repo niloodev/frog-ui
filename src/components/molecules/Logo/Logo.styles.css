@@ -16,6 +16,10 @@
   --frog-logo-size: 4rem;
 }
 
+.frog-logo--xl {
+  --frog-logo-size: clamp(2.75rem, 1.5rem + 6vw, 6rem);
+}
+
 .frog-logo__tile {
   display: grid;
   flex: none;

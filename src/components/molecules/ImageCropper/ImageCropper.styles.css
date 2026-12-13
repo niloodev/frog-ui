@@ -69,6 +69,8 @@
 
 .frog-image-cropper__sheet {
   position: absolute;
+  top: 0;
+  left: 0;
 }
 
 .frog-image-cropper__sheet > img {

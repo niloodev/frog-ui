@@ -150,10 +150,11 @@ describe("ImageCropper", () => {
     choose();
     const zoom = screen.getByRole("slider", { name: "Zoom" });
     const sheet = () => document.querySelector("img")!.parentElement!.style;
-    const left = sheet().left;
+    const across = () => parseFloat(sheet().translate);
+    const before = across();
 
     await userEvent.keyboard("{ArrowRight}");
-    expect(parseFloat(sheet().left)).toBeLessThan(parseFloat(left));
+    expect(across()).toBeLessThan(before);
     await userEvent.keyboard("+");
     expect(zoom).toHaveValue("1.15");
     await userEvent.keyboard("r");
@@ -228,8 +229,7 @@ describe("the cut", () => {
     expect(sheet).toEqual({
       width: "200%",
       height: "100%",
-      left: "-50%",
-      top: "0%",
+      translate: "-25% 0%",
     });
   });
 });

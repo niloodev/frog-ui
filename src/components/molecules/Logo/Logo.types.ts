@@ -8,7 +8,8 @@ export interface LogoProps extends Omit<
   name: string;
   /** Replaces the frog. */
   mark?: ReactNode;
-  size?: "sm" | "md" | "lg";
+  /** `xl` is for an opening screen. */
+  size?: "sm" | "md" | "lg" | "xl";
   /** Cursor after the name. */
   cursor?: boolean;
   ref?: Ref<HTMLSpanElement>;

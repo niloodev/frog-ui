@@ -13,3 +13,7 @@ export function Sizes() {
     </Stack>
   );
 }
+
+export function Opening() {
+  return <Logo name="POND" size="xl" />;
+}

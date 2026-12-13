@@ -1,5 +1,6 @@
 "use client";
 
+import { TerminalPrompt } from "@/components/atoms";
 import { cx } from "@/tools";
 
 import { useTerminal } from "./Terminal.hook";
@@ -15,8 +16,7 @@ export function Terminal({
   className,
   ...props
 }: TerminalProps) {
-  const { screenRef, inputRef, draft, setDraft, onKeyDown, focusInput } =
-    useTerminal({ lines, onCommand });
+  const { screenRef, inputRef, focusInput } = useTerminal({ lines });
 
   return (
     <div
@@ -37,23 +37,12 @@ export function Terminal({
         <TerminalLines lines={lines} prompt={prompt} />
       </div>
       {onCommand && (
-        <label className="frog-terminal__entry">
-          <span className="frog-terminal__prompt" aria-hidden="true">
-            {prompt}
-          </span>
-          <span className="frog-sr-only">{label} command</span>
-          <input
-            ref={inputRef}
-            className="frog-terminal__input"
-            value={draft}
-            placeholder=" "
-            autoCapitalize="off"
-            autoComplete="off"
-            spellCheck={false}
-            onChange={(event) => setDraft(event.target.value)}
-            onKeyDown={onKeyDown}
-          />
-        </label>
+        <TerminalPrompt
+          ref={inputRef}
+          prompt={prompt}
+          label={`${label} command`}
+          onCommand={onCommand}
+        />
       )}
     </div>
   );

@@ -135,6 +135,12 @@ Every field (`Input`, `Select`, `Combobox`, `DatePicker`, `ColorPicker`, `ImageC
 - `NavList iconsOnly` and a collapsed `Sidebar` need an `icon` on every item.
 - `CommandPalette` items: `group`, `icon`, `note`, `keywords` (synonyms people will type), `href` or `onSelect`, and `searchOnly` for things that should only appear when searched. `shortcut` only draws keys: listening to them is your job.
 
+### Opening and terminal pieces
+
+- `BootScreen` is the first screen of an app, drawn **in place of** the app, not over it: `{isIn ? <App /> : <BootScreen fullscreen title={<Logo name="POND" size="xl" />} lines={lines} onEnter={() => setIsIn(true)} />}`. Show it once (remember the visit), keep the log short, and move the focus into the app in `onEnter`.
+- `Window` already draws a `Titlebar`. Use `Titlebar` alone only on top of a panel of your own.
+- `Terminal` already has a `TerminalPrompt` when `onCommand` is set. Use `TerminalPrompt` alone for a single command line; Enter never sends the form around it.
+
 ## 7. Forms
 
 - Dates are strings `YYYY-MM-DD`, without time or time zone (`DatePicker`, `Calendar`).

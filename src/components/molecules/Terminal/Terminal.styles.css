@@ -23,7 +23,7 @@
 .frog-terminal__screen:focus-visible {
   border-radius: var(--frog-radius-sm);
   outline: var(--frog-focus-ring);
-  outline-offset: 4px;
+  outline-offset: -2px;
 }
 
 .frog-terminal__line {
@@ -57,61 +57,36 @@
   font-weight: 700;
 }
 
-.frog-terminal__entry {
-  display: flex;
-  flex: none;
-  gap: 1ch;
-}
-
-.frog-terminal__input {
-  flex: 1;
-  min-width: 0;
-  margin: 0;
-  padding: 0;
-  border: 0;
-  outline: 0;
-  background: transparent;
-  color: var(--frog-text-strong);
-  font: inherit;
-  caret-color: var(--frog-accent-text);
-  caret-shape: block;
-}
-
-.frog-terminal__input:placeholder-shown {
-  background: linear-gradient(var(--frog-accent) 0 0) 0 50% / 1ch 1.2em
-    no-repeat;
-  caret-color: transparent;
-}
-
-.frog-terminal__input:placeholder-shown:not(:focus) {
-  background-image: linear-gradient(var(--frog-accent-dim) 0 0);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .frog-terminal__input:placeholder-shown:focus {
-    animation: frog-terminal-caret 1.05s step-end infinite;
+@supports (animation-timeline: scroll()) {
+  .frog-terminal__screen {
+    mask-image: linear-gradient(
+      transparent,
+      var(--frog-black) var(--frog-terminal-fade)
+    );
+    animation: frog-terminal-fade linear;
+    animation-timeline: scroll(self);
   }
 }
 
-@keyframes frog-terminal-caret {
-  50% {
-    background-size: 0 0;
+@property --frog-terminal-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes frog-terminal-fade {
+  from {
+    --frog-terminal-fade: 0px;
   }
-}
 
-.frog-terminal__entry:has(:focus-visible) {
-  outline: 2px solid transparent;
-  box-shadow: 0 1px 0 var(--frog-accent);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .frog-terminal__input {
-    caret-animation: manual;
+  10%,
+  to {
+    --frog-terminal-fade: 1.5rem;
   }
 }
 
 @media (pointer: coarse) {
-  .frog-terminal__input {
+  .frog-terminal {
     font-size: 1rem;
   }
 }

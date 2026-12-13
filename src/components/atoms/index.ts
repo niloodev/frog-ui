@@ -37,4 +37,6 @@ export * from "./Text";
 export * from "./Textarea";
 export * from "./TypingText";
 export * from "./VisuallyHidden";
+export * from "./TerminalPrompt";
+export * from "./Titlebar";
 export * from "./WindowDots";

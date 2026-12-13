@@ -1,6 +1,9 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { useState } from "react";
+
 import { Terminal } from "./Terminal";
+import type { TerminalLine } from "./Terminal.types";
 
 const meta = {
   title: "Molecules/Terminal",
@@ -20,4 +23,23 @@ export default meta;
 type Story = StoryObj<typeof meta>;
 
 export const Output: Story = {};
-export const Interactive: Story = { args: { onCommand: () => undefined } };
+function Echo() {
+  const [lines, setLines] = useState<TerminalLine[]>([
+    { id: 0, kind: "dim", content: "Type a command and press Enter." },
+  ]);
+  return (
+    <Terminal
+      lines={lines}
+      style={{ height: 200 }}
+      onCommand={(command) =>
+        setLines((before) => [
+          ...before,
+          { id: before.length, kind: "command", content: command },
+          { id: before.length + 1, content: `${command}: done` },
+        ])
+      }
+    />
+  );
+}
+
+export const Interactive: Story = { render: () => <Echo /> };
