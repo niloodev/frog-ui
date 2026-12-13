@@ -45,3 +45,11 @@ Só se acrescenta: para mudar uma decisão, crie outra linha que substitui a ant
 | 39 | 2026-12-12 | `Accordion` usa `<details>` nativo | A busca da página acha o texto fechado, e funciona sem JavaScript. Onde falta `::details-content`, abre sem animar |
 | 40 | 2026-12-12 | O autor aprovou a navegação e o layout com a nota em 8,65 | Ele usou a tela e gostou. Vale a #28 |
 | 41 | 2026-12-12 | Todo item do `NavList` passa pelo `Tooltip`, que fica desligado quando não há o que dizer | Trocar a árvore ao recolher remontaria os itens, e o foco e a animação se perderiam. Custa 1,8 KB a quem importa só o `NavList` |
+| 42 | 2026-12-12 | `ImageCropper` e `ColorPicker` entram no catálogo da v0.1.0 | Pedido do autor. Saem com `<canvas>` e contas simples, sem dependência |
+| 43 | 2026-12-12 | `ImageCropper` recorta no próprio campo, sem abrir diálogo. A janela é fixa e a foto se move atrás dela | Funciona igual com dedo, mouse e teclado, e cabe num formulário. Quem quiser num diálogo, põe dentro de um |
+| 44 | 2026-12-12 | Cores de série em ordem fixa (verde, magenta, âmbar, azul, vermelho), conferida para daltônicos e contraste | São mais claras que o recomendado para gráficos: é o fósforo, a identidade. Por isso há sempre legenda e tabela |
+| 45 | 2026-12-12 | Gráficos em SVG esticado com textos em HTML, sem medir a tela | Saem prontos do servidor e não precisam de `ResizeObserver`. Custo: sem rótulo que desvia de outro |
+| 46 | 2026-12-12 | `DataTable` sem virtualização, com linha em `memo` | Tabela virtualizada está fora do escopo. Com 1.000 linhas, escolher uma redesenha só ela |
+| 47 | 2026-12-13 | Uma rodada só do `design-critic` por demanda, pedida bem detalhada, e todos os achados corrigidos antes de mostrar (muda a #18 e a #28) | Pedido do autor. Na etapa 5, três rodadas deram 8,1, 8,1 e 8,1: a nota parou e cada rodada só trazia detalhes novos |
+| 48 | 2026-12-13 | O autor aprovou a etapa 5 com a nota em 8,1 | Ele usou as telas. Vale a #28, a última vez com três rodadas |
+| 49 | 2026-12-13 | `HANDBOOK.md`, em inglês, na raiz e dentro do pacote: guia para IAs que escrevem apps com o frog-ui | Pedido do autor. Junta contrato, receitas e as armadilhas que achamos. Fica em `node_modules`, onde o agente de quem usa procura |

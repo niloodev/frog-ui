@@ -1,7 +1,6 @@
-import { IconButton, Link, Logo } from "@niloodev/frog-ui";
+import { IconButton, Link, Logo, PaletteIcon } from "@niloodev/frog-ui";
 
 import { useAppearance } from "../../hooks/useAppearance";
-import { PaletteIcon } from "../icons";
 import { SOURCE } from "./SiteBar.constants";
 import { SiteSearch } from "./SiteSearch";
 import { Tubes } from "./Tubes";

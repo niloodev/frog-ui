@@ -4,10 +4,12 @@ import {
   Button,
   Calendar,
   Card,
+  ColorPicker,
   Combobox,
   CopyField,
   DatePicker,
   FileUpload,
+  ImageCropper,
   InfoRow,
   Input,
   MultiSelect,
@@ -23,8 +25,19 @@ import {
   Text,
   Textarea,
 } from "@niloodev/frog-ui";
+import type { CSSProperties } from "react";
 
 import { useSettings } from "./Settings.hook";
+
+const COLORS = [
+  "#5cc8e8",
+  "#4ee98a",
+  "#f5c451",
+  "#ff8a4c",
+  "#ff6b6b",
+  "#e16bd0",
+  "#4d8bff",
+];
 
 const PONDS = [
   { value: "north", label: "North pond", description: "Quiet, cold" },
@@ -106,6 +119,13 @@ export function Settings() {
             value={frog.about}
             onValueChange={set("about")}
           />
+          <ColorPicker
+            label="Your color"
+            name="color"
+            swatches={COLORS}
+            value={frog.color}
+            onValueChange={set("color")}
+          />
           <DatePicker
             label="Born"
             name="born"
@@ -170,13 +190,29 @@ export function Settings() {
         </section>
         <section className="show-stack show-settings__card">
           <SectionHead level={3} title="How the others see you" />
-          <Card tone="accent">
+          <Card
+            tone="accent"
+            data-accent={frog.color ? "custom" : undefined}
+            className="show-settings__face"
+            style={
+              frog.color
+                ? ({ "--frog-accent": frog.color } as CSSProperties)
+                : undefined
+            }
+          >
+            {settings.cover && (
+              <img
+                src={settings.cover}
+                alt=""
+                className="show-settings__cover"
+              />
+            )}
             <div className="show-settings__person">
               <div className="show-settings__who">
                 <Avatar
                   decorative
                   size="xl"
-                  tone="info"
+                  tone="accent"
                   name={frog.name || "?"}
                   src={settings.photo}
                 />
@@ -189,7 +225,15 @@ export function Settings() {
                 {frog.skills.length > 0 && (
                   <div className="show-row">
                     {frog.skills.map((skill) => (
-                      <Tag key={skill} tone="accent">
+                      <Tag
+                        key={skill}
+                        tone="accent"
+                        style={
+                          {
+                            "--frog-tone": frog.color || undefined,
+                          } as CSSProperties
+                        }
+                      >
                         {skill}
                       </Tag>
                     ))}
@@ -267,6 +311,14 @@ export function Settings() {
           <CopyField
             label="Invite a friend"
             value="https://pond.example/7f3a"
+          />
+          <ImageCropper
+            label="Cover"
+            name="cover"
+            aspect={5 / 2}
+            maxSize={5 * 1024 * 1024}
+            hint="Goes on top of your card"
+            onFileChange={settings.setCover}
           />
           <FileUpload
             label="Old saves"

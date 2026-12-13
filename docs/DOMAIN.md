@@ -11,7 +11,7 @@ Para quem é e por quê: `docs/PRODUCT.md`.
 | Grupo | Componentes |
 |---|---|
 | Base | Button, ButtonGroup, IconButton, Icon, Badge, Tag, Alert, ProgressBar, Rating, Text, Heading, Link, Kbd, Code, Divider, Avatar, AvatarGroup, Stack, StatusDot, Spinner, Skeleton, VisuallyHidden, FrogMark, WindowDots |
-| Formulários | Field, Input, Textarea, Select, Checkbox, RadioGroup, Switch, Slider, SegmentedControl, NumberInput, PasswordInput, SearchField, PinInput, TagInput, Combobox, MultiSelect, Calendar, DatePicker, FileUpload, AvatarUpload, CopyField |
+| Formulários | Field, Input, Textarea, Select, Checkbox, RadioGroup, Switch, Slider, SegmentedControl, NumberInput, PasswordInput, SearchField, PinInput, TagInput, Combobox, MultiSelect, Calendar, DatePicker, FileUpload, AvatarUpload, ImageCropper, ColorPicker, CopyField |
 | Camadas e retorno | Dialog, AlertDialog, Drawer, Popover, Tooltip, DropdownMenu, ContextMenu, Toaster (com a função `toast`), Banner, EmptyState |
 | Navegação e layout | Window, NavList, Tabs, Accordion, Breadcrumb, Pagination, Stepper, SectionHead, UserMenu, Grid, Container, AppShell, Sidebar, Topbar, CommandPalette |
 | Dados | Card, InfoRow, PosterCard, FeaturedCard, StatTile, List, DescriptionList, Timeline (com TimelineItem), TreeView, DataTable, Sparkline, BarChart, LineChart, DonutChart |

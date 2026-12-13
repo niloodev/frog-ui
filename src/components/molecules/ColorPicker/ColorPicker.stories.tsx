@@ -1,0 +1,43 @@
+import type { Meta, StoryObj } from "@storybook/react-vite";
+
+import { ColorPicker } from "./ColorPicker";
+
+const swatches = [
+  "#4dea8a",
+  "#5b9cff",
+  "#f5c451",
+  "#5fd4ea",
+  "#ea6bd6",
+  "#ff6b6b",
+  "#ffffff",
+  "#07080a",
+];
+
+const meta = {
+  title: "Molecules/ColorPicker",
+  component: ColorPicker,
+  args: { label: "Phosphor", defaultValue: "#4dea8a", swatches },
+  decorators: [
+    (Story) => (
+      <div className="sb-narrow">
+        <Story />
+      </div>
+    ),
+  ],
+} satisfies Meta<typeof ColorPicker>;
+
+export default meta;
+type Story = StoryObj<typeof meta>;
+
+export const Default: Story = {};
+export const Inline: Story = { args: { inline: true } };
+export const Empty: Story = {
+  args: { defaultValue: "", hint: "Leave it empty to follow the page" },
+};
+export const WithoutSwatches: Story = {
+  args: { swatches: undefined, inline: true },
+};
+export const WithError: Story = {
+  args: { error: "Pick one the heron cannot see" },
+};
+export const Disabled: Story = { args: { disabled: true, inline: true } };

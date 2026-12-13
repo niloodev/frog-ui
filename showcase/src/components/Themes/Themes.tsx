@@ -3,6 +3,7 @@ import {
   Button,
   CheckIcon,
   CodeBlock,
+  ColorPicker,
   FrogMark,
   Heading,
   ProgressBar,
@@ -70,28 +71,22 @@ export function Themes() {
         >
           <FrogMark size={56} />
           <Badge tone="accent">yours</Badge>
-          <label className="show-theme__pick">
-            <span className="frog-sr-only">Your color</span>
-            <input
-              type="color"
-              value={color}
-              onChange={(event) =>
-                change({ accent: "custom", color: event.target.value })
-              }
-            />
-            <span>{color}</span>
-          </label>
-          <Button
-            block
+          <ProgressBar
+            aria-label="yours sample"
             size="sm"
-            variant={custom ? "secondary" : "outline"}
-            icon={custom && <CheckIcon />}
-            className={custom ? "show-theme__used" : undefined}
-            aria-pressed={custom}
-            onClick={() => change({ accent: "custom" })}
-          >
-            {custom ? "In use" : "Use it"}
-          </Button>
+            segments={8}
+            value={5}
+            max={8}
+          />
+          <ColorPicker
+            aria-label="Your color"
+            size="sm"
+            className="show-theme__pick"
+            value={color}
+            onValueChange={(next) =>
+              next && change({ accent: "custom", color: next })
+            }
+          />
         </div>
       </div>
       <CodeBlock title="The whole theme" code={code} />

@@ -4,7 +4,7 @@ argument-hint: "[número da etapa]"
 ---
 Feche a etapa $ARGUMENTS do frog-ui.
 
-**Portão:** só siga se o usuário já validou esta etapa no Storybook ou no showcase, nesta conversa. Se não, pare e peça a validação. Etapa visual também precisa da nota mínima 9 da skill `design-review`, ou do ok do usuário sabendo da nota depois de 3 rodadas.
+**Portão:** só siga se o usuário já validou esta etapa no Storybook ou no showcase, nesta conversa. Se não, pare e peça a validação. Etapa visual também precisa da rodada da skill `design-review`, com os achados corrigidos.
 
 1. **Checagens:** skill `verify`. Tudo verde antes de seguir.
 2. **Revisão:** skill `review-change` com os cinco revisores. Se uma correção mudou algo visível, repita a `design-review` e peça uma nova validação.

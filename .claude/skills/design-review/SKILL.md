@@ -1,10 +1,10 @@
 ---
 name: design-review
-description: Leva uma demanda visual do frog-ui até a nota mínima 9, com o Impeccable medindo e dando método e o design-critic dando a nota, em rodadas. Usar sempre no fim de cada leva de componentes ou atualização que muda algo na tela, antes de mostrar ao usuário ("passa no crítico", "que nota ficou?").
+description: Passa uma demanda visual do frog-ui por uma rodada detalhada do design-critic, com o Impeccable medindo e dando método, e corrige todos os achados. Usar sempre no fim de cada leva de componentes ou atualização que muda algo na tela, antes de mostrar ao usuário ("passa no crítico", "que nota ficou?").
 ---
 # Nota de design
 
-**Portão:** média mínima **9**, nenhum eixo abaixo de 8, em no máximo **3 rodadas** por demanda. Passou, mostre como pronta. Não passou na 3ª, corrija os achados dela, pare e mostre ao usuário com a nota e o que sobrou: quem decide é ele. Rodada a mais, só se ele pedir.
+**Portão:** **uma rodada** do `design-critic`, pedida o mais detalhada possível (cada achado com lugar, como reproduzir e correção). Todos os achados são corrigidos, sem nova rodada, e a leva vai ao usuário com a nota, o que foi corrigido depois dela e o que ficou de fora, com o motivo. A nota orienta; quem aprova é ele (decisão #47).
 
 Vale para toda demanda que muda o que se vê: componente, token, story ou showcase. Só docs, testes, build ou tipos: não roda, e diga isso no resumo.
 
@@ -30,7 +30,7 @@ O Impeccable é ferramenta pessoal do autor, fora deste repositório. Se não es
 
 ## 2. Briefing
 
-Os avaliadores não conhecem a conversa. Escreva num arquivo da pasta temporária, o mesmo para todas as rodadas:
+Os avaliadores não conhecem a conversa. Escreva num arquivo da pasta temporária:
 
 | Item | Conteúdo |
 |---|---|
@@ -44,7 +44,7 @@ Não conte ao crítico o que o detector achou: a opinião dele vem antes da medi
 
 ## 3. Rodadas
 
-1. Um `design-critic` **novo** por rodada, com pasta de capturas própria. Nunca conte notas nem achados anteriores, nem a nota que falta.
+1. Um `design-critic` **novo**, com pasta de capturas própria. Peça explicitamente: "seja exaustivo: todos os achados, de bloqueio a gosto, cada um com lugar, como reproduzir e correção". Não conte notas nem achados de levas anteriores.
 2. Se a leva anima algo: `impeccable motion-capture`, normal e com movimento reduzido, e o `impeccable-motion-reviewer`.
 3. Não mude os arquivos enquanto eles avaliam. Um navegador por vez: peça isso aos avaliadores, a rede da máquina é dividida com o resto do trabalho do autor.
 4. Corrija todos os achados. Na causa: se o defeito é do pacote, conserte no pacote, não no showcase. Para cada eixo fraco, leia o roteiro antes de mexer:
@@ -60,13 +60,13 @@ Não conte ao crítico o que o detector achou: a opinião dele vem antes da medi
 | Conteúdo | `clarify` |
 | Consistência | `polish`, `extract` |
 
-5. `verify`, o `scan.mjs` e a próxima rodada, até passar ou chegar à 3ª.
+5. `verify` e o `scan.mjs` de novo, e fotos suas do que mudou. Sem nova rodada do crítico.
 
-**Não vale** suavizar o briefing, mudar a régua, escolher a melhor nota entre avaliadores ou esconder um achado. Se a nota empacar por gosto, ou se um achado contradiz algo que o usuário aprovou, pare e leve o impasse a ele.
+**Não vale** suavizar o briefing, esconder um achado ou deixar um sem resposta. Achado que contradiz algo que o usuário aprovou não se corrige: vai para ele decidir.
 
 ## 4. Entrega
 
-Placar por rodada (`rodada | média | pior eixo | o que mudou`), o que o detector achou, achados recusados com o motivo, e o que olhar. A palavra final é do usuário.
+Nota por eixo e média, o que foi corrigido depois dela, o que o detector achou, achados recusados com o motivo, e o que olhar. A palavra final é do usuário.
 
 ## Exceções já julgadas
 

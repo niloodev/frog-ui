@@ -1,0 +1,109 @@
+.frog-chart__whole {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--frog-space-5);
+  align-items: center;
+  justify-content: center;
+}
+
+.frog-chart__whole:focus-visible {
+  border-radius: var(--frog-radius-sm);
+  outline: var(--frog-focus-ring);
+  outline-offset: 4px;
+}
+
+.frog-chart__ring {
+  position: relative;
+  container-type: inline-size;
+  flex: 0 1 10rem;
+  min-width: 8rem;
+  aspect-ratio: 1;
+}
+
+.frog-chart__ring > svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+  rotate: -90deg;
+}
+
+.frog-chart__part {
+  fill: none;
+  stroke: var(--frog-tone);
+  stroke-width: 13;
+  transition: opacity var(--frog-dur-fast) var(--frog-ease-out);
+}
+
+.frog-chart__part[data-dim] {
+  opacity: 0.35;
+}
+
+.frog-chart__total {
+  position: absolute;
+  inset: 22%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  color: var(--frog-text-dim);
+  pointer-events: none;
+}
+
+.frog-chart__total > b {
+  color: var(--frog-text-strong);
+  font-family: var(--frog-font-pixel);
+  font-size: min(var(--frog-pixel-lg), 22cqi);
+  font-weight: 400;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.frog-chart__total > span {
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.frog-chart__parts {
+  display: grid;
+  flex: 1 1 9rem;
+  gap: 0.125rem;
+  min-width: 0;
+  max-width: 18rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.frog-chart__parts > .frog-chart__key {
+  min-height: 1.75rem;
+  padding: 0 var(--frog-space-2);
+  border-radius: var(--frog-radius-sm);
+}
+
+.frog-chart__parts > .frog-chart__key::before {
+  width: 0.625rem;
+  height: 0.625rem;
+  border-radius: 0;
+}
+
+.frog-chart__parts > [data-active] {
+  background: var(--frog-surface-raised);
+}
+
+.frog-chart__name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.frog-chart__parts b {
+  color: var(--frog-text-strong);
+  font-variant-numeric: tabular-nums;
+}
+
+@media (forced-colors: active) {
+  .frog-chart__part {
+    forced-color-adjust: none;
+  }
+}

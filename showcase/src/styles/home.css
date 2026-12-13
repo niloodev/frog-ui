@@ -156,7 +156,7 @@
 .show-theme {
   display: grid;
   gap: var(--frog-space-4);
-  grid-template-rows: auto auto 1.5rem auto;
+  grid-template-rows: auto auto var(--frog-control-sm) auto;
   align-items: center;
   justify-items: center;
   padding: var(--frog-space-5) var(--frog-space-4) var(--frog-space-4);
@@ -186,22 +186,7 @@
 }
 
 .show-theme__pick {
-  display: flex;
-  gap: var(--frog-space-2);
-  align-items: center;
-  color: var(--frog-text-strong);
-  font-size: var(--frog-text-xs);
-  cursor: pointer;
-}
-
-.show-theme__pick input {
-  width: 2rem;
-  height: 1.5rem;
-  padding: 0;
-  border: 1px solid var(--frog-border-control);
-  border-radius: var(--frog-radius-sm);
-  background: transparent;
-  cursor: pointer;
+  width: 100%;
 }
 
 .show-start {

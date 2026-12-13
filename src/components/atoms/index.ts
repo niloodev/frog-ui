@@ -27,6 +27,7 @@ export * from "./Scanlines";
 export * from "./Select";
 export * from "./Skeleton";
 export * from "./Slider";
+export * from "./Sparkline";
 export * from "./Spinner";
 export * from "./Stack";
 export * from "./StatusDot";

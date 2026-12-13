@@ -64,7 +64,11 @@ export function AppearanceProvider({ children }: { children: ReactNode }) {
     }
     if (state.flat) root.dataset.material = "flat";
     else delete root.dataset.material;
-    remember(state);
+  }, [state]);
+
+  useEffect(() => {
+    const later = setTimeout(() => remember(state), 300);
+    return () => clearTimeout(later);
   }, [state]);
 
   const value = useMemo<AppearanceContext>(

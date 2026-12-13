@@ -60,15 +60,6 @@ export function PodcastIcon(props: GlyphProps) {
   );
 }
 
-export function PaletteIcon(props: GlyphProps) {
-  return (
-    <Icon {...props}>
-      <path d="M12 22a10 10 0 1 1 10-10c0 2.8-2.2 4-4 4h-2.2a2 2 0 0 0-1.5 3.3c.9 1.1.2 2.7-1.3 2.7z" />
-      <path d="M7.5 12h.01M9.5 7.5h.01M14.5 7.5h.01M17 11.5h.01" />
-    </Icon>
-  );
-}
-
 export function StarIcon(props: GlyphProps) {
   return (
     <Icon {...props}>

@@ -144,6 +144,7 @@ function Detail({ entry }: { entry: CatalogEntry }) {
             ) : (
               <Component />
             )}
+            {position === 0 && entry.Sample && <entry.Sample />}
           </div>
           <CodeBlock
             title="Code"

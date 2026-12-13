@@ -27,6 +27,7 @@
   "files": [
     "dist",
     "CHANGELOG.md",
+    "HANDBOOK.md",
     "THIRD-PARTY-NOTICES.md"
   ],
   "exports": {

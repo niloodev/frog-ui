@@ -20,7 +20,11 @@ export function Field({
       {(label || aside) && (
         <div className="frog-field__head">
           {label && (
-            <label htmlFor={controlId} className="frog-field__label">
+            <label
+              id={`${controlId}-label`}
+              htmlFor={controlId}
+              className="frog-field__label"
+            >
               {label}
             </label>
           )}

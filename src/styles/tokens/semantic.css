@@ -15,6 +15,12 @@
   --frog-border-strong: var(--frog-gray-600);
   --frog-border-control: var(--frog-gray-500);
 
+  --frog-series-1: var(--frog-green);
+  --frog-series-2: var(--frog-magenta);
+  --frog-series-3: var(--frog-amber);
+  --frog-series-4: var(--frog-azure);
+  --frog-series-5: var(--frog-red);
+
   --frog-link: var(--frog-cyan);
   --frog-danger: var(--frog-red);
   --frog-danger-glow: color-mix(in srgb, var(--frog-danger) 32%, transparent);

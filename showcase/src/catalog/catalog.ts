@@ -38,6 +38,8 @@ export interface CatalogEntry {
   imports: string;
   /** Drawing for the shelf, when the component has nothing to show in place. */
   Preview?: ComponentType;
+  /** Something to try it with, under the first example. */
+  Sample?: ComponentType;
   /** Hides until someone asks for it, so its page shows the drawing too. */
   opens: boolean;
 }
@@ -66,6 +68,13 @@ const SHAPES: Record<string, Shape> = {
   Tabs: "wide",
   Accordion: "tall",
   AppShell: "wide",
+  DataTable: "full",
+  CopyField: "full",
+  LineChart: "wide",
+  BarChart: "wide",
+  DonutChart: "wide",
+  ImageCropper: "wide",
+  ColorPicker: "tall",
   Combobox: "tall",
   MultiSelect: "tall",
   DatePicker: "tall",
@@ -123,7 +132,7 @@ function readExamples(name: string): CatalogExample[] {
   const path = `./examples/${name}.tsx`;
   const source = sources[path]!;
   return [...source.matchAll(/export function (\w+)\(\) \{\n([^]*?)\n\}/g)]
-    .filter(([, title]) => title !== "Preview")
+    .filter(([, title]) => title !== "Preview" && title !== "Sample")
     .map(([, title, body]) => ({
       title: title!.replaceAll(/(?<=[a-z])(?=[A-Z])/g, " ").toLowerCase(),
       Component: modules[path]![title!]!,
@@ -178,6 +187,7 @@ const entry = (
     examples,
     imports: readImport(name, examples),
     Preview: modules[`./examples/${name}.tsx`]!.Preview,
+    Sample: modules[`./examples/${name}.tsx`]!.Sample,
     opens:
       group === "Layers" || name === "Toaster" || name === "CommandPalette",
   };
@@ -298,6 +308,18 @@ export const CATALOG: CatalogEntry[] = [
     "molecules",
     "AvatarUpload",
     "A picture to change, shown as it will look.",
+  ),
+  entry(
+    "Forms",
+    "molecules",
+    "ImageCropper",
+    "Takes a picture and cuts it to fit, right there.",
+  ),
+  entry(
+    "Forms",
+    "molecules",
+    "ColorPicker",
+    "A color, typed as a code or picked by eye.",
   ),
   entry("Forms", "molecules", "CopyField", "Text that is there to be taken."),
   entry("Feedback", "atoms", "Alert", "A message that stays in the page."),
@@ -493,6 +515,33 @@ export const CATALOG: CatalogEntry[] = [
     "atoms",
     "VisuallyHidden",
     "Text that only screen readers get.",
+  ),
+  entry(
+    "Data",
+    "organisms",
+    "DataTable",
+    "Many things with the same facts, to sort and choose.",
+  ),
+  entry("Data", "molecules", "LineChart", "How numbers change along the time."),
+  entry(
+    "Data",
+    "molecules",
+    "TreeView",
+    "Things inside of things, such as folders.",
+  ),
+  entry("Data", "molecules", "BarChart", "Compares amounts, side by side."),
+  entry("Data", "molecules", "DonutChart", "Parts of one whole."),
+  entry(
+    "Data",
+    "molecules",
+    "DescriptionList",
+    "Facts about one thing, each with its name.",
+  ),
+  entry(
+    "Data",
+    "atoms",
+    "Sparkline",
+    "The way a number went, as small as a word.",
   ),
   entry("Data", "molecules", "Timeline", "Events in order, along a lit line."),
   entry(

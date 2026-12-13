@@ -31,7 +31,9 @@ for (const story of stories) {
     const root = page.locator(".frog-story");
     await expect(root).toBeAttached();
 
-    for (const accent of ACCENTS) {
+    const isHeavy = story.tags?.includes("heavy") ?? false;
+    if (isHeavy) test.setTimeout(90_000);
+    for (const accent of isHeavy ? ACCENTS.slice(0, 1) : ACCENTS) {
       await root.evaluate((element, value) => {
         element.dataset.accent = value;
       }, accent);

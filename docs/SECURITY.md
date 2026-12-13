@@ -8,11 +8,11 @@ Biblioteca de interface, sem rede, sem segredo e sem armazenamento. Os riscos s�
 |---|---|---|
 | HTML | Nenhum `dangerouslySetInnerHTML`; todo conteúdo passa pelo React | `eslint.config.js` |
 | Dependências | Zero em runtime, conferido a cada build | `scripts/measure-size.mjs` |
-| Conteúdo do pacote | `dist`, CHANGELOG e licenças de terceiros, por lista explícita | `files` no `package.json` |
+| Conteúdo do pacote | `dist`, CHANGELOG, HANDBOOK e licenças de terceiros, por lista explícita | `files` no `package.json` |
 | Valores de estranhos | O pacote não limpa cor, `style` nem URL: quem usa valida | `docs/API.md` |
 | Código colado por estranhos | Acima de 20 mil caracteres o `CodeBlock` não colore | `CodeBlock.constants.ts` |
 | Texto colado na busca | A `CommandPalette` lê só os primeiros 200 caracteres | `CommandPalette.utils.ts` |
-| Arquivos | `accept` e `maxSize` são conforto, não proteção: o servidor confere de novo | JSDoc do `FileUpload` e do `AvatarUpload`. O campo nativo guarda só o que foi aceito (`e2e/forms.spec.ts`). SVG enviado não se serve da própria origem |
+| Arquivos | `accept` e `maxSize` são conforto, não proteção: o servidor confere de novo | JSDoc do `FileUpload`, do `AvatarUpload` e do `ImageCropper`. O campo nativo guarda só o que foi aceito (`e2e/forms.spec.ts`). SVG enviado não se serve da própria origem |
 | CI | Token somente leitura, sem credencial guardada | `.github/workflows/ci.yml` |
 
 ## Checklist de mudança

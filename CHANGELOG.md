@@ -7,12 +7,15 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 ### Added
 
 - Design tokens with five accents, a custom accent and an optional Tailwind v4 theme.
-- Base components: `Alert`, `Avatar`, `AvatarGroup`, `Badge`, `Button`, `ButtonGroup`, `Code`, `Divider`, `FrogMark`, `Heading`, `Icon` (with 39 glyphs), `IconButton`, `Kbd`, `Link`, `ProgressBar`, `Rating`, `Scanlines`, `Skeleton`, `Spinner`, `Stack`, `StatusDot`, `Tag`, `Text`, `TypingText` and `VisuallyHidden`.
+- Base components: `Alert`, `Avatar`, `AvatarGroup`, `Badge`, `Button`, `ButtonGroup`, `Code`, `Divider`, `FrogMark`, `Heading`, `Icon` (with 45 glyphs), `IconButton`, `Kbd`, `Link`, `ProgressBar`, `Rating`, `Scanlines`, `Skeleton`, `Spinner`, `Stack`, `StatusDot`, `Tag`, `Text`, `TypingText` and `VisuallyHidden`.
 - Form controls: `AvatarUpload`, `Calendar`, `Checkbox`, `Combobox`, `CopyField`, `DatePicker`, `Field`, `FileUpload`, `Input`, `MultiSelect`, `NumberInput`, `PasswordInput`, `PinInput`, `RadioGroup`, `SearchField`, `SegmentedControl`, `Select`, `Slider`, `Switch`, `TagInput` and `Textarea`.
 - `inline` on `Combobox`, `MultiSelect` and `DatePicker`, which keeps the list or the calendar open in the page.
 - Layers: `Dialog`, `AlertDialog`, `Drawer`, `Popover`, `DropdownMenu`, `ContextMenu` and `Tooltip`.
 - Messages: `Toaster` with the `toast` function, `Banner` and `EmptyState`.
 - Navigation and layout: `AppShell`, `Sidebar`, `CommandPalette`, `Accordion`, `Breadcrumb`, `Pagination`, `Stepper`, `UserMenu`, `Grid` and `Container`.
+- `HANDBOOK.md`, a guide for AI agents that write apps with frog-ui, shipped in the package.
+- Data: `DataTable`, `TreeView`, `DescriptionList`, `Sparkline`, `LineChart`, `BarChart` and `DonutChart`.
+- `ImageCropper`, which cuts a picture where it was dropped, and `ColorPicker`.
 - `iconsOnly` on `NavList` and `side="right"` on `Tooltip`.
 - `variant="plain"` and `onSelect` on `InfoRow`, `asleep` on `FrogMark`, and group headings with a count on `NavList`.
 - Structure and content: `Card`, `CodeBlock`, `FeaturedCard`, `GridBackground`, `Logo`, `NavList`, `PosterCard`, `SectionHead`, `StatTile`, `Tabs`, `Terminal` and `Window`.

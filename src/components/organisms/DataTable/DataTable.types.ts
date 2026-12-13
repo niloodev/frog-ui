@@ -1,0 +1,72 @@
+import type { HTMLAttributes, ReactNode, Ref } from "react";
+
+export interface DataColumn<TRow> {
+  id: string;
+  label: string;
+  /** What to compare when sorting, and to show without `render`. */
+  value?: (row: TRow) => string | number | boolean | Date | null | undefined;
+  /** How it looks. */
+  render?: (row: TRow) => ReactNode;
+  /** Lets the person sort by it. Needs `value`. */
+  sortable?: boolean;
+  /** Numbers read better at the end. */
+  align?: "start" | "center" | "end";
+  /** CSS width, such as `8rem`. Never from a stranger. */
+  width?: string;
+}
+
+export interface DataSort {
+  id: string;
+  direction: "ascending" | "descending";
+}
+
+export interface DataTableLabels {
+  selectAll?: string;
+  selectRow?: (name: string) => string;
+  selected?: (count: number) => string;
+  /** Button that chooses the rows of the other pages too. */
+  selectEvery?: (total: number) => string;
+  /** How many rows there are, when they fit in one page. */
+  count?: (total: number) => string;
+  /** Which rows are in sight, while nothing is chosen. */
+  range?: (first: number, last: number, total: number) => string;
+  loading?: string;
+  pagination?: string;
+}
+
+export interface DataTableProps<TRow> extends Omit<
+  HTMLAttributes<HTMLDivElement>,
+  "children"
+> {
+  /** Says what it lists. Hide it with `hideCaption` when a title is already there. */
+  caption: string;
+  hideCaption?: boolean;
+  /** The first one names the row. Keep the same array between renders (a constant or `useMemo`), or every row draws again. */
+  columns: readonly DataColumn<TRow>[];
+  rows: readonly TRow[];
+  rowId: (row: TRow) => string;
+  sort?: DataSort | null;
+  defaultSort?: DataSort | null;
+  onSortChange?: (sort: DataSort | null) => void;
+  /** The rows already come sorted, such as from a server. */
+  sorted?: boolean;
+  /** Puts a box on each row. */
+  selectable?: boolean;
+  /** Ids of the chosen rows. */
+  selected?: readonly string[];
+  defaultSelected?: readonly string[];
+  onSelectedChange?: (selected: string[]) => void;
+  /** Shown beside the count while something is chosen. */
+  actions?: ReactNode;
+  /** Splits the rows into pages. */
+  pageSize?: number;
+  /** Scrolls inside past this height, with the names of the columns in place. */
+  maxHeight?: string;
+  size?: "sm" | "md";
+  /** In place of the rows when there are none. */
+  empty?: ReactNode;
+  /** Draws waiting rows in place of the real ones. */
+  loading?: boolean;
+  labels?: DataTableLabels;
+  ref?: Ref<HTMLDivElement>;
+}

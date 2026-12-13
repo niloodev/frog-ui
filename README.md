@@ -45,6 +45,8 @@ export function App() {
 
 Tailwind v4, `next/font` and single-component CSS are covered in [`docs/API.md`](./docs/API.md).
 
+Writing an app with an AI agent? Point it to [`HANDBOOK.md`](./HANDBOOK.md): setup, the contract every component follows, recipes and the pitfalls we hit. It ships inside the package too.
+
 ## Development
 
 - Node 26 (see [`.nvmrc`](./.nvmrc)).

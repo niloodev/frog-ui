@@ -8,7 +8,7 @@ import {
 } from "@niloodev/frog-ui";
 import { useState } from "react";
 
-import { Career, Library, Monitor, Settings } from "./screens";
+import { Career, Library, Monitor, Records, Settings } from "./screens";
 
 const SCREENS = {
   library: {
@@ -24,6 +24,13 @@ const SCREENS = {
     note: "pond 4.2",
     state: "3 machines",
     Screen: Monitor,
+  },
+  records: {
+    label: "Records",
+    file: "pond: ~/records",
+    note: "sorted on this machine",
+    state: "Up to date",
+    Screen: Records,
   },
   settings: {
     label: "Settings",
@@ -64,7 +71,7 @@ export function Screens() {
             Whole apps, same box of parts
           </Heading>
           <Text>
-            Four small apps, built with nothing else. Search, sort, pause, type.
+            Five small apps, built with nothing else. Search, sort, pause, type.
           </Text>
         </div>
         <SegmentedControl

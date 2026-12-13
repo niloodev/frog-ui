@@ -21,6 +21,11 @@ Peças que dividem estilo pedem mais de um arquivo:
 | `ContextMenu` | `css/dropdown-menu.css` |
 | `DatePicker` | `css/calendar.css` |
 | `MultiSelect` | `css/combobox.css` e `css/tag-input.css` |
+| `ImageCropper` | `css/field.css`, `css/file-upload.css`, `css/slider.css` e `css/button.css` |
+| `ColorPicker` | `css/field.css`, `css/input.css` e `css/icon-button.css` |
+| `LineChart` | `css/button.css` |
+| `BarChart`, `DonutChart` | `css/line-chart.css` e `css/button.css` |
+| `DataTable` | `css/checkbox.css`, `css/pagination.css`, `css/skeleton.css` e `css/button.css` |
 | `Breadcrumb` | `css/dropdown-menu.css` e `css/icon-button.css` |
 | `UserMenu` | `css/dropdown-menu.css` e `css/avatar.css` |
 | `Sidebar`, `NavList` com `iconsOnly` | `css/nav-list.css` e `css/tooltip.css` |
@@ -89,6 +94,28 @@ A barra é fixa. Para ela não cobrir o que recebe o foco, ponha `scroll-padding
 
 `CommandPalette` abre com Ctrl K ou Command K (`hotkey` troca a letra, `null` desliga). `shortcut` só desenha as teclas: quem escuta é você. Acha por começo do nome, começo de palavra (`men` acha `DropdownMenu`), meio da palavra e por fim `keywords` e grupo, sem ligar para acentos. Se nada bate, aceita letras puladas, a partir de três. Só os primeiros 200 caracteres contam. `searchOnly` deixa um item fora da lista até alguém procurar por ele.
 
+## Imagens e cores
+
+`ImageCropper` desenha o recorte num arquivo novo: o resultado não leva localização nem dados da câmera, e um SVG vira pixels. O campo nativo guarda o recorte, então um formulário comum já envia a imagem certa. Com `src` de outro endereço, a imagem aparece, mas só dá para trocar ou remover.
+
+`ColorPicker` só avisa cores inteiras, sempre como `#rrggbb`. O conta-gotas aparece onde o navegador tem (`EyeDropper`, hoje no Chrome e no Edge).
+
+## Tabela e gráficos
+
+| Quero | Como |
+|---|---|
+| Ordenar no servidor | `sorted` com `sort` e `onSortChange` |
+| Muitas linhas | `pageSize`, ou `maxHeight` para rolar dentro. Até umas 1.000 linhas, sem virtualização. Com `columns` fora do render ou em `useMemo`: um array novo redesenha todas |
+| Uma cor para cada série | `tone`. Sem ele, a ordem é fixa: verde, magenta, âmbar, azul e vermelho (`--frog-series-1` a `-5`) |
+| Mais de cinco séries | Junte as menores ou divida em gráficos: a sexta repetiria a primeira cor |
+| Uma linha que não parte do zero | `min` no `LineChart`. Barras partem sempre do zero |
+
+Tabela e gráficos recebem funções (`rowId`, `render`, `formatValue`): no Next, monte-os num componente com `"use client"`.
+
+Todo gráfico leva os mesmos números numa tabela, lida pelo leitor de tela e à mostra no botão "Show as a table". As setas leem cada ponto, e no toque a leitura fica até tocar fora.
+
+Na `DataTable`, marcar a página oferece "Select all" das outras. `ImageCropper` cancela com Esc.
+
 ## Sapo
 
 `FrogMark` move as pupilas com `--frog-mark-look-x` (-1 a 1) e `--frog-mark-look-y` (0 a 1). Exemplo no `Hero` do showcase.
@@ -103,7 +130,7 @@ O pacote não limpa o que recebe.
 
 | Onde | Risco | Faça |
 |---|---|---|
-| `--frog-accent`, `--frog-tone`, `width` e `height` do `Skeleton`, `min` do `Grid`, qualquer `style` | No servidor, o React escreve o texto como veio: `red;position:fixed;...` vira CSS na página de todos | Aceite só o formato esperado, como `/^#[0-9a-f]{6}$/i` |
+| `--frog-accent`, `--frog-tone`, `width` e `height` do `Skeleton`, `min` do `Grid`, `width` das colunas e `maxHeight` da `DataTable`, `height` dos gráficos, qualquer `style` | No servidor, o React escreve o texto como veio: `red;position:fixed;...` vira CSS na página de todos | Aceite só o formato esperado, como `/^#[0-9a-f]{6}$/i` |
 | `src` e `href` | A imagem avisa o servidor do dono; o link leva para onde ele quiser | Aceite só endereços seus ou `https:` de origens conhecidas |
 
 ## O que quebra quem usa

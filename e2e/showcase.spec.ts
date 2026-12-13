@@ -42,7 +42,13 @@ test.beforeEach(async ({ page }) => {
   });
 });
 
-for (const screen of ["Library", "Monitor", "Settings", "Portfolio"]) {
+for (const screen of [
+  "Library",
+  "Monitor",
+  "Records",
+  "Settings",
+  "Portfolio",
+]) {
   test(`home with the ${screen} screen is accessible and fits`, async ({
     page,
   }) => {

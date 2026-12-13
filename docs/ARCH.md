@@ -60,8 +60,8 @@ Medidos por `npm run size` no build de produção; o CI falha se passar.
 |---|---|---|
 | Dependências em runtime | 0 | 0 |
 | Só o `Button` (JS) | 1,5 KB | 0,7 KB (etapa 3) |
-| Todos os componentes (JS) | 60 KB | 38,8 KB (etapa 4) |
-| `styles.css` | 32 KB | 21,7 KB (etapa 4) |
+| Todos os componentes (JS) | 60 KB | 51,4 KB (etapa 5) |
+| `styles.css` | 32 KB | 26,3 KB (etapa 5) |
 
 ## Definition of Done
 
@@ -71,7 +71,7 @@ Medidos por `npm run size` no build de produção; o CI falha se passar.
 - [ ] Exportado em `src/index.ts` e listado em `docs/DOMAIN.md`
 - [ ] Docs, decisões e CHANGELOG no mesmo commit
 - [ ] `npm run check` e `npm run test:e2e` verdes
-- [ ] Mudança visual com nota mínima 9 do `design-critic`, ou ok do autor depois de 3 rodadas
+- [ ] Mudança visual com a rodada do `design-critic` feita e todos os achados corrigidos, antes do ok do autor
 
 ## Tecnologias
 

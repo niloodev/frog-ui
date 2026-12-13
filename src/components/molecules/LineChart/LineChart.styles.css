@@ -1,0 +1,429 @@
+.frog-chart {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--frog-space-3);
+  min-width: 0;
+  margin: 0;
+  color: var(--frog-text-body);
+  container-type: inline-size;
+  font-family: var(--frog-font-mono);
+  font-size: var(--frog-text-xs);
+}
+
+.frog-tone-series {
+  --frog-tone-on: var(--frog-black);
+}
+
+.frog-chart__head {
+  display: flex;
+  gap: var(--frog-space-3);
+  align-items: baseline;
+  justify-content: space-between;
+}
+
+.frog-chart__titles {
+  display: grid;
+  gap: 0.25rem;
+  min-width: 0;
+}
+
+.frog-chart__title {
+  color: var(--frog-text-strong);
+  font-family: var(--frog-font-pixel);
+  font-size: var(--frog-pixel-sm);
+  line-height: 1.1;
+  overflow-wrap: anywhere;
+}
+
+.frog-chart__description {
+  color: var(--frog-text-dim);
+}
+
+.frog-chart__switch {
+  flex: none;
+  margin: -0.375rem 0 0 auto;
+  color: var(--frog-text-dim);
+}
+
+.frog-chart__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--frog-space-2) var(--frog-space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.frog-chart__key {
+  display: inline-flex;
+  gap: 0.5rem;
+  align-items: center;
+  min-width: 0;
+}
+
+.frog-chart__key::before {
+  flex: none;
+  width: 0.75rem;
+  height: 0.1875rem;
+  border-radius: var(--frog-radius-full);
+  background: var(--frog-tone);
+  box-shadow: 0 0 8px var(--frog-tone-glow);
+  content: "";
+}
+
+.frog-chart__empty {
+  display: grid;
+  place-items: center;
+  min-height: 10rem;
+  border: 1px dashed var(--frog-border-strong);
+  border-radius: var(--frog-radius-md);
+  color: var(--frog-text-dim);
+}
+
+.frog-chart__plot {
+  display: grid;
+  grid-template-areas: "scale field" ". names";
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 0.5rem 0.625rem;
+  padding-top: 0.5rem;
+  color: var(--frog-text-dim);
+  font-variant-numeric: tabular-nums;
+}
+
+.frog-chart__scale {
+  display: flex;
+  flex-direction: column-reverse;
+  grid-area: scale;
+  align-items: flex-end;
+  justify-content: space-between;
+}
+
+.frog-chart__scale > span {
+  display: flex;
+  align-items: center;
+  height: 0;
+  white-space: nowrap;
+}
+
+.frog-chart__field {
+  position: relative;
+  grid-area: field;
+  height: var(--frog-chart-height);
+  border-radius: var(--frog-radius-sm);
+  touch-action: pan-y;
+}
+
+.frog-chart__field:focus-visible {
+  outline: var(--frog-focus-ring);
+  outline-offset: 4px;
+}
+
+.frog-chart__grid > span {
+  position: absolute;
+  right: 0;
+  bottom: var(--frog-chart-at);
+  left: 0;
+  height: 1px;
+  background: var(--frog-border);
+}
+
+.frog-chart__grid > span[data-zero] {
+  background: var(--frog-border-control);
+}
+
+.frog-chart__slot {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: var(--frog-chart-from);
+  width: var(--frog-chart-size);
+  background: color-mix(in srgb, var(--frog-text-strong) 6%, transparent);
+}
+
+.frog-chart--line .frog-chart__slot {
+  background: linear-gradient(
+    90deg,
+    transparent calc(50% - 0.5px),
+    var(--frog-text-dim) 0 calc(50% + 0.5px),
+    transparent 0
+  );
+}
+
+.frog-chart__marks,
+.frog-chart__series,
+.frog-chart__series > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.frog-chart__series > svg {
+  overflow: visible;
+}
+
+.frog-chart__line {
+  fill: none;
+  stroke: var(--frog-tone);
+  stroke-width: 2;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+  filter: drop-shadow(0 0 4px var(--frog-tone-glow));
+}
+
+.frog-chart__area {
+  fill: var(--frog-tone);
+  opacity: 0.12;
+}
+
+.frog-chart__dot {
+  position: absolute;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: var(--frog-radius-full);
+  background: var(--frog-tone);
+  box-shadow: 0 0 0 2px var(--frog-surface-app);
+  translate: -50% -50%;
+}
+
+.frog-chart__dot:not([data-active]) {
+  box-shadow:
+    0 0 0 2px var(--frog-surface-app),
+    0 0 10px 2px var(--frog-tone-glow);
+}
+
+.frog-chart__dot[data-active] {
+  box-shadow:
+    0 0 0 2px var(--frog-surface-app),
+    0 0 0 4px var(--frog-tone);
+}
+
+.frog-chart__names {
+  position: relative;
+  grid-area: names;
+  height: 1.25em;
+}
+
+.frog-chart__names > span {
+  position: absolute;
+  left: var(--frog-chart-at);
+  white-space: nowrap;
+  translate: -50% 0;
+}
+
+.frog-chart__names > span[hidden] {
+  display: none;
+}
+
+.frog-chart__names > span[data-active] {
+  color: var(--frog-text-strong);
+}
+
+@container (width < 28rem) {
+  .frog-chart__names > span[data-minor] {
+    display: none;
+  }
+}
+
+.frog-chart__plot--flat {
+  padding-inline-end: 1rem;
+  grid-template-areas: "names field" ". scale";
+}
+
+.frog-chart__plot--flat > .frog-chart__scale {
+  flex-direction: row;
+  align-items: flex-start;
+  height: 1.25em;
+}
+
+.frog-chart__plot--flat > .frog-chart__scale > span {
+  justify-content: center;
+  width: 0;
+  height: auto;
+}
+
+.frog-chart__plot--flat .frog-chart__grid > span {
+  top: 0;
+  right: auto;
+  bottom: 0;
+  left: var(--frog-chart-at);
+  width: 1px;
+  height: auto;
+}
+
+.frog-chart__plot--flat .frog-chart__slot {
+  top: var(--frog-chart-from);
+  right: 0;
+  bottom: auto;
+  left: 0;
+  width: auto;
+  height: var(--frog-chart-size);
+}
+
+.frog-chart__plot--flat > .frog-chart__names {
+  display: grid;
+  grid-auto-rows: minmax(0, 1fr);
+  max-width: 40cqw;
+  height: auto;
+}
+
+.frog-chart__plot--flat > .frog-chart__names > span {
+  position: static;
+  align-self: center;
+  overflow: hidden;
+  text-align: end;
+  text-overflow: ellipsis;
+  translate: none;
+}
+
+.frog-chart__tip {
+  position: absolute;
+  z-index: 2;
+  top: 0.5rem;
+  left: var(--frog-chart-at);
+  display: grid;
+  gap: 0.25rem;
+  width: max-content;
+  min-width: 7rem;
+  max-width: min(16rem, 80cqw);
+  padding: var(--frog-space-2) var(--frog-space-3);
+  border: 1px solid var(--frog-border-strong);
+  border-radius: var(--frog-radius-sm);
+  background: var(--frog-surface-raised);
+  box-shadow: var(--frog-shadow-lg);
+  pointer-events: none;
+  translate: 0.75rem 0;
+}
+
+.frog-chart__tip[data-side="start"] {
+  translate: calc(-100% - 0.75rem) 0;
+}
+
+.frog-chart__plot--flat .frog-chart__tip {
+  top: var(--frog-chart-at);
+  right: 0.5rem;
+  left: auto;
+  translate: 0 0.75rem;
+}
+
+.frog-chart__plot--flat .frog-chart__tip[data-side="start"] {
+  translate: 0 calc(-100% - 0.75rem);
+}
+
+@container (width < 25rem) {
+  .frog-chart__plot .frog-chart__tip,
+  .frog-chart__plot .frog-chart__tip[data-side] {
+    top: 0.25rem;
+    right: 0.25rem;
+    bottom: auto;
+    left: 0.25rem;
+    width: auto;
+    max-width: none;
+    grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+    background: color-mix(in srgb, var(--frog-surface-raised) 92%, transparent);
+    translate: none;
+  }
+
+  .frog-chart__plot .frog-chart__tip-title {
+    grid-column: 1 / -1;
+  }
+}
+
+.frog-chart__tip-title {
+  color: var(--frog-text-dim);
+}
+
+.frog-chart__reading {
+  display: grid;
+  grid-template-columns: 0.625rem auto minmax(0, 1fr);
+  justify-content: start;
+  gap: 0.5rem;
+  align-items: center;
+}
+
+.frog-chart__reading > span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.frog-chart__reading::before {
+  width: 0.625rem;
+  height: 0.125rem;
+  background: var(--frog-tone);
+  content: "";
+}
+
+.frog-chart__reading > b {
+  justify-self: end;
+  white-space: nowrap;
+  color: var(--frog-text-strong);
+  font-size: var(--frog-text-sm);
+}
+
+.frog-chart__scroll {
+  overflow: auto;
+  border: 1px solid var(--frog-border);
+  border-radius: var(--frog-radius-sm);
+  scrollbar-width: thin;
+}
+
+.frog-chart__scroll:focus-visible {
+  outline: var(--frog-focus-ring);
+  outline-offset: 2px;
+}
+
+.frog-chart__table {
+  width: 100%;
+  border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
+}
+
+.frog-chart__table :is(th, td) {
+  padding: 0.4375rem var(--frog-space-3);
+  border-bottom: 1px solid var(--frog-border);
+  color: var(--frog-text-strong);
+  font-weight: 400;
+  text-align: end;
+}
+
+.frog-chart__table thead > tr > * {
+  position: sticky;
+  top: 0;
+  background: var(--frog-surface-raised);
+  color: var(--frog-text-dim);
+}
+
+.frog-chart__table tr > :first-child {
+  color: var(--frog-text-body);
+  text-align: start;
+}
+
+.frog-chart__table tbody > tr:last-child > * {
+  border-bottom: 0;
+}
+
+@container (width < 18rem) {
+  .frog-chart__switch-text {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (forced-colors: active) {
+  .frog-chart__dot[data-active] {
+    outline: 2px solid canvastext;
+  }
+
+  .frog-chart__line,
+  .frog-chart__key::before,
+  .frog-chart__reading::before {
+    forced-color-adjust: none;
+  }
+}

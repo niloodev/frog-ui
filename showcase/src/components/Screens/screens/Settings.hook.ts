@@ -13,11 +13,13 @@ const START = {
   nap: "2026-12-24",
   awake: ["Rain", "Full moon"],
   born: "1994-03-21",
+  color: "#5cc8e8",
 };
 
 export function useSettings() {
   const [frog, setFrog] = useState(START);
   const [photo, setPhoto] = useState<string>();
+  const [cover, setCover] = useState<string>();
   const [password, setPassword] = useState("");
   const [code, setCode] = useState("");
   const [tried, setTried] = useState(false);
@@ -45,6 +47,10 @@ export function useSettings() {
     if (!photo) return;
     return () => URL.revokeObjectURL(photo);
   }, [photo]);
+  useEffect(() => {
+    if (!cover) return;
+    return () => URL.revokeObjectURL(cover);
+  }, [cover]);
 
   const set =
     <TKey extends keyof typeof START>(key: TKey) =>
@@ -59,6 +65,9 @@ export function useSettings() {
     photo,
     setPhoto: (file: File | null) =>
       setPhoto(file ? URL.createObjectURL(file) : undefined),
+    cover,
+    setCover: (file: File | null) =>
+      setCover(file ? URL.createObjectURL(file) : undefined),
     password,
     setPassword,
     passwordError: tried && weak ? "Use at least 12 characters" : undefined,
@@ -72,6 +81,7 @@ export function useSettings() {
     reset: () => {
       setFrog(START);
       setPhoto(undefined);
+      setCover(undefined);
       setPassword("");
       setCode("");
       setTried(false);
