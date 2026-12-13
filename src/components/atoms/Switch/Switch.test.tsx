@@ -40,4 +40,17 @@ describe("Switch", () => {
 
     expect(onCheckedChange).not.toHaveBeenCalled();
   });
+
+  it("is named by its label alone, and described by the description", () => {
+    render(<Switch label="Sound" description="Plays a click on every key" />);
+
+    const control = screen.getByRole("switch", { name: "Sound" });
+    expect(control).toHaveAccessibleDescription("Plays a click on every key");
+  });
+
+  it("keeps a name given by aria-label", () => {
+    render(<Switch label="Sound" aria-label="Key sound" />);
+
+    expect(screen.getByRole("switch", { name: "Key sound" })).toBeVisible();
+  });
 });

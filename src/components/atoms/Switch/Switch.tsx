@@ -16,6 +16,7 @@ export function Switch({
   onCheckedChange,
   ...props
 }: SwitchProps) {
+  const labelId = useId();
   const descriptionId = useId();
 
   return (
@@ -32,6 +33,10 @@ export function Switch({
           role="switch"
           className="frog-switch__input"
           {...props}
+          aria-labelledby={
+            props["aria-labelledby"] ??
+            (label && !props["aria-label"] ? labelId : undefined)
+          }
           aria-describedby={
             cx(
               props["aria-describedby"],
@@ -47,7 +52,7 @@ export function Switch({
       </span>
       {(label || description) && (
         <span className="frog-switch__text">
-          {label}
+          {label && <span id={labelId}>{label}</span>}
           {description && (
             <span id={descriptionId} className="frog-switch__description">
               {description}

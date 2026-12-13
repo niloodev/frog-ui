@@ -18,6 +18,7 @@ export function Checkbox({
   onCheckedChange,
   ...props
 }: CheckboxProps) {
+  const labelId = useId();
   const descriptionId = useId();
   const inputRef = useCheckbox({ indeterminate, ref });
 
@@ -28,6 +29,10 @@ export function Checkbox({
         type="checkbox"
         className="frog-checkbox__input"
         {...props}
+        aria-labelledby={
+          props["aria-labelledby"] ??
+          (label && !props["aria-label"] ? labelId : undefined)
+        }
         aria-describedby={
           cx(
             props["aria-describedby"],
@@ -41,7 +46,7 @@ export function Checkbox({
       />
       {(label || description) && (
         <span className="frog-checkbox__text">
-          {label}
+          {label && <span id={labelId}>{label}</span>}
           {description && (
             <span id={descriptionId} className="frog-checkbox__description">
               {description}

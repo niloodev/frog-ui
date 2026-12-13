@@ -31,4 +31,20 @@ describe("Checkbox", () => {
     expect(screen.getByRole("checkbox")).toBePartiallyChecked();
     expect(ref.current).toBe(screen.getByRole("checkbox"));
   });
+
+  it("is named by its label alone, and keeps a name given by aria-label", () => {
+    render(
+      <>
+        <Checkbox label="Remember me" description="For thirty days" />
+        <Checkbox label="Terms" aria-label="Accept the terms" />
+      </>,
+    );
+
+    expect(
+      screen.getByRole("checkbox", { name: "Remember me" }),
+    ).toHaveAccessibleDescription("For thirty days");
+    expect(
+      screen.getByRole("checkbox", { name: "Accept the terms" }),
+    ).toBeVisible();
+  });
 });
