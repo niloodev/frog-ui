@@ -33,11 +33,7 @@ Ficaram no clone, por serem do portfólio: o palco de rolagem (`ScrollStage`) e 
 | Etapa | Achado |
 |---|---|
 | 7 | Passar as camadas, os avisos e a troca de Skip para Start do `BootScreen` num iPhone, num Android, no NVDA e no VoiceOver |
-| 7 | Actions do CI por tag, não por SHA: fixar antes do workflow de release, que não deve usar cache |
-| 7 | `Terminal` com mil linhas: a máscara do topo anima uma propriedade registrada na rolagem. Confirmar num trace do DevTools se a rolagem sai do compositor |
-| 7 | Recolher a `Sidebar` ao lado de mil linhas, CPU 4x mais lenta: 4 a 9 quadros acima de 20 ms com a animação, 4 a 6 sem ela. Quem pesa é a tabela refazer o layout, não a animação. Medido com a máquina ocupada: medir de novo com ela livre |
-| 7 | `Topbar` com `backdrop-filter` sobre `GridBackground drift`: 60 quadros com a CPU 6 vezes mais lenta; conferir num celular fraco de verdade |
-| 7 | Tirar o "soon" do bloco de instalação, da paleta e das perguntas do showcase quando o pacote sair |
+| 7 | Workflow de release (a tag publica no npm; o site sai pela Vercel): actions por SHA, como no CI, e sem cache. Só quando o autor pedir a publicação |
 
 ## Histórico
 

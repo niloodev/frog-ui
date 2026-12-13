@@ -99,9 +99,14 @@ export function onlyLists(item: string) {
   return rest.length === 0;
 }
 
-/** Components that first showed up in the latest published version. */
+/** First published version: every component came with it, so none is news. */
+export const FIRST = RELEASES.findLast(
+  ({ version }) => version !== "Unreleased",
+);
+
+/** Components that first showed up in the latest published version, after the first one. */
 export const NEW_IN_LATEST = new Set(
-  LATEST
+  LATEST && LATEST !== FIRST
     ? newParts(LATEST).flatMap(({ parts }) => parts.map(({ name }) => name))
     : [],
 );

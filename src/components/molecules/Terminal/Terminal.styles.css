@@ -57,31 +57,30 @@
   font-weight: 700;
 }
 
+.frog-terminal__screen::before {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  display: block;
+  height: 1.5rem;
+  margin-bottom: -1.5rem;
+  background: linear-gradient(var(--frog-surface-sunken), transparent);
+  content: "";
+  opacity: 0;
+  pointer-events: none;
+}
+
 @supports (animation-timeline: scroll()) {
-  .frog-terminal__screen {
-    mask-image: linear-gradient(
-      transparent,
-      var(--frog-black) var(--frog-terminal-fade)
-    );
-    animation: frog-terminal-fade linear;
+  .frog-terminal__screen::before {
+    animation: frog-terminal-shade linear both;
     animation-timeline: scroll(self);
   }
 }
 
-@property --frog-terminal-fade {
-  syntax: "<length>";
-  inherits: false;
-  initial-value: 0px;
-}
-
-@keyframes frog-terminal-fade {
-  from {
-    --frog-terminal-fade: 0px;
-  }
-
+@keyframes frog-terminal-shade {
   10%,
   to {
-    --frog-terminal-fade: 1.5rem;
+    opacity: 1;
   }
 }
 

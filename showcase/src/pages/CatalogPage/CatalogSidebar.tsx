@@ -2,6 +2,7 @@ import { SearchField, Sidebar, Text } from "@niloodev/frog-ui";
 import type { KeyboardEvent } from "react";
 
 import { CATALOG, GROUPS, searchCatalog } from "../../catalog";
+import { to } from "../../hooks/useRoute";
 
 interface CatalogSidebarProps {
   name?: string;
@@ -34,7 +35,7 @@ export function CatalogSidebar({
     entries.map((item) => ({
       id: item.id,
       label: item.name,
-      href: `#/components/${item.id}`,
+      href: to(`components/${item.id}`),
     }));
   const groups = query.trim()
     ? [{ label: "Matches", entries: found }]
@@ -72,7 +73,7 @@ export function CatalogSidebar({
             {
               id: "all",
               label: "All components",
-              href: "#/components",
+              href: to("components"),
               count: CATALOG.length,
             },
           ],

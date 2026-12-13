@@ -1,6 +1,7 @@
 import { Divider, FrogMark, Link, Text } from "@niloodev/frog-ui";
 
 import { SOURCE } from "../SiteBar";
+import { to } from "../../hooks/useRoute";
 
 export function SiteFooter() {
   return (
@@ -19,7 +20,7 @@ export function SiteFooter() {
           <Link href={SOURCE} variant="quiet" lettering="pixel">
             GitHub
           </Link>
-          <Link href="#/changelog" variant="quiet" lettering="pixel">
+          <Link href={to("changelog")} variant="quiet" lettering="pixel">
             Changelog
           </Link>
           <Link href={`${SOURCE}/issues`} variant="quiet" lettering="pixel">

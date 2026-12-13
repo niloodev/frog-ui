@@ -16,12 +16,13 @@ import {
 import componentProps from "virtual:component-props";
 
 import { CATALOG, GROUPS, searchCatalog } from "../../catalog";
-import { firstAdded, NEW_IN_LATEST } from "../../changelog";
+import { FIRST, firstAdded, NEW_IN_LATEST } from "../../changelog";
 import type { CatalogEntry } from "../../catalog";
+import { BASE, to } from "../../hooks/useRoute";
 
 const STORYBOOK = import.meta.env.DEV
   ? "http://localhost:6006/"
-  : "./storybook/";
+  : `${BASE}storybook/`;
 
 /** Parts that shape a whole page, shown as a drawing. */
 const CAPTIONS: Record<string, string> = {
@@ -110,7 +111,7 @@ function Detail({ entry }: { entry: CatalogEntry }) {
         <Breadcrumb
           label="You are here"
           items={[
-            { label: "Components", href: "#/components" },
+            { label: "Components", href: to("components") },
             { label: entry.group },
             { label: entry.name },
           ]}
@@ -119,7 +120,7 @@ function Detail({ entry }: { entry: CatalogEntry }) {
           <Heading level={1} size="xl">
             {entry.name}
           </Heading>
-          {since && since.version !== "Unreleased" && (
+          {since && since.version !== "Unreleased" && since !== FIRST && (
             <Badge tone={NEW_IN_LATEST.has(entry.name) ? "success" : "neutral"}>
               {NEW_IN_LATEST.has(entry.name) ? "New in" : "Since"} v
               {since.version}
@@ -181,14 +182,14 @@ function Detail({ entry }: { entry: CatalogEntry }) {
         <Button
           variant="ghost"
           icon={<ChevronLeftIcon />}
-          href={`#/components/${previous.id}`}
+          href={to(`components/${previous.id}`)}
         >
           {previous.name}
         </Button>
         <Button
           variant="outline"
           iconRight={<ChevronRightIcon />}
-          href={`#/components/${next.id}`}
+          href={to(`components/${next.id}`)}
         >
           {next.name}
         </Button>
@@ -246,7 +247,7 @@ function Shelf({ entries }: { entries: CatalogEntry[] }) {
                     footer={
                       <>
                         <a
-                          href={`#/components/${entry.id}`}
+                          href={to(`components/${entry.id}`)}
                           className="show-shelf__link"
                         >
                           {entry.name}
@@ -295,7 +296,7 @@ export function CatalogPage({ name, query, onQueryChange }: CatalogPageProps) {
             There is no "{name}" here
           </Heading>
           <Text>It may have another name. Try the search.</Text>
-          <Button variant="secondary" href="#/components">
+          <Button variant="secondary" href={to("components")}>
             See all components
           </Button>
         </div>

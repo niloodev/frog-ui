@@ -6,6 +6,7 @@ import { useFrogGaze } from "../../hooks/useFrogGaze";
 import { LATEST } from "../../changelog";
 import sizes from "../../sizes.json";
 import { INSTALL } from "../SiteBar";
+import { to } from "../../hooks/useRoute";
 
 export function Hero() {
   const { nextPhosphor } = useAppearance();
@@ -35,7 +36,7 @@ export function Hero() {
             sink, lights that glow, and nothing else in your bundle.
           </Text>
           <div className="show-hero__actions">
-            <Button href="#/components" lettering="pixel" size="lg">
+            <Button href={to("components")} lettering="pixel" size="lg">
               Browse components
             </Button>
             <Button
@@ -58,7 +59,7 @@ export function Hero() {
             }
             code={INSTALL}
           />
-          <a href="#/changelog" className="show-part show-hero__news">
+          <a href={to("changelog")} className="show-part show-hero__news">
             {LATEST
               ? `What is new in v${LATEST.version}`
               : "What is coming in v0.1.0"}

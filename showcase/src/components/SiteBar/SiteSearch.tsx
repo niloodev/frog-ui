@@ -16,6 +16,7 @@ import type { CommandItem } from "@niloodev/frog-ui";
 import { useState } from "react";
 
 import { CATALOG } from "../../catalog";
+import { LATEST } from "../../changelog";
 import { PHOSPHORS, useAppearance } from "../../hooks/useAppearance";
 import type { Phosphor } from "../../hooks/useAppearance";
 import { navigate } from "../../hooks/useRoute";
@@ -36,7 +37,7 @@ const PLACES: CommandItem[] = [
     label: "Home",
     group: "Go to",
     icon: <FolderIcon />,
-    onSelect: () => navigate("#/"),
+    onSelect: () => navigate(""),
   },
   {
     id: "components",
@@ -44,7 +45,7 @@ const PLACES: CommandItem[] = [
     group: "Go to",
     icon: <FolderIcon />,
     keywords: ["catalog"],
-    onSelect: () => navigate("#/components"),
+    onSelect: () => navigate("components"),
   },
   {
     id: "changelog",
@@ -59,7 +60,7 @@ const PLACES: CommandItem[] = [
       "what is new",
       "news",
     ],
-    onSelect: () => navigate("#/changelog"),
+    onSelect: () => navigate("changelog"),
   },
   {
     id: "github",
@@ -79,7 +80,7 @@ const PARTS: CommandItem[] = CATALOG.map(
     group: "Components",
     icon: <FileIcon />,
     keywords: [...aliases, group, summary],
-    onSelect: () => navigate(`#/components/${id}`),
+    onSelect: () => navigate(`components/${id}`),
   }),
 );
 
@@ -92,7 +93,7 @@ export function SiteSearch({ here }: { here: string }) {
     {
       id: "install",
       label: "Copy the install command",
-      note: "soon, with v0.1.0",
+      note: LATEST ? `v${LATEST.version}` : "soon, with v0.1.0",
       group: "Do",
       icon: <CopyIcon />,
       keywords: ["npm"],
@@ -150,7 +151,7 @@ export function SiteSearch({ here }: { here: string }) {
             variant="secondary"
             onClick={() => {
               setOpen(false);
-              navigate("#/components");
+              navigate("components");
             }}
           >
             See all components

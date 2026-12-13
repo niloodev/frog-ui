@@ -4,10 +4,11 @@ import { useAppearance } from "../../hooks/useAppearance";
 import { SOURCE } from "./SiteBar.constants";
 import { SiteSearch } from "./SiteSearch";
 import { Tubes } from "./Tubes";
+import { to } from "../../hooks/useRoute";
 
 export function SiteBrand() {
   return (
-    <a href="#/" className="show-brand" aria-label="frog-ui, home">
+    <a href={to("")} className="show-brand" aria-label="frog-ui, home">
       <Logo name="FROG-UI" size="sm" cursor={false} />
     </a>
   );
@@ -21,7 +22,7 @@ export function SiteActions({ path }: { path: string }) {
       <SiteSearch here={path} />
       <nav aria-label="Site" className="show-links">
         <Link
-          href="#/components"
+          href={to("components")}
           variant="quiet"
           lettering="pixel"
           aria-current={path.startsWith("components") ? "page" : undefined}
@@ -29,7 +30,7 @@ export function SiteActions({ path }: { path: string }) {
           Components
         </Link>
         <Link
-          href="#/changelog"
+          href={to("changelog")}
           variant="quiet"
           lettering="pixel"
           className="show-links__wide"

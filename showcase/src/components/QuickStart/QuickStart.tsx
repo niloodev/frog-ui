@@ -2,6 +2,7 @@ import { Button, CodeBlock, Heading, Tabs, Text } from "@niloodev/frog-ui";
 
 import { useAppearance } from "../../hooks/useAppearance";
 import { CSS_CODE, nextCode, reactCode } from "./QuickStart.constants";
+import { to } from "../../hooks/useRoute";
 
 export function QuickStart() {
   const { accent } = useAppearance();
@@ -17,7 +18,7 @@ export function QuickStart() {
           Tailwind is optional: one more file turns every token into a utility.
         </Text>
         <div className="show-row">
-          <Button href="#/components" lettering="pixel" size="lg">
+          <Button href={to("components")} lettering="pixel" size="lg">
             Pick a component
           </Button>
         </div>

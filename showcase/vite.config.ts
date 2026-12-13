@@ -5,7 +5,7 @@ import { alias } from "../vite.shared.ts";
 import { componentProps } from "./props-plugin.ts";
 
 export default defineConfig({
-  base: "./",
+  base: "/",
   plugins: [react(), componentProps()],
   resolve: { alias },
   server: { port: 5180 },

@@ -33,6 +33,7 @@ const DEFAULTS: Appearance = {
 };
 
 function remembered(): Appearance {
+  if (typeof document === "undefined") return DEFAULTS;
   try {
     const saved = JSON.parse(localStorage.getItem(STORE) ?? "{}") as object;
     return { ...DEFAULTS, ...saved };

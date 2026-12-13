@@ -6,7 +6,7 @@ import {
 } from "@niloodev/frog-ui";
 import { useEffect, useState } from "react";
 
-import { CATALOG } from "./catalog";
+import { headOf } from "./head";
 import { SiteActions, SiteBrand } from "./components/SiteBar";
 import { SiteFooter } from "./components/SiteFooter";
 import { useAppearance } from "./hooks/useAppearance";
@@ -14,6 +14,7 @@ import { useRoute, useScrollMemory } from "./hooks/useRoute";
 import { CatalogPage, CatalogSidebar } from "./pages/CatalogPage";
 import { ChangelogPage } from "./pages/ChangelogPage";
 import { HomePage } from "./pages/HomePage";
+import { NotFoundPage } from "./pages/NotFoundPage";
 
 export function App() {
   const { scanlines } = useAppearance();
@@ -27,11 +28,11 @@ export function App() {
 
   useScrollMemory(`${page}/${name}`);
   useEffect(() => {
-    const titles: Record<string, string> = {
-      components: `${CATALOG.find(({ id }) => id === name)?.name ?? "Components"}, frog-ui`,
-      changelog: "Changelog, frog-ui",
-    };
-    document.title = titles[page ?? ""] ?? "frog-ui";
+    const head = headOf([page ?? "", name ?? ""]);
+    document.title = head.title;
+    document
+      .querySelector('meta[name="description"]')
+      ?.setAttribute("content", head.description);
   }, [page, name]);
 
   return (
@@ -64,6 +65,8 @@ export function App() {
           <CatalogPage name={name} query={query} onQueryChange={setQuery} />
         ) : page === "changelog" ? (
           <ChangelogPage version={name} />
+        ) : page ? (
+          <NotFoundPage />
         ) : (
           <HomePage />
         )}

@@ -66,9 +66,8 @@
 .frog-terminal-prompt:has(:focus-visible) {
   border-radius: var(--frog-radius-sm);
   outline: var(--frog-focus-ring);
-  outline-offset: 0.25rem;
+  outline-offset: 1px;
   background: var(--frog-accent-deep);
-  box-shadow: 0 0 0 0.25rem var(--frog-accent-deep);
 }
 
 .frog-terminal-prompt:has(:focus-visible) .frog-terminal-prompt__symbol {

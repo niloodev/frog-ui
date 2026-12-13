@@ -46,7 +46,7 @@ export function useShell() {
       case "open": {
         const entry = CATALOG.find(({ id }) => id === argument);
         if (!entry) return [["error", `no component called "${argument}"`]];
-        navigate(`#/components/${entry.id}`);
+        navigate(`components/${entry.id}`);
         return [["success", `opening ${entry.name}`]];
       }
       case "phosphor":

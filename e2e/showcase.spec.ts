@@ -137,7 +137,7 @@ test("the last episode finishes the title and can be undone", async ({
 });
 
 test("the catalog search puts names first", async ({ page }) => {
-  await page.goto(`${SHOWCASE}#/components`);
+  await page.goto(`${SHOWCASE}components/`);
   await page.getByRole("searchbox", { name: "Search components" }).fill("ba");
 
   const main = page.getByRole("main");
@@ -146,7 +146,7 @@ test("the catalog search puts names first", async ({ page }) => {
 });
 
 test("the catalog lists every public component", async ({ page }) => {
-  await page.goto(`${SHOWCASE}#/components`);
+  await page.goto(`${SHOWCASE}components/`);
   const links = page
     .getByRole("navigation", { name: "Components" })
     .getByRole("link");
@@ -160,7 +160,7 @@ test("the catalog lists every public component", async ({ page }) => {
 });
 
 test("an unknown component offers a way back", async ({ page }) => {
-  await page.goto(`${SHOWCASE}#/components/nothing`);
+  await page.goto(`${SHOWCASE}components/nothing/`);
 
   await page.getByRole("link", { name: "See all components" }).click();
 
@@ -204,7 +204,7 @@ test("on a phone the phosphors open from the bar", async ({ page }) => {
 test("a new address opens at the top and going back keeps the place", async ({
   page,
 }) => {
-  await page.goto(`${SHOWCASE}#/components`);
+  await page.goto(`${SHOWCASE}components/`);
   await page.getByRole("heading", { level: 1 }).waitFor();
   await page.evaluate(() =>
     window.scrollTo({ top: 1500, behavior: "instant" }),
@@ -224,7 +224,7 @@ test("a new address opens at the top and going back keeps the place", async ({
 });
 
 test("an external link says that it opens a new tab", async ({ page }) => {
-  await page.goto(`${SHOWCASE}#/components/link`);
+  await page.goto(`${SHOWCASE}components/link/`);
 
   await expect(
     page.locator(".show-stage .frog-link[target]").first(),
@@ -233,7 +233,7 @@ test("an external link says that it opens a new tab", async ({ page }) => {
 
 for (const name of COMPONENTS) {
   test(`catalog page of ${name} is accessible and fits`, async ({ page }) => {
-    await page.goto(`${SHOWCASE}#/components/${name.toLowerCase()}`);
+    await page.goto(`${SHOWCASE}components/${name.toLowerCase()}/`);
     await expect(page.getByRole("heading", { level: 1, name })).toBeVisible();
 
     await expectAccessible(page);
@@ -244,7 +244,7 @@ for (const name of COMPONENTS) {
 test("the changelog reads like a page and leads to the parts", async ({
   page,
 }) => {
-  await page.goto(`${SHOWCASE}#/changelog`);
+  await page.goto(`${SHOWCASE}changelog/`);
   await expect(
     page.getByRole("heading", { level: 1, name: "Changelog" }),
   ).toBeVisible();
@@ -255,4 +255,56 @@ test("the changelog reads like a page and leads to the parts", async ({
   await expect(
     page.getByRole("heading", { level: 1, name: "DataTable" }),
   ).toBeVisible();
+});
+
+test("every page comes drawn in the HTML, ready for search", async ({
+  request,
+}) => {
+  const html = await (
+    await request.get(`${SHOWCASE}components/button/`)
+  ).text();
+
+  expect(html).toContain("<h1");
+  expect(html).toContain(">Button</h1>");
+  expect(html).toMatch(/<title>Button: retro React [^<]+<\/title>/);
+  expect(html).toContain(
+    '<link rel="canonical" href="https://frog-ui.niloo.dev/components/button/"',
+  );
+  expect(html).toContain('"@type":"BreadcrumbList"');
+
+  const sitemap = await (await request.get(`${SHOWCASE}sitemap.xml`)).text();
+  expect(sitemap).toContain(
+    "<loc>https://frog-ui.niloo.dev/components/button/</loc>",
+  );
+  const llms = await (await request.get(`${SHOWCASE}llms.txt`)).text();
+  expect(llms).toMatch(/^# frog-ui/);
+  const robots = await (await request.get(`${SHOWCASE}robots.txt`)).text();
+  expect(robots).toContain("Sitemap: https://frog-ui.niloo.dev/sitemap.xml");
+  expect((await request.get(`${SHOWCASE}favicon.svg`)).ok()).toBe(true);
+});
+
+test("an old address with a hash moves to its own path", async ({ page }) => {
+  await page.goto(`${SHOWCASE}#/components/card`);
+
+  await expect(page).toHaveURL(/\/components\/card\/$/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: "Card" }),
+  ).toBeVisible();
+});
+
+test("links move between pages without loading the site again", async ({
+  page,
+}) => {
+  await page.goto(SHOWCASE);
+  await page.evaluate(() => {
+    document.body.dataset.stayed = "yes";
+  });
+
+  await page.getByRole("link", { name: "Changelog" }).first().click();
+
+  await expect(page).toHaveURL(/\/changelog\/$/);
+  await expect(
+    page.getByRole("heading", { level: 1, name: /Changelog/ }),
+  ).toBeVisible();
+  await expect(page.locator("body")).toHaveAttribute("data-stayed", "yes");
 });

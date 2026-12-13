@@ -1,10 +1,10 @@
 {
   "name": "@niloodev/frog-ui",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "description": "Retro terminal design system for React: phosphor accents, pixel headings, zero runtime dependencies.",
   "license": "MIT",
   "author": "niloodev (https://github.com/niloodev)",
-  "homepage": "https://niloodev.github.io/frog-ui/",
+  "homepage": "https://frog-ui.niloo.dev/",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/niloodev/frog-ui.git"
@@ -54,7 +54,8 @@
     "storybook": "storybook dev -p 6006 --no-open",
     "build": "tsdown && node scripts/build-css.mjs",
     "build:storybook": "storybook build --quiet",
-    "build:showcase": "vite build showcase",
+    "build:showcase": "vite build showcase && vite build showcase --ssr src/entry-server.tsx --outDir dist-ssr && node scripts/prerender-showcase.mjs",
+    "build:site": "npm run build:storybook && npm run build:showcase && node scripts/copy-storybook.mjs",
     "lint": "eslint . --max-warnings 0 && stylelint \"{src,showcase,.storybook}/**/*.css\"",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

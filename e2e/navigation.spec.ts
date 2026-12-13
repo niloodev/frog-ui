@@ -21,7 +21,7 @@ test.beforeEach(async ({ page }) => {
 });
 
 test("the first Tab offers to skip the bar", async ({ page }) => {
-  await page.goto(`${SHOWCASE}#/components`);
+  await page.goto(`${SHOWCASE}components/`);
   await page.getByRole("heading", { level: 1 }).waitFor();
 
   await page.keyboard.press("Tab");
@@ -31,14 +31,14 @@ test("the first Tab offers to skip the bar", async ({ page }) => {
   await page.keyboard.press("Enter");
 
   await expect(page.getByRole("main")).toBeFocused();
-  await expect(page).toHaveURL(/#\/components$/);
+  await expect(page).toHaveURL(/\/components\/$/);
 });
 
 test("on a phone the places live in a drawer that closes on its own", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  await page.goto(`${SHOWCASE}#/components/pagination`);
+  await page.goto(`${SHOWCASE}components/pagination/`);
   const menu = page.getByRole("button", { name: "All the parts" });
 
   await menu.click();
@@ -69,7 +69,7 @@ test("the drawer goes away when the window gets room for the sidebar", async ({
   page,
 }) => {
   await page.setViewportSize({ width: 600, height: 800 });
-  await page.goto(`${SHOWCASE}#/components`);
+  await page.goto(`${SHOWCASE}components/`);
   await page.getByRole("button", { name: "All the parts" }).click();
   await expect(page.getByRole("dialog")).toBeVisible();
 
@@ -141,7 +141,7 @@ test("the hidden part of a path opens as a menu", async ({ page }) => {
 });
 
 test("pages become a short count where there is no room", async ({ page }) => {
-  await page.goto(`${SHOWCASE}#/components/pagination`);
+  await page.goto(`${SHOWCASE}components/pagination/`);
   const pages = page.locator(".show-stage .frog-pagination");
   await expect(pages.getByRole("button", { name: /24/ })).toBeVisible();
 
@@ -169,7 +169,7 @@ test("one question opens at a time, by keyboard", async ({ page }) => {
 test("the filter opens the best match with Enter, or says there is none", async ({
   page,
 }) => {
-  await page.goto(`${SHOWCASE}#/components/stepper`);
+  await page.goto(`${SHOWCASE}components/stepper/`);
   const filter = page.getByRole("searchbox", { name: "Search components" });
 
   await filter.fill("zebra");

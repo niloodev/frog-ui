@@ -19,6 +19,7 @@ import { CATALOG } from "../../catalog";
 import { LATEST, newParts, onlyLists, ORDER, RELEASES } from "../../changelog";
 import type { Kind, Release } from "../../changelog";
 import { SOURCE } from "../../components/SiteBar";
+import { to } from "../../hooks/useRoute";
 
 const KINDS: Record<Kind, { title: string; tone: Tone }> = {
   Added: { title: "New options", tone: "success" },
@@ -28,6 +29,9 @@ const KINDS: Record<Kind, { title: string; tone: Tone }> = {
   Fixed: { title: "Fixed", tone: "neutral" },
   Security: { title: "Security", tone: "danger" },
 };
+
+/** Versions with something to say: an empty "Unreleased" stays out. */
+const SHOWN = RELEASES.filter(({ groups }) => groups.length > 0);
 
 const PAGES = new Map(CATALOG.map(({ name, id }) => [name, id]));
 const NPM = "https://www.npmjs.com/package/@niloodev/frog-ui/v/";
@@ -40,7 +44,7 @@ function Words({ text }: { text: string }) {
         if (index % 2 === 0) return part;
         const page = PAGES.get(part);
         return page ? (
-          <a key={index} href={`#/components/${page}`} className="show-part">
+          <a key={index} href={to(`components/${page}`)} className="show-part">
             {part}
           </a>
         ) : (
@@ -108,7 +112,7 @@ function ReleaseBody({ release, level }: { release: Release; level: 3 | 4 }) {
                 <ul>
                   {list.map(({ id, name }) => (
                     <li key={id}>
-                      <a href={`#/components/${id}`} className="show-part">
+                      <a href={to(`components/${id}`)} className="show-part">
                         {name}
                       </a>
                     </li>
@@ -183,8 +187,8 @@ function ReleaseHead({ release }: { release: Release }) {
 }
 
 export function ChangelogPage({ version }: { version?: string }) {
-  const recent = RELEASES.slice(0, 2);
-  const older = RELEASES.slice(2);
+  const recent = SHOWN.slice(0, 2);
+  const older = SHOWN.slice(2);
 
   useEffect(() => {
     if (!version) return;
@@ -246,18 +250,18 @@ export function ChangelogPage({ version }: { version?: string }) {
           </section>
         )}
       </div>
-      {RELEASES.length > 1 && (
+      {SHOWN.length > 1 && (
         <NavList
           label="Versions"
           className="show-changelog__rail"
-          activeId={version ?? RELEASES[0]!.version}
+          activeId={version ?? SHOWN[0]!.version}
           sections={[
             {
               label: "Versions",
-              items: RELEASES.map((release) => ({
+              items: SHOWN.map((release) => ({
                 id: release.version,
                 label: nameOf(release),
-                href: `#/changelog/${release.version}`,
+                href: to(`changelog/${release.version}`),
                 count: newParts(release).reduce(
                   (sum, { parts }) => sum + parts.length,
                   0,
