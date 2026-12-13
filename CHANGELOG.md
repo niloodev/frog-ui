@@ -17,6 +17,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - `@example` in the JSDoc of `AppShell`, `DataTable`, `CommandPalette`, `Dialog`, `ImageCropper` and `LineChart`.
 - A changelog page in the showcase, read from this file, and a "New" badge in the catalog for what the latest version added.
 - `virtual` on `DataTable`, which draws only the rows in sight.
+- `clearable` on `Rating`: picking the chosen score again takes it back to zero.
 - Data: `DataTable`, `TreeView`, `DescriptionList`, `Sparkline`, `LineChart`, `BarChart` and `DonutChart`.
 - `ImageCropper`, which cuts a picture where it was dropped, and `ColorPicker`.
 - `iconsOnly` on `NavList` and `side="right"` on `Tooltip`.

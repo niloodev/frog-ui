@@ -16,6 +16,7 @@ export function Rating({
   onValueChange,
   max,
   readOnly = false,
+  clearable = false,
   disabled = false,
   showValue = false,
   name,
@@ -33,6 +34,7 @@ export function Rating({
     max,
     name,
     ref,
+    clearable,
   });
   const classes = cx(
     "frog-rating",
@@ -84,6 +86,7 @@ export function Rating({
               value={star.score}
               checked={star.checked}
               onChange={() => rating.select(star.score)}
+              onClick={() => rating.pressAgain(star.checked)}
             />
             <span className="frog-sr-only">
               {scoreLabel?.(star.score, rating.max) ??

@@ -86,4 +86,38 @@ describe("Rating", () => {
     expect(screen.getByRole("img", { name: "Nota: 4 de 5" })).toBeVisible();
     expect(ref.current).toHaveClass("frog-rating");
   });
+
+  it("goes back to zero when the chosen score is picked again, if clearable", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <Rating
+        label="Your rating"
+        defaultValue={3}
+        clearable
+        onValueChange={onValueChange}
+      />,
+    );
+
+    await userEvent.click(screen.getByRole("radio", { name: "3 stars" }));
+
+    expect(onValueChange).toHaveBeenLastCalledWith(0);
+    expect(screen.getByRole("radio", { name: "3 stars" })).not.toBeChecked();
+  });
+
+  it("clears with the space key on the chosen score", async () => {
+    render(<Rating label="Your rating" defaultValue={2} clearable />);
+
+    await userEvent.tab();
+    await userEvent.keyboard(" ");
+
+    expect(screen.getByRole("radio", { name: "2 stars" })).not.toBeChecked();
+  });
+
+  it("keeps the score when it is not clearable", async () => {
+    render(<Rating label="Your rating" defaultValue={3} />);
+
+    await userEvent.click(screen.getByRole("radio", { name: "3 stars" }));
+
+    expect(screen.getByRole("radio", { name: "3 stars" })).toBeChecked();
+  });
 });

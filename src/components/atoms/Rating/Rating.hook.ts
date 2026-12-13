@@ -8,7 +8,13 @@ import type { RatingProps } from "./Rating.types";
 
 type RatingHookProps = Pick<
   RatingProps,
-  "value" | "defaultValue" | "onValueChange" | "max" | "name" | "ref"
+  | "value"
+  | "defaultValue"
+  | "onValueChange"
+  | "max"
+  | "name"
+  | "ref"
+  | "clearable"
 >;
 
 export function useRating({
@@ -18,6 +24,7 @@ export function useRating({
   max = 5,
   name,
   ref,
+  clearable = false,
 }: RatingHookProps) {
   const id = useId();
   const [current, setCurrent, resetValue] = useControllableState({
@@ -49,5 +56,9 @@ export function useRating({
     max,
     groupName: name ?? id,
     select: (score: number) => setCurrent(score),
+    /** A press on the score already chosen takes it back to zero, when clearable. */
+    pressAgain: (isChosen: boolean) => {
+      if (clearable && isChosen) setCurrent(0);
+    },
   };
 }

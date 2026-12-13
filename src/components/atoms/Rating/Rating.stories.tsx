@@ -20,6 +20,7 @@ export const ReadOnly: Story = {
 export const Hearts: Story = {
   args: { label: "Health", shape: "heart", defaultValue: 3 },
 };
+export const Clearable: Story = { args: { defaultValue: 3, clearable: true } };
 export const Disabled: Story = { args: { defaultValue: 2, disabled: true } };
 
 export const Sizes: Story = {

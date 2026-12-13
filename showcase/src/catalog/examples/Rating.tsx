@@ -1,7 +1,7 @@
 import { Rating, Stack } from "@niloodev/frog-ui";
 
 export function Example() {
-  return <Rating label="Your rating" defaultValue={4} showValue />;
+  return <Rating label="Your rating" defaultValue={4} showValue clearable />;
 }
 
 export function Hearts() {
