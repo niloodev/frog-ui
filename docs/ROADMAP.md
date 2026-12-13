@@ -14,7 +14,7 @@ Uma etapa fecha com: `npm run check` e `npm run test:e2e` verdes, validação do
 | 5 | Dados | `DataTable` com 1.000 linhas fluida; gráficos com alternativa em tabela | ✅ (decisão #48) |
 | 5.5 | Muita informação | `DataTable virtual` com 100 mil linhas: abre, rola a 60 quadros, ordena e mantém o foco (decisão #50) | ✅ |
 | 6 | Assinatura retrô | Animações param com movimento reduzido | ✅ (decisão #54) |
-| 7 | Release `v0.1.0` | Instala e roda num projeto Vite e num Next novos | |
+| 7 | Release `v0.1.0` | Instala e roda num projeto Vite e num Next novos | ✅ (decisões #56 e #59) |
 
 A lista de componentes de cada grupo está em `docs/DOMAIN.md`. As etapas 2 a 6 ficam com o que a etapa 1 não antecipou.
 
@@ -33,8 +33,6 @@ Ficaram no clone, por serem do portfólio: o palco de rolagem (`ScrollStage`) e 
 | Etapa | Achado |
 |---|---|
 | 7 | Passar as camadas, os avisos e a troca de Skip para Start do `BootScreen` num iPhone, num Android, no NVDA e no VoiceOver |
-| 7 | Workflow de release (a tag publica no npm; o site sai pela Vercel): actions por SHA, como no CI, e sem cache. Só quando o autor pedir a publicação |
-| 7 | Actions do CI na versão 4 rodam forçadas no Node 24 (aviso do GitHub): subir para as versões novas, de novo por SHA |
 
 ## Histórico
 
@@ -47,3 +45,4 @@ Ficaram no clone, por serem do portfólio: o palco de rolagem (`ScrollStage`) e 
 | 2026-12-13 | 5 | design-critic 8,1, 8,1 e 8,1 (ok do autor, decisão #48); security: aprovado; quality, ui e performance: corrigir, e foi corrigido | Três achados de desempenho seguem abertos para a etapa 6, acima |
 | 2026-12-13 | 5.5 e changelog | design-critic 7,3 (tabela virtual) e 6,0 (changelog), rodada única com todos os achados corrigidos (decisão #47), ok do autor; security: aprovado; quality, ui e performance: corrigir, e foi corrigido; pr-review: 2 avisos e 3 sugestões, corrigidos | A página de versões só foi vista com versões de mentira: conferir na v0.1.0 |
 | 2026-12-13 | 6 | design-critic 6,8, 7,5 e 7,5 em três rodadas com todos os achados corrigidos (decisões #47 e #54), ok do autor; security: aprovado; quality, ui e performance: corrigir, e foi corrigido | A saída do `BootScreen` por `animationend` só se confere no navegador; a máscara do `Terminal` com mil linhas pede um trace |
+| 2026-12-13 | 7 | Medições (lateral e `Topbar` sem problema, sombra do `Terminal` refeita), CI por SHA, SEO do showcase (45/100 antes) com páginas prontas, Vercel em `frog-ui.niloo.dev`, `0.1.0` no npm e release no GitHub | Teste em Vite e Next novos e aparelhos ficaram com o autor (decisão #56) |

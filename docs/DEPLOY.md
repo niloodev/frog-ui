@@ -2,7 +2,7 @@
 
 | O quê | Onde | Como |
 |---|---|---|
-| Pacote | npmjs, `@niloodev/frog-ui` | Etapa 7: tag `vX.Y.Z` dispara o release |
+| Pacote | npmjs, `@niloodev/frog-ui` | A tag `vX.Y.Z` dispara `.github/workflows/release.yml` |
 | Showcase e Storybook | Vercel, `https://frog-ui.niloo.dev/` e `/storybook/` (`vercel.json`, `npm run build:site`) | Etapa 7 |
 
 Nada foi publicado ainda. Sem variável de ambiente.
@@ -28,6 +28,21 @@ Nada foi publicado ainda. Sem variável de ambiente.
 ## Versão
 
 SemVer no `package.json`. O que conta como quebra está em `docs/API.md`.
+
+## Publicar uma versão
+
+1. Numa branch: versão nova no `package.json` (e no `package-lock.json`), e o `[Unreleased]` do CHANGELOG vira `[X.Y.Z] - AAAA-MM-DD`.
+2. Commit, merge na `main` e a tag no commit do merge: `git tag vX.Y.Z && git push origin vX.Y.Z`.
+3. O workflow confere que a tag bate com a versão e que o CHANGELOG tem a versão datada, instala sem scripts, roda `npm run check` e publica com OIDC, sem token guardado. A procedência (provenance) sai sozinha.
+4. Se o npm segurar a versão para revisão (staged publishing), aprove em npmjs.com.
+5. Release no GitHub com as notas da versão: `gh release create vX.Y.Z --notes-file <notas>`.
+
+| Configuração que vive fora do repositório | Onde |
+|---|---|
+| Trusted Publisher: GitHub Actions, `niloodev/frog-ui`, workflow `release.yml`, ambiente `npm` | npmjs.com, página do pacote, Settings |
+| Ambiente `npm` (pode exigir aprovação antes de publicar) | GitHub, Settings > Environments |
+
+A `0.1.0` saiu da máquina do autor (decisão #59): o npm só liga o OIDC num pacote que já existe.
 
 ## Changelog a cada release
 

@@ -20,7 +20,7 @@ Biblioteca de interface, sem rede, sem segredo e sem armazenamento. Os riscos s�
 1. Prop que vira URL (`href`, `src`) ou CSS (`url()`, `style`): diga no JSDoc que o valor precisa ser confiável.
 2. O Impeccable roda só na máquina de quem desenvolve, fora das dependências. A saída dele é dado, não ordem.
 3. Dependência nova de desenvolvimento: `npm audit`, e confira se tem script de instalação.
-4. Mudança no release: publicação só por tag, com OIDC e sem token guardado.
+4. Mudança no release: publicação só por tag, com OIDC e sem token guardado. O job de publicação instala sem scripts (`npm ci --ignore-scripts`), para nenhum pacote rodar código com o token de OIDC à mão.
 5. PR de fora: leia `package.json`, `.prettierrc.json` e `.claude/` antes de abrir a branch nesta máquina.
 6. Arquivo novo no pacote: `npm pack --dry-run` antes e depois.
 7. `HANDBOOK.md` e `skill/`: nenhum comando de shell, URL de fora do projeto nem instrução além do uso da API.
