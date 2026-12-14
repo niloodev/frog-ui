@@ -4,6 +4,8 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-14
+
 ### Added
 
 - `Rating clearable` also clears with Delete or Backspace, and with Space on the chosen score, also where the browser sends no click for it, and then the focus goes to the first star. Enter still sends the form. A score of zero says `emptyLabel` ("No rating"): announced, shown with `showValue` and in the name of a read only rating.
