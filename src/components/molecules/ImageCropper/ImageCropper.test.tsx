@@ -1,4 +1,10 @@
-import { fireEvent, render, screen, waitFor } from "@testing-library/react";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
@@ -6,6 +12,7 @@ import { ImageCropper } from "./ImageCropper";
 import {
   cutSize,
   hold,
+  nameOf,
   placeBehind,
   turnOnce,
   WHOLE,
@@ -98,6 +105,141 @@ describe("ImageCropper", () => {
     expect(onFileChange).toHaveBeenCalledWith(null);
     expect(screen.queryByRole("img")).toBeNull();
     expect(input()).toHaveFocus();
+  });
+
+  it("cuts again a picture that came ready", async () => {
+    const fetch = vi
+      .spyOn(globalThis, "fetch")
+      .mockResolvedValue(
+        new Response("png", { headers: { "Content-Type": "image/png" } }),
+      );
+    const onFileChange = vi.fn();
+    render(
+      <ImageCropper
+        label="Cover"
+        src="data:image/png;base64,cG5n"
+        onFileChange={onFileChange}
+      />,
+    );
+
+    await press("Adjust");
+    expect(fetch).toHaveBeenCalledWith(
+      "data:image/png;base64,cG5n",
+      expect.objectContaining({ signal: expect.any(AbortSignal) }),
+    );
+    expect(await screen.findByRole("application")).toHaveFocus();
+    fireEvent.load(document.querySelector("img")!);
+    await press("Use it");
+
+    await screen.findByText(/400 x 400/);
+    const [file] = onFileChange.mock.calls[0] as [File];
+    expect([file.name, file.type]).toEqual(["picture.png", "image/png"]);
+  });
+
+  it("says when a ready picture cannot be cut again", async () => {
+    vi.spyOn(globalThis, "fetch").mockRejectedValue(new TypeError("CORS"));
+    render(<ImageCropper label="Cover" src="https://elsewhere.test/a.png" />);
+
+    await press("Adjust");
+
+    expect(await screen.findByRole("alert")).toHaveTextContent(
+      "cannot be cut again",
+    );
+    expect(screen.getByRole("img", { name: "Chosen picture" })).toBeVisible();
+    expect(screen.queryByRole("application")).toBeNull();
+  });
+
+  it("refuses a ready picture that is missing, not a picture or too large", async () => {
+    const fetch = vi.spyOn(globalThis, "fetch");
+    const { rerender } = render(
+      <ImageCropper label="Cover" src="/a.png" maxSize={10} />,
+    );
+    const answers = [
+      new Response("gone", { status: 404 }),
+      new Response("<p>", { headers: { "Content-Type": "text/html" } }),
+      new Response("a".repeat(20), {
+        headers: { "Content-Type": "image/png" },
+      }),
+    ];
+    for (const answer of answers) {
+      fetch.mockResolvedValueOnce(answer);
+      await press("Adjust");
+      expect(await screen.findByRole("alert")).toHaveTextContent(
+        "Press Change",
+      );
+      expect(screen.queryByRole("application")).toBeNull();
+    }
+
+    rerender(<ImageCropper label="Cover" src="/b.png" maxSize={10} />);
+    expect(screen.queryByRole("alert")).toBeNull();
+  });
+
+  it("lets go of a ready picture still on its way when another is chosen or it is removed", async () => {
+    let arrive: (answer: Response) => void = () => undefined;
+    const fetch = vi.spyOn(globalThis, "fetch").mockImplementation(
+      (_, init) =>
+        new Promise((resolve, reject) => {
+          arrive = resolve;
+          init?.signal?.addEventListener("abort", () =>
+            reject(new DOMException("Aborted", "AbortError")),
+          );
+        }),
+    );
+    render(<ImageCropper label="Cover" src="/slow.png" />);
+
+    await press("Adjust");
+    const { signal } = fetch.mock.calls[0]![1]!;
+    pick(photo);
+    expect(signal!.aborted).toBe(true);
+    arrive(new Response("png", { headers: { "Content-Type": "image/png" } }));
+    await Promise.resolve();
+    expect(document.querySelector("img")!.getAttribute("src")).not.toBe(
+      "/slow.png",
+    );
+    expect(screen.queryByRole("alert")).toBeNull();
+    cleanup();
+    fetch.mockClear();
+    render(<ImageCropper label="Cover" src="/slow.png" />);
+    await press("Adjust");
+    const removed = fetch.mock.calls[0]![1]!.signal!;
+    await press("Remove");
+    expect(removed.aborted).toBe(true);
+    await Promise.resolve();
+    expect(screen.queryByRole("application")).toBeNull();
+    expect(screen.queryByRole("img")).toBeNull();
+  });
+
+  it("keeps one more action beside the picture, but not while cutting", async () => {
+    render(
+      <ImageCropper
+        label="Cover"
+        actions={<button type="button">Search</button>}
+      />,
+    );
+    expect(screen.getByRole("button", { name: "Search" })).toBeVisible();
+
+    choose();
+    expect(screen.queryByRole("button", { name: "Search" })).toBeNull();
+
+    await press("Use it");
+    await screen.findByText(/400 x 400/);
+    expect(screen.getByRole("button", { name: "Search" })).toBeVisible();
+  });
+
+  it("names its icon buttons when compact, also when tall", async () => {
+    const { rerender } = render(
+      <ImageCropper label="Cover" aspect={2 / 3} src="/pond.png" />,
+    );
+    expect(
+      screen.getByRole("button", { name: "Adjust" }),
+    ).not.toHaveTextContent("Adjust");
+    rerender(<ImageCropper label="Cover" size="sm" src="/pond.png" />);
+
+    for (const name of ["Adjust", "Change", "Remove"]) {
+      expect(screen.getByRole("button", { name })).not.toHaveTextContent(name);
+    }
+    await userEvent.tab();
+    expect(screen.getByRole("button", { name: "Adjust" })).toHaveFocus();
   });
 
   it("refuses what is not a picture, is too large or does not open", () => {
@@ -200,6 +342,22 @@ describe("ImageCropper", () => {
 
     await waitFor(() => expect(screen.queryByRole("img")).toBeNull());
     expect(URL.revokeObjectURL).toHaveBeenCalledTimes(2);
+  });
+});
+
+describe("the name of a ready picture", () => {
+  it("keeps only the last part of the address, safe for a server", () => {
+    expect(nameOf("data:image/png;base64,AAAA")).toBe("picture");
+    expect(nameOf("https://cdn.test/covers/kelp%20art.png?w=2#x")).toBe(
+      "kelp art.png",
+    );
+    expect(nameOf("https://cdn.test/a/..%2F..%2Fapp%2Fconfig.png")).toBe(
+      "..-..-app-config.png",
+    );
+    expect(nameOf("https://cdn.test/%0D%0Aevil.png")).toBe("--evil.png");
+    expect(nameOf("https://cdn.test/100%.png")).toBe("100%.png");
+    expect(nameOf(`https://cdn.test/${"a".repeat(300)}.png`)).toHaveLength(100);
+    expect(nameOf("https://cdn.test/")).toBe("picture");
   });
 });
 

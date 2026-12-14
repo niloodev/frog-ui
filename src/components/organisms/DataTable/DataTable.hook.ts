@@ -18,6 +18,7 @@ export function useDataTable<TRow>({
   selected: selectedValue,
   defaultSelected = [],
   onSelectedChange,
+  onRowOpen,
   pageSize = Infinity,
 }: Pick<
   DataTableProps<TRow>,
@@ -28,6 +29,7 @@ export function useDataTable<TRow>({
   | "defaultSort"
   | "onSortChange"
   | "sorted"
+  | "onRowOpen"
   | "selected"
   | "defaultSelected"
   | "onSelectedChange"
@@ -87,7 +89,14 @@ export function useDataTable<TRow>({
 
   const first = pageSize === Infinity ? 1 : (page - 1) * pageSize + 1;
 
+  const latestOpen = useRef(onRowOpen);
+  useEffect(() => {
+    latestOpen.current = onRowOpen;
+  });
+  const [open] = useState(() => (row: TRow) => latestOpen.current?.(row));
+
   return {
+    open: onRowOpen ? open : undefined,
     sort,
     range: [first, first + shown.length - 1] as const,
     sortBy: (id: string) => {

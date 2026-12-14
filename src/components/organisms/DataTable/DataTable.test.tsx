@@ -1,4 +1,4 @@
-import { render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { useState } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -195,6 +195,155 @@ describe("DataTable", () => {
     expect(table).toHaveAttribute("aria-busy", "true");
     expect(within(table).getAllByRole("row")).toHaveLength(6);
     expect(screen.getByText("Loading")).toBeInTheDocument();
+  });
+});
+
+describe("a DataTable that opens rows", () => {
+  const withButton: DataColumn<Frog>[] = [
+    ...columns,
+    {
+      id: "feed",
+      label: "Feed",
+      render: ({ name }) => <button type="button">Feed {name}</button>,
+    },
+  ];
+
+  it("opens from a press anywhere on the row, but not on its controls", async () => {
+    const onRowOpen = vi.fn();
+    show({ onRowOpen, selectable: true, columns: withButton });
+    const otto = screen.getByRole("row", { name: /Otto/ });
+
+    await userEvent.click(within(otto).getByRole("cell", { name: "40" }));
+    expect(onRowOpen).toHaveBeenCalledExactlyOnceWith(frogs[0]);
+
+    await userEvent.click(within(otto).getByRole("checkbox"));
+    await userEvent.click(within(otto).getByRole("button", { name: /Feed/ }));
+    expect(onRowOpen).toHaveBeenCalledOnce();
+    expect(within(otto).getByRole("checkbox")).toBeChecked();
+  });
+
+  it("is one stop for Tab per row, the name, and opens with the keyboard", async () => {
+    const onRowOpen = vi.fn();
+    show({ onRowOpen, selectable: true });
+    screen.getByRole("checkbox", { name: "Select Otto" }).focus();
+
+    await userEvent.tab();
+    expect(screen.getByRole("button", { name: "Otto" })).toHaveFocus();
+    await userEvent.keyboard("{Enter}");
+    expect(onRowOpen).toHaveBeenCalledExactlyOnceWith(frogs[0]);
+
+    await userEvent.tab();
+    expect(screen.getByRole("checkbox", { name: "Select Bea" })).toHaveFocus();
+  });
+
+  it("is a link with rowHref, and lights a dot of the color asked", async () => {
+    show({
+      rowHref: ({ id }) => `/frogs/${id}`,
+      rowTone: ({ weight }) => (weight ? "success" : undefined),
+      rowColor: ({ id }) => (id === "c" ? "#ff00aa" : undefined),
+    });
+
+    expect(screen.getByRole("link", { name: "Otto" })).toHaveAttribute(
+      "href",
+      "/frogs/a",
+    );
+    const dot = (name: string) =>
+      screen
+        .getByRole("rowheader", { name })
+        .querySelector<HTMLElement>(".frog-table__mark");
+    expect(dot("Otto")).toHaveClass("frog-tone-success");
+    expect(dot("Bea")).toHaveAttribute("data-off");
+    expect(dot("Bea")).not.toHaveClass("frog-tone-accent");
+    expect(dot("Ínes")!.style.getPropertyValue("--frog-tone")).toBe("#ff00aa");
+    expect(dot("Ínes")).toHaveClass("frog-tone-success");
+  });
+
+  it("hands a press to the link with its keys, and opens a new tab with the middle button", () => {
+    const open = vi.spyOn(window, "open").mockReturnValue(null);
+    const onClick = vi.fn();
+    render(
+      <div onClick={onClick}>
+        <DataTable
+          caption="Frogs"
+          columns={columns}
+          rows={frogs}
+          rowId={({ id }) => id}
+          rowHref={({ id }) => `/frogs/${id}`}
+        />
+      </div>,
+    );
+    const link = screen.getByRole("link", { name: "Otto" });
+    const pressed = vi.fn((event: MouseEvent) => event.preventDefault());
+    link.addEventListener("click", pressed);
+    const cell = screen.getByRole("cell", { name: "40" });
+
+    fireEvent.click(cell, { ctrlKey: true });
+    expect(pressed).toHaveBeenCalledOnce();
+    expect(pressed.mock.calls[0]![0].ctrlKey).toBe(true);
+    expect(onClick).toHaveBeenCalledOnce();
+
+    fireEvent(cell, new MouseEvent("auxclick", { bubbles: true, button: 1 }));
+    expect(open).toHaveBeenCalledWith(
+      expect.stringMatching(/\/frogs\/a$/),
+      "_blank",
+      "noopener",
+    );
+    fireEvent(cell, new MouseEvent("auxclick", { bubbles: true, button: 2 }));
+    expect(open).toHaveBeenCalledOnce();
+  });
+
+  it("does not open while text is being selected", () => {
+    const onRowOpen = vi.fn();
+    show({ onRowOpen });
+    const cell = screen.getByRole("cell", { name: "40" });
+
+    document.getSelection()!.selectAllChildren(cell);
+    fireEvent.click(cell);
+    expect(onRowOpen).not.toHaveBeenCalled();
+
+    document.getSelection()!.removeAllRanges();
+    fireEvent.click(cell);
+    expect(onRowOpen).toHaveBeenCalledOnce();
+  });
+
+  it("draws a row again only when it changes, even with a new opener each render", async () => {
+    const Table = () => {
+      const [chosen, setChosen] = useState<string[]>([]);
+      return (
+        <DataTable
+          caption="Frogs"
+          columns={columns}
+          rows={frogs}
+          rowId={({ id }) => id}
+          selectable
+          selected={chosen}
+          onSelectedChange={setChosen}
+          onRowOpen={(frog) => drawn(`open ${frog.name}`)}
+        />
+      );
+    };
+    render(<Table />);
+    drawn.mockClear();
+
+    await userEvent.click(screen.getByRole("checkbox", { name: "Select Bea" }));
+    expect(drawn.mock.calls).toEqual([["Bea"]]);
+  });
+
+  it("lets a long column wrap or cut, keeping the whole text at hand", () => {
+    show({
+      columns: [
+        { ...columns[0]!, overflow: "truncate" },
+        { ...columns[1]!, overflow: "wrap", width: "5rem" },
+      ],
+    });
+
+    expect(screen.getByRole("rowheader", { name: "Otto" })).toHaveAttribute(
+      "title",
+      "Otto",
+    );
+    const grams = screen.getByRole("columnheader", { name: "Grams" });
+    expect(grams).toHaveAttribute("data-overflow", "wrap");
+    expect(grams.style.minWidth).toBe("5rem");
   });
 });
 

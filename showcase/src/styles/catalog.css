@@ -717,10 +717,6 @@
   gap: var(--frog-space-4);
 }
 
-:is(.show-stage, .show-shelf__sample) > .frog-image-cropper {
-  max-width: 28rem;
-}
-
 .show-sparks {
   display: grid;
   gap: var(--frog-space-3);
@@ -927,4 +923,10 @@
 
 .show-props thead th:last-child {
   width: 22%;
+}
+
+.show-cover-badge {
+  position: absolute;
+  top: var(--frog-space-2);
+  left: var(--frog-space-2);
 }

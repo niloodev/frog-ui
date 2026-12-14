@@ -1,6 +1,6 @@
 # Segurança
 
-Biblioteca de interface, sem rede, sem segredo e sem armazenamento. Os riscos são o que ela renderiza e a cadeia de publicação.
+Biblioteca de interface, sem segredo e sem armazenamento. Rede, só uma: o "Adjust" do `ImageCropper` busca o `src` que já está na tela, sem credencial de outra origem. Os riscos são o que ela renderiza e a cadeia de publicação.
 
 ## Controles
 
@@ -12,7 +12,7 @@ Biblioteca de interface, sem rede, sem segredo e sem armazenamento. Os riscos s�
 | Valores de estranhos | O pacote não limpa cor, `style` nem URL: quem usa valida | `docs/API.md` |
 | Código colado por estranhos | Acima de 20 mil caracteres o `CodeBlock` não colore | `CodeBlock.constants.ts` |
 | Texto colado na busca | A `CommandPalette` lê só os primeiros 200 caracteres | `CommandPalette.utils.ts` |
-| Arquivos | `accept` e `maxSize` são conforto, não proteção: o servidor confere de novo | JSDoc do `FileUpload`, do `AvatarUpload` e do `ImageCropper`. O campo nativo guarda só o que foi aceito (`e2e/forms.spec.ts`). SVG enviado não se serve da própria origem |
+| Arquivos | `accept` e `maxSize` são conforto, não proteção: o servidor confere de novo | JSDoc do `FileUpload`, do `AvatarUpload` e do `ImageCropper`. O campo nativo guarda só o que foi aceito (`e2e/forms.spec.ts`). SVG enviado não se serve da própria origem. A imagem que o "Adjust" busca do `src` passa por `maxSize` e precisa ser `image/*`; o nome do arquivo sai sem pastas nem caracteres de controle (`nameOf`) |
 | CI | Token somente leitura, sem credencial guardada, actions fixadas pelo SHA do commit com a versão num comentário (atualize os dois juntos) | `.github/workflows/ci.yml` |
 
 ## Checklist de mudança

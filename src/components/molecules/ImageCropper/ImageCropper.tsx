@@ -3,20 +3,15 @@
 import { useId } from "react";
 import type { CSSProperties } from "react";
 
-import {
-  Button,
-  CropIcon,
-  Field,
-  ImageIcon,
-  TrashIcon,
-} from "@/components/atoms";
+import { CropIcon, Field, ImageIcon, TrashIcon } from "@/components/atoms";
 import { fieldAria } from "@/components/atoms/Field";
 import { writeSize } from "@/components/molecules/FileUpload";
 import { cx } from "@/tools";
 
 import { useImageCropper } from "./ImageCropper.hook";
 import type { ImageCropperProps } from "./ImageCropper.types";
-import { CropStage } from "./subcomponents";
+import { TALL } from "./ImageCropper.constants";
+import { CropAction, CropStage } from "./subcomponents";
 
 /**
  * Takes a picture and cuts it to fit, right where it was dropped.
@@ -39,6 +34,8 @@ export function ImageCropper({
   src,
   onFileChange,
   aspect = 1,
+  size = "md",
+  actions,
   shape = "square",
   outputWidth = 1024,
   outputType,
@@ -63,6 +60,7 @@ export function ImageCropper({
     wrongType = "Choose an image file",
     tooLarge = `Choose one up to ${writeSize(maxSize ?? 0)}`,
     broken = "That picture does not open. Try another",
+    unreachable = "This picture cannot be cut again here. Press Change to pick the file",
   } = labels;
   const autoId = useId();
   const controlId = id ?? autoId;
@@ -78,10 +76,13 @@ export function ImageCropper({
     ref,
   });
   const { phase, cut } = cropper;
+  const compact = size === "sm" || aspect < TALL;
   const problem =
     error ||
     (cropper.problem &&
-      { type: wrongType, size: tooLarge, broken }[cropper.problem]);
+      { type: wrongType, size: tooLarge, broken, unreachable }[
+        cropper.problem
+      ]);
 
   return (
     <Field
@@ -98,7 +99,12 @@ export function ImageCropper({
         )
       }
       className={cx("frog-image-cropper", className)}
+      data-size={size}
       style={{ "--frog-crop-aspect": aspect } as CSSProperties}
+      after={
+        phase === "empty" &&
+        actions && <div className="frog-image-cropper__more">{actions}</div>
+      }
     >
       <div
         role="group"
@@ -130,7 +136,7 @@ export function ImageCropper({
         />
         {phase === "empty" && (
           <>
-            <ImageIcon size="1.5rem" className="frog-file-upload__icon" />
+            <ImageIcon size="2rem" className="frog-file-upload__icon" />
             <span className="frog-file-upload__text">
               <span className="frog-file-upload__prompt">{prompt}</span>{" "}
               <span>{details}</span>
@@ -163,37 +169,33 @@ export function ImageCropper({
               </div>
             </div>
             <div className="frog-image-cropper__bar">
-              {cut && (
-                <Button
-                  size="sm"
-                  variant="secondary"
-                  icon={<CropIcon />}
-                  data-start
-                  disabled={props.disabled}
-                  onClick={cropper.adjust}
-                >
-                  {adjust}
-                </Button>
-              )}
-              <Button
-                size="sm"
-                variant={cut ? "ghost" : "secondary"}
+              <CropAction
+                compact={compact}
+                label={adjust}
+                icon={<CropIcon />}
+                variant="secondary"
+                data-start
+                loading={cropper.isFetching}
+                disabled={props.disabled}
+                onClick={() => void cropper.adjust()}
+              />
+              <CropAction
+                compact={compact}
+                label={change}
                 icon={<ImageIcon />}
-                data-start={!cut || undefined}
+                variant="ghost"
                 disabled={props.disabled}
                 onClick={cropper.openPicker}
-              >
-                {change}
-              </Button>
-              <Button
-                size="sm"
-                variant="ghost"
+              />
+              <CropAction
+                compact={compact}
+                label={remove}
                 icon={<TrashIcon />}
+                variant="ghost"
                 disabled={props.disabled}
                 onClick={cropper.remove}
-              >
-                {remove}
-              </Button>
+              />
+              {actions}
               {cut && (
                 <span className="frog-image-cropper__facts">
                   {cut.width} x {cut.height}, {writeSize(cut.file.size)}

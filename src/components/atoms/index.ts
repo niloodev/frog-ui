@@ -9,6 +9,7 @@ export * from "./Checkbox";
 export * from "./Code";
 export * from "./Container";
 export * from "./CountUp";
+export * from "./Cover";
 export * from "./Divider";
 export { Field } from "./Field";
 export type { FieldOwnProps, FieldProps } from "./Field";

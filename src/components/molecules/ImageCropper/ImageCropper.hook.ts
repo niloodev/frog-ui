@@ -12,7 +12,7 @@ import { holdFiles, isAccepted } from "@/components/molecules/FileUpload";
 import { useFormReset } from "@/hooks";
 
 import type { ImageCropperProps } from "./ImageCropper.types";
-import { cutPicture, WHOLE } from "./ImageCropper.utils";
+import { cutPicture, nameOf, WHOLE } from "./ImageCropper.utils";
 import type { Crop, Size } from "./ImageCropper.utils";
 
 /** A picture being cut. */
@@ -53,8 +53,12 @@ export function useImageCropper({
   const [draft, setDraft] = useState<Draft>();
   const [cut, setCut] = useState<Cut>();
   const [isGone, setIsGone] = useState(false);
-  const [problem, setProblem] = useState<"type" | "size" | "broken">();
+  const [refused, setRefused] = useState<"type" | "size" | "broken">();
+  const [failed, setFailed] = useState<string>();
+  const [isFetching, setIsFetching] = useState(false);
   const current = cut?.url ?? (isGone ? undefined : src);
+  const problem =
+    refused ?? (failed && failed === current ? "unreachable" : undefined);
   const phase: Phase = draft ? "cut" : current ? "done" : "empty";
 
   const draftUrl = draft?.url;
@@ -68,10 +72,19 @@ export function useImageCropper({
 
   const movesFocus = useRef(false);
   const round = useRef(0);
+  const download = useRef<AbortController>(null);
   const [isCutting, setIsCutting] = useState(false);
+  /** Drops what is still on its way: a cut being drawn or a picture being fetched. */
+  const stop = () => {
+    round.current += 1;
+    download.current?.abort();
+    download.current = null;
+    setIsFetching(false);
+  };
   useEffect(
     () => () => {
       round.current += 1;
+      download.current?.abort();
     },
     [],
   );
@@ -83,13 +96,14 @@ export function useImageCropper({
 
   const keep = (file?: File) => holdFiles(inputRef.current, file ? [file] : []);
   useFormReset(inputRef, () => {
-    round.current += 1;
+    stop();
     setIsCutting(false);
     if (cut) onFileChange?.(null);
     setDraft(undefined);
     setCut(undefined);
     setIsGone(false);
-    setProblem(undefined);
+    setRefused(undefined);
+    setFailed(undefined);
   });
 
   return {
@@ -97,6 +111,7 @@ export function useImageCropper({
     inputRef,
     phase,
     isCutting,
+    isFetching,
     draft,
     cut,
     current,
@@ -105,12 +120,14 @@ export function useImageCropper({
     pick: (file?: File) => {
       keep(cut?.file);
       if (!file) return;
+      stop();
+      setFailed(undefined);
       const wrong = !isAccepted(file, accept)
         ? "type"
         : file.size > maxSize
           ? "size"
           : undefined;
-      setProblem(wrong);
+      setRefused(wrong);
       if (wrong) return;
       movesFocus.current = true;
       setDraft({ file, url: URL.createObjectURL(file), crop: WHOLE });
@@ -119,19 +136,50 @@ export function useImageCropper({
       round.current += 1;
       movesFocus.current = true;
       setDraft(undefined);
-      setProblem("broken");
+      setRefused("broken");
     },
-    adjust: () => {
-      if (!cut) return;
-      movesFocus.current = true;
-      setDraft({
-        file: cut.source,
-        url: URL.createObjectURL(cut.source),
-        crop: cut.crop,
-      });
+    adjust: async () => {
+      if (cut) {
+        movesFocus.current = true;
+        setDraft({
+          file: cut.source,
+          url: URL.createObjectURL(cut.source),
+          crop: cut.crop,
+        });
+        return;
+      }
+      if (!current || isFetching) return;
+      stop();
+      const mine = round.current;
+      const controller = new AbortController();
+      download.current = controller;
+      setIsFetching(true);
+      setFailed(undefined);
+      try {
+        const response = await fetch(current, { signal: controller.signal });
+        const type = response.headers.get("content-type") ?? "";
+        const length = Number(response.headers.get("content-length") ?? 0);
+        if (!response.ok || !type.startsWith("image/") || length > maxSize) {
+          throw new Error("Not a picture to cut");
+        }
+        const blob = await response.blob();
+        if (blob.size > maxSize) throw new Error("Too large");
+        if (mine !== round.current) return;
+        const file = new File([blob], nameOf(current), { type: blob.type });
+        movesFocus.current = true;
+        setRefused(undefined);
+        setDraft({ file, url: URL.createObjectURL(file), crop: WHOLE });
+      } catch {
+        if (mine === round.current) setFailed(current);
+      } finally {
+        if (mine === round.current) {
+          download.current = null;
+          setIsFetching(false);
+        }
+      }
     },
     cancel: () => {
-      round.current += 1;
+      stop();
       setIsCutting(false);
       movesFocus.current = true;
       setDraft(undefined);
@@ -162,23 +210,26 @@ export function useImageCropper({
           crop,
         });
         setDraft(undefined);
-        setProblem(undefined);
+        setRefused(undefined);
+        setFailed(undefined);
         onFileChange?.(made.file);
       } catch {
         if (mine !== round.current) return;
         movesFocus.current = true;
         setDraft(undefined);
-        setProblem("broken");
+        setRefused("broken");
       } finally {
         if (mine === round.current) setIsCutting(false);
       }
     },
     remove: () => {
+      stop();
       movesFocus.current = true;
       keep();
       setCut(undefined);
       setIsGone(true);
-      setProblem(undefined);
+      setRefused(undefined);
+      setFailed(undefined);
       onFileChange?.(null);
     },
   };

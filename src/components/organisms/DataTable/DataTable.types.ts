@@ -1,5 +1,7 @@
 import type { HTMLAttributes, ReactNode, Ref } from "react";
 
+import type { Tone } from "@/tools";
+
 export interface DataColumn<TRow> {
   id: string;
   label: string;
@@ -11,8 +13,15 @@ export interface DataColumn<TRow> {
   sortable?: boolean;
   /** Numbers read better at the end. */
   align?: "start" | "center" | "end";
-  /** CSS width, such as `8rem`. Never from a stranger. */
+  /** CSS width, such as `8rem`. With `overflow`, the narrowest it gets. Never from a stranger. */
   width?: string;
+  /**
+   * What long content does when there is no room: `wrap` breaks the line, `truncate` cuts it with an ellipsis
+   * and keeps the whole text of `value` on hover, taking the room the other columns leave. Show the whole text
+   * somewhere a keyboard reaches too, such as the page the row opens. Without it, the text stays on one line.
+   * A `virtual` table always cuts.
+   */
+  overflow?: "wrap" | "truncate";
 }
 
 export interface DataSort {
@@ -61,6 +70,17 @@ export interface DataTableProps<TRow> extends Omit<
   onSelectedChange?: (selected: string[]) => void;
   /** Shown beside the count while something is chosen. */
   actions?: ReactNode;
+  /**
+   * Opens a row from a press anywhere on it. The cell that names the row becomes its button, the one stop of the row
+   * for Tab, so the first column must not hold another control.
+   */
+  onRowOpen?: (row: TRow) => void;
+  /** Like `onRowOpen`, as a link, so a new tab works too. From a source you trust. */
+  rowHref?: (row: TRow) => string | undefined;
+  /** Lights a dot before the name of the row. Say the same in words in a cell: a color alone is not read. */
+  rowTone?: (row: TRow) => Tone | undefined;
+  /** Any CSS color for that dot, such as the color of a game. From a source you trust. Wins over `rowTone`. */
+  rowColor?: (row: TRow) => string | undefined;
   /** Splits the rows into pages. */
   pageSize?: number;
   /** Scrolls inside past this height, with the names of the columns in place. */
@@ -68,6 +88,7 @@ export interface DataTableProps<TRow> extends Omit<
   /**
    * Draws only the rows in sight, for tens of thousands of them. Every row gets the same height,
    * long text is cut, and each column keeps a floor (`width`, or a default) and scrolls sideways below it.
+   * The column that names the row takes the room left.
    * Browsers cap the height of one element, so past about 400,000 rows use pages too.
    */
   virtual?: boolean;

@@ -93,6 +93,78 @@ test("the cut picture is the one behind the window", async ({ page }) => {
   expect(await heldColors(page)).toMatchObject({ left: "blue", right: "blue" });
 });
 
+test("a picture that came ready is cut again", async ({ page }) => {
+  await page.goto(story("molecules-imagecropper--ready-to-adjust"));
+
+  await page.getByRole("button", { name: "Adjust" }).click();
+  await expect(page.getByRole("application")).toBeFocused();
+  await page.getByRole("button", { name: "Use it" }).click();
+
+  await expect(page.getByText(/^\d+ x \d+/)).toBeVisible();
+  const held = await heldColors(page);
+  expect(held.size[0]! / held.size[1]!).toBeCloseTo(16 / 9, 1);
+});
+
+test("a compact cropper keeps every action named and reachable", async ({
+  page,
+}) => {
+  await page.goto(story("molecules-imagecropper--compact-with-picture"));
+  await expect(page.getByRole("button", { name: "Adjust" })).toBeVisible();
+  await page.keyboard.press("Tab");
+
+  await expect(page.getByRole("button", { name: "Adjust" })).toBeFocused();
+  await expect(page.getByRole("tooltip")).toHaveText("Adjust");
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("button", { name: "Change" })).toBeFocused();
+});
+
+test("a row opens as a link from a press anywhere on it, or with Enter", async ({
+  page,
+}) => {
+  await page.goto(story("organisms-datatable--opens-links"));
+  const otto = page.getByRole("row", { name: /Otto 2/ });
+
+  await otto.getByRole("cell", { name: "Low tide" }).click();
+  await expect(page).toHaveURL(/#frog-1$/);
+
+  await page.getByRole("link", { name: "Bea 3" }).focus();
+  await page.keyboard.press("Enter");
+  await expect(page).toHaveURL(/#frog-2$/);
+});
+
+test("a virtual row opens too, with its box and Tab as before", async ({
+  page,
+}) => {
+  await page.goto(story("organisms-datatable--opens-virtual-rows"));
+  const box = page.getByRole("checkbox", { name: "Select Otto 2" });
+
+  await box.click();
+  await expect(box).toBeChecked();
+  await expect(page).not.toHaveURL(/#frog-1$/);
+  await page.keyboard.press("Tab");
+  await expect(page.getByRole("link", { name: "Otto 2" })).toBeFocused();
+
+  await page.getByRole("row", { name: /Bea 3/ }).getByText("Awake").click();
+  await expect(page).toHaveURL(/#frog-2$/);
+});
+
+test("a long name is cut and the other columns stay in place", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await page.goto(story("organisms-datatable--narrow-columns"));
+  const region = page.getByRole("region", { name: "Frogs of the pond" });
+
+  const fits = await region.evaluate(
+    (box) => box.scrollWidth <= box.clientWidth + 1,
+  );
+  expect(fits).toBe(true);
+  await expect(page.getByRole("rowheader").nth(1)).toHaveAttribute(
+    "title",
+    /who sings every night/,
+  );
+});
+
 test("a color is picked by hand, and the popup gives the focus back", async ({
   page,
 }) => {

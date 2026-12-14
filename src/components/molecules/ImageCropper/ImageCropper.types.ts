@@ -11,10 +11,14 @@ export interface ImageCropperProps
     > {
   /** Gets the cut picture, or `null` when it is taken out. Place and camera data do not go along. */
   onFileChange?: (file: File | null) => void;
-  /** Current picture, from a source you trust. */
+  /** Current picture, from a source you trust. `Adjust` cuts it again: `data:` and `blob:` always work, another site only with CORS. */
   src?: string;
-  /** Width divided by height, such as `16 / 9`. */
+  /** Width divided by height, such as `16 / 9`. The empty area takes this shape too. */
   aspect?: number;
+  /** `sm` fits an avatar or an icon: narrower, with icon buttons that show their name on hover and focus. A tall `aspect` gets those buttons too. */
+  size?: "sm" | "md";
+  /** One more thing to do with the picture, such as searching for one. Sits in the bar, and under the empty area. In a compact cropper, an `IconButton` in a `Tooltip` matches the rest of the bar. */
+  actions?: ReactNode;
   /** Only how the cut looks while choosing. The file is always a rectangle. */
   shape?: "square" | "circle";
   /** Widest the cut gets, in pixels. A small picture is never stretched. */
@@ -50,4 +54,6 @@ export interface ImageCropperLabels {
   wrongType?: string;
   tooLarge?: string;
   broken?: string;
+  /** When `src` cannot be read to cut it again. */
+  unreachable?: string;
 }

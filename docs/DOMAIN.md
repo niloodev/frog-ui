@@ -14,7 +14,7 @@ Para quem é e por quê: `docs/PRODUCT.md`.
 | Formulários | Field, Input, Textarea, Select, Checkbox, RadioGroup, Switch, Slider, SegmentedControl, NumberInput, PasswordInput, SearchField, PinInput, TagInput, Combobox, MultiSelect, Calendar, DatePicker, FileUpload, AvatarUpload, ImageCropper, ColorPicker, CopyField |
 | Camadas e retorno | Dialog, AlertDialog, Drawer, Popover, Tooltip, DropdownMenu, ContextMenu, Toaster (com a função `toast`), Banner, EmptyState |
 | Navegação e layout | Window, NavList, Tabs, Accordion, Breadcrumb, Pagination, Stepper, SectionHead, UserMenu, Grid, Container, AppShell, Sidebar, Topbar, CommandPalette |
-| Dados | Card, InfoRow, PosterCard, FeaturedCard, StatTile, List, DescriptionList, Timeline (com TimelineItem), TreeView, DataTable, Sparkline, BarChart, LineChart, DonutChart |
+| Dados | Card, InfoRow, Cover, PosterCard, FeaturedCard, StatTile, List, DescriptionList, Timeline (com TimelineItem), TreeView, DataTable, Sparkline, BarChart, LineChart, DonutChart |
 | Movimento | Reveal, CountUp, BootLog, ScrollMeter |
 | Assinatura retrô | GridBackground, Scanlines, Logo, Titlebar, BootScreen, Terminal, TerminalPrompt, CodeBlock, TypingText |
 

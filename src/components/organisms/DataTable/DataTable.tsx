@@ -36,6 +36,7 @@ const nameSelection = (name: string) => `Select ${name}`;
  *   { id: "grams", label: "Grams", value: (frog) => frog.grams, align: "end" },
  * ];
  * <DataTable caption="Frogs" columns={columns} rows={frogs} rowId={(frog) => frog.id} pageSize={20} selectable />
+ * <DataTable caption="Frogs" columns={columns} rows={frogs} rowId={(frog) => frog.id} onRowOpen={openFrog} />
  * ```
  */
 export function DataTable<TRow>({
@@ -53,6 +54,10 @@ export function DataTable<TRow>({
   defaultSelected,
   onSelectedChange,
   actions,
+  onRowOpen,
+  rowHref,
+  rowTone,
+  rowColor,
   pageSize,
   maxHeight,
   virtual = false,
@@ -89,6 +94,7 @@ export function DataTable<TRow>({
     selected,
     defaultSelected,
     onSelectedChange,
+    onRowOpen,
     pageSize,
   });
   const isEmpty = !loading && rows.length === 0;
@@ -108,7 +114,7 @@ export function DataTable<TRow>({
         (index === 0
           ? "clamp(8rem, 40cqi, 12rem)"
           : align === "end"
-            ? "6rem"
+            ? "7rem"
             : "9rem"),
     );
     const total = `calc(${[...widths, selectable ? "3rem" : "0px"].join(" + ")})`;
@@ -158,7 +164,10 @@ export function DataTable<TRow>({
             <colgroup>
               {selectable && <col style={{ width: "3rem" }} />}
               {floors.widths.map((width, index) => (
-                <col key={columns[index]!.id} style={{ width }} />
+                <col
+                  key={columns[index]!.id}
+                  style={index === 0 ? undefined : { width }}
+                />
               ))}
             </colgroup>
           )}
@@ -181,34 +190,47 @@ export function DataTable<TRow>({
                   />
                 </td>
               )}
-              {columns.map(({ id, label, sortable, align, width }, index) => {
-                const direction =
-                  table.sort?.id === id ? table.sort.direction : undefined;
-                return (
-                  <th
-                    key={id}
-                    scope="col"
-                    aria-sort={direction}
-                    data-align={align}
-                    data-lead={index === 0 || undefined}
-                    className="frog-table__head"
-                    style={{ width }}
-                  >
-                    {sortable ? (
-                      <button
-                        type="button"
-                        className="frog-table__sort"
-                        onClick={() => table.sortBy(id)}
-                      >
-                        <span className="frog-table__sort-label">{label}</span>
-                        {ARROWS[direction ?? "none"]}
-                      </button>
-                    ) : (
-                      label
-                    )}
-                  </th>
-                );
-              })}
+              {columns.map(
+                ({ id, label, sortable, align, width, overflow }, index) => {
+                  const direction =
+                    table.sort?.id === id ? table.sort.direction : undefined;
+                  return (
+                    <th
+                      key={id}
+                      scope="col"
+                      aria-sort={direction}
+                      data-align={align}
+                      data-lead={index === 0 || undefined}
+                      data-overflow={overflow}
+                      className="frog-table__head"
+                      style={
+                        overflow && !isVirtual
+                          ? {
+                              width:
+                                overflow === "truncate" ? "100%" : undefined,
+                              minWidth: width ?? "8rem",
+                            }
+                          : { width }
+                      }
+                    >
+                      {sortable ? (
+                        <button
+                          type="button"
+                          className="frog-table__sort"
+                          onClick={() => table.sortBy(id)}
+                        >
+                          <span className="frog-table__sort-label">
+                            {label}
+                          </span>
+                          {ARROWS[direction ?? "none"]}
+                        </button>
+                      ) : (
+                        label
+                      )}
+                    </th>
+                  );
+                },
+              )}
             </tr>
           </thead>
           <tbody {...focusProps}>
@@ -248,6 +270,12 @@ export function DataTable<TRow>({
                         isChosen={table.chosen.has(id)}
                         selectLabel={selectRow}
                         onChoose={table.choose}
+                        onOpen={table.open}
+                        href={rowHref?.(row)}
+                        isVirtual={isVirtual}
+                        marked={Boolean(rowTone || rowColor)}
+                        tone={rowTone?.(row)}
+                        color={rowColor?.(row)}
                       />
                     </Fragment>
                   );

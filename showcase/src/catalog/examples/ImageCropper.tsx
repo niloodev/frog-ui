@@ -1,4 +1,4 @@
-import { Button, ImageCropper, ImageIcon } from "@niloodev/frog-ui";
+import { Button, ImageCropper, ImageIcon, SearchIcon } from "@niloodev/frog-ui";
 
 export function Example() {
   return (
@@ -13,6 +13,24 @@ export function Example() {
 
 export function Round() {
   return <ImageCropper label="Portrait" shape="circle" outputWidth={512} />;
+}
+
+export function CompactAvatar() {
+  return <ImageCropper label="Avatar" size="sm" shape="circle" />;
+}
+
+export function TallWithAction() {
+  return (
+    <ImageCropper
+      label="Cover"
+      aspect={2 / 3}
+      actions={
+        <Button size="sm" variant="ghost" icon={<SearchIcon />}>
+          Search covers
+        </Button>
+      }
+    />
+  );
 }
 
 export function Preview() {
