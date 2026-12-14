@@ -1,6 +1,6 @@
 # frog-ui
 
-Design system retrô de terminal para React, publicado no npm como `@niloodev/frog-ui`. Nasceu da estética do [Vee](https://github.com/niloodev/vee). Estado: antes da v0.1.0 (ver `docs/ROADMAP.md`).
+Design system retrô de terminal para React, publicado no npm como `@niloodev/frog-ui`. Nasceu da estética do [Vee](https://github.com/niloodev/vee). Estado: publicado, versão e próximas etapas em `docs/ROADMAP.md`.
 
 Stack: React 19 (peer), TypeScript strict, CSS puro com `@layer`, tsdown, Storybook, Vite. Zero dependência em runtime.
 
