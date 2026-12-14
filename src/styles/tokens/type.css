@@ -1,9 +1,14 @@
 :root {
   --frog-font-mono:
-    "JetBrains Mono Variable", "JetBrains Mono", ui-monospace, "SFMono-Regular",
-    Menlo, Consolas, monospace;
-  --frog-font-pixel: "VT323", var(--frog-font-mono);
-  --frog-font-label: "Silkscreen", var(--frog-font-mono);
+    "JetBrains Mono Variable", "JetBrains Mono", "Frog Mono Fallback",
+    "Frog Mono Fallback DejaVu", ui-monospace, "SFMono-Regular", Menlo,
+    Consolas, monospace;
+  --frog-font-pixel:
+    "VT323", "Frog Pixel Fallback", "Frog Pixel Fallback DejaVu",
+    var(--frog-font-mono);
+  --frog-font-label:
+    "Silkscreen", "Frog Label Fallback", "Frog Label Fallback DejaVu",
+    var(--frog-font-mono);
 
   --frog-text-xs: 0.75rem;
   --frog-text-sm: 0.8125rem;

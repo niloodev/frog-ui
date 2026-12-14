@@ -63,8 +63,9 @@ export function useTooltip({
       },
       onPointerLeave: () => later(false, LEAVE),
       onPointerDown: () => now(false),
+      /** The focus may land inside the trigger, such as the radio of a segment. */
       onFocus: (event: FocusEvent<HTMLElement>) => {
-        if (event.currentTarget.matches(":focus-visible")) now(true);
+        if ((event.target as Element).matches(":focus-visible")) now(true);
       },
       onBlur: () => now(false),
     },

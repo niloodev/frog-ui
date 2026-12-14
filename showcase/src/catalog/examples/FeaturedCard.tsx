@@ -20,3 +20,15 @@ export function WithAction() {
     />
   );
 }
+
+export function OpensAndOwnColor() {
+  return (
+    <FeaturedCard
+      title="Moth Racer"
+      kind="Game"
+      caption="Last played yesterday"
+      color="#ff8a4c"
+      href="#moth-racer"
+    />
+  );
+}

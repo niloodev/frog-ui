@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -62,6 +62,7 @@ describe("TagInput", () => {
     await userEvent.type(field, "One{Enter}");
     expect(field).toHaveValue("One");
     expect(screen.getByRole("alert")).toHaveTextContent("One is already there");
+    expect(field).toHaveAttribute("aria-invalid", "true");
 
     await userEvent.type(field, "s");
     expect(screen.queryByRole("alert")).toBeNull();
@@ -102,5 +103,57 @@ describe("TagInput", () => {
 
     expect(performance.now() - start).toBeLessThan(1500);
     expect(onValueChange.mock.lastCall![0]).toHaveLength(300);
+  });
+
+  it("adds a suggestion with one press, says it, and keeps what was typed", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <TagInput
+        label="Genres"
+        defaultValue={["Horror"]}
+        suggestions={["horror", "Action", "Puzzle"]}
+        onValueChange={onValueChange}
+      />,
+    );
+    const field = screen.getByRole("textbox", { name: "Genres" });
+    const offered = screen.getByRole("group", { name: "Suggestions" });
+    expect(
+      screen.getByText("Suggestions").compareDocumentPosition(field) &
+        Node.DOCUMENT_POSITION_PRECEDING,
+    ).toBeTruthy();
+
+    expect(
+      within(offered).queryByRole("button", { name: "Add horror" }),
+    ).toBeNull();
+    await userEvent.type(field, "Rog");
+    await userEvent.click(
+      within(offered).getByRole("button", { name: "Add Action" }),
+    );
+
+    expect(onValueChange).toHaveBeenCalledExactlyOnceWith(["Horror", "Action"]);
+    expect(screen.getByRole("status")).toHaveTextContent("Action added");
+    expect(field).toHaveValue("Rog");
+    expect(field).toHaveFocus();
+    expect(
+      within(offered).queryByRole("button", { name: "Add Action" }),
+    ).toBeNull();
+  });
+
+  it("offers each suggestion once, and none while it is full, read only or off", () => {
+    const props = {
+      label: "Genres",
+      suggestions: ["Action", "action", "Puzzle"],
+    };
+    const { rerender } = render(<TagInput {...props} />);
+    expect(screen.getAllByRole("button", { name: /^Add / })).toHaveLength(2);
+
+    for (const extra of [
+      { max: 1, defaultValue: ["x"] },
+      { readOnly: true },
+      { disabled: true },
+    ]) {
+      rerender(<TagInput key={JSON.stringify(extra)} {...props} {...extra} />);
+      expect(screen.queryByRole("group", { name: "Suggestions" })).toBeNull();
+    }
   });
 });

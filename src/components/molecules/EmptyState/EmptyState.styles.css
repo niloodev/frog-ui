@@ -46,3 +46,7 @@
   justify-content: center;
   margin-top: var(--frog-space-4);
 }
+
+.frog-empty__art[data-tone] {
+  color: var(--frog-tone-text);
+}

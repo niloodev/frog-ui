@@ -2,7 +2,7 @@
 
 import { useId } from "react";
 
-import { Field } from "@/components/atoms";
+import { Field, PlusIcon } from "@/components/atoms";
 import { FieldCount, fieldAria } from "@/components/atoms/Field";
 
 import { TagBox } from "./subcomponents";
@@ -25,6 +25,9 @@ export function TagInput({
   addedLabel = (tags) => `${tags.join(", ")} added`,
   removedLabel = (tag) => `${tag} removed`,
   removeLabel = (tag) => `Remove ${tag}`,
+  suggestions = [],
+  suggestionsLabel = "Suggestions",
+  suggestLabel = (tag) => `Add ${tag}`,
   id,
   name,
   className,
@@ -47,6 +50,12 @@ export function TagInput({
   });
 
   const note = box.full ? fullLabel : hint;
+  const taken = new Set(box.tags.map((tag) => tag.toLowerCase()));
+  const offered = [
+    ...new Map(suggestions.map((tag) => [tag.toLowerCase(), tag])).values(),
+  ].filter((tag) => !taken.has(tag.toLowerCase()));
+  const canSuggest =
+    offered.length > 0 && !box.full && !props.readOnly && !props.disabled;
   const problem =
     error ||
     (box.refusal &&
@@ -61,13 +70,44 @@ export function TagInput({
       hint={note}
       error={problem}
       aside={max && <FieldCount used={box.tags.length} max={max} />}
+      after={
+        canSuggest && (
+          <div className="frog-tag-box__suggestions">
+            <span
+              id={`${controlId}-suggestions`}
+              className="frog-tag-box__suggestions-label"
+            >
+              {suggestionsLabel}
+            </span>
+            <div role="group" aria-labelledby={`${controlId}-suggestions`}>
+              {offered.map((tag) => (
+                <button
+                  key={tag}
+                  type="button"
+                  className="frog-tag-box__suggestion"
+                  aria-label={suggestLabel(tag)}
+                  onMouseDown={(event) => event.preventDefault()}
+                  onClick={() => box.pick(tag)}
+                >
+                  <PlusIcon />
+                  {tag}
+                </button>
+              ))}
+            </div>
+          </div>
+        )
+      }
       className={className}
     >
       <TagBox
         ref={inputRef}
         id={controlId}
         {...props}
-        {...fieldAria(controlId, { hint: problem || note, error }, props)}
+        {...fieldAria(
+          controlId,
+          { hint: problem || note, error: problem },
+          props,
+        )}
         tags={box.tags.map((tag) => ({ value: tag, label: tag }))}
         called={box.refusal?.twin}
         onRemove={box.remove}

@@ -3,15 +3,16 @@
 import type { CSSProperties } from "react";
 
 import { CheckIcon, IconButton, PipetteIcon } from "@/components/atoms";
+import { Tooltip } from "@/components/molecules/Tooltip";
 
-import type { ColorPickerProps } from "../../ColorPicker.types";
+import type { ColorPickerProps, ColorSwatch } from "../../ColorPicker.types";
 import { readColor } from "../../ColorPicker.utils";
 import { useColorPanel } from "./ColorPanel.hook";
 
 interface ColorPanelProps {
   color: string;
   onChoose: (color: string) => void;
-  swatches: readonly string[];
+  swatches: readonly ColorSwatch[];
   disabled?: boolean;
   labels?: ColorPickerProps["panelLabels"];
   autoFocus?: boolean;
@@ -43,9 +44,13 @@ export function ColorPanel({
   );
   const saturation = Math.round(hsv.saturation * 100);
   const brightness = Math.round(hsv.brightness * 100);
-  const ready = swatches
-    .map(readColor)
-    .filter((swatch) => swatch !== undefined);
+  const ready = swatches.flatMap((swatch) => {
+    const value = readColor(typeof swatch === "string" ? swatch : swatch.value);
+    if (value === undefined) return [];
+    return [
+      { value, label: typeof swatch === "string" ? value : swatch.label },
+    ];
+  });
 
   return (
     <div
@@ -105,20 +110,29 @@ export function ColorPanel({
           aria-label={swatchesLabel}
           className="frog-color-panel__swatches"
         >
-          {ready.map((swatch) => (
-            <button
-              key={swatch}
-              type="button"
-              aria-label={swatch}
-              aria-pressed={swatch === color}
-              disabled={disabled}
-              className="frog-color-panel__swatch"
-              style={{ "--frog-color-swatch": swatch } as CSSProperties}
-              onClick={() => onChoose(swatch)}
-            >
-              {swatch === color && <CheckIcon />}
-            </button>
-          ))}
+          {ready.map(({ value, label }) => {
+            const swatch = (
+              <button
+                key={value}
+                type="button"
+                aria-label={label}
+                aria-pressed={value === color}
+                disabled={disabled}
+                className="frog-color-panel__swatch"
+                style={{ "--frog-color-swatch": value } as CSSProperties}
+                onClick={() => onChoose(value)}
+              >
+                {value === color && <CheckIcon />}
+              </button>
+            );
+            return label === value ? (
+              swatch
+            ) : (
+              <Tooltip key={value} content={label}>
+                {swatch}
+              </Tooltip>
+            );
+          })}
         </div>
       )}
     </div>

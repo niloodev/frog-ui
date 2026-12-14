@@ -1,4 +1,10 @@
-import { mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import {
+  mkdirSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  writeFileSync,
+} from "node:fs";
 import { dirname, join } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -15,7 +21,23 @@ const {
   pagePaths,
   render,
 } = await import(pathToFileURL(SERVER).href);
-const template = readFileSync(join(OUT, "index.html"), "utf8");
+/** The fonts seen first, asked for before the CSS finds them. */
+const preloads = readdirSync(join(OUT, "assets"))
+  .filter((file) =>
+    /^(jetbrains-mono-latin-wght-normal|vt323-latin-400-normal|silkscreen-latin-400-normal)-.*\.woff2$/.test(
+      file,
+    ),
+  )
+  .map(
+    (file) =>
+      `<link rel="preload" href="/assets/${file}" as="font" type="font/woff2" crossorigin />`,
+  );
+if (preloads.length !== 3)
+  throw new Error(`Expected 3 fonts to preload, found ${preloads.length}`);
+const template = readFileSync(join(OUT, "index.html"), "utf8").replace(
+  "<title>",
+  `${preloads.join("\n    ")}\n    <title>`,
+);
 const latest = RELEASES.find(({ version }) => version !== "Unreleased");
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 const [, authorName, authorUrl] = /^(.+?) \((.+)\)$/.exec(pkg.author) ?? [];

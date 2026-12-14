@@ -4,7 +4,7 @@ import type { Tone } from "@/tools";
 
 export interface PosterCardProps extends Omit<
   HTMLAttributes<HTMLElement>,
-  "title" | "onSelect" | "children"
+  "title" | "onSelect" | "children" | "color"
 > {
   title: string;
   /** Place of the title in the page outline. */
@@ -15,6 +15,8 @@ export interface PosterCardProps extends Omit<
   /** Drawing in place of the initials, such as an SVG. */
   art?: ReactNode;
   tone?: Tone;
+  /** Any CSS color for the border and the light, such as the color of a game. From a source you trust. Wins over `tone`. */
+  color?: string;
   /** Top corner, usually a Badge. */
   badge?: ReactNode;
   /** Opposite corner, usually an icon of the type. */

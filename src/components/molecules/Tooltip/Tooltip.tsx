@@ -2,6 +2,8 @@
 
 import { cx, mergeProps, Slot } from "@/tools";
 
+import { saysTheSame } from "./Tooltip.utils";
+
 import { useTooltip } from "./Tooltip.hook";
 import type { TooltipProps } from "./Tooltip.types";
 
@@ -28,7 +30,9 @@ export function Tooltip({
       <Slot
         element={children}
         ref={triggerRef}
-        aria-describedby={isEmpty ? undefined : tooltip.id}
+        aria-describedby={
+          isEmpty || saysTheSame(children, content) ? undefined : tooltip.id
+        }
         {...tooltip.triggerProps}
       />
       {!isEmpty && (

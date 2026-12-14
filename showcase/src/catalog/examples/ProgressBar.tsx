@@ -24,8 +24,12 @@ export function Bar() {
   );
 }
 
-export function UnknownTotal() {
+export function Loading() {
   return <ProgressBar label="Scanning folders" />;
+}
+
+export function StillAiring() {
+  return <ProgressBar label="Season 3" ongoing valueText="Episode 7" />;
 }
 
 export function Boss() {

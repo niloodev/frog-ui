@@ -329,3 +329,28 @@ test("the opening screen fills its stage, before and after coming in", async ({
   await expect.poll(() => wide(".frog-window")).toBeGreaterThan(0.8);
   await expect(stage.locator(".frog-window")).toBeFocused();
 });
+
+test("the terminal of the home keeps its height and scrolls", async ({
+  page,
+}) => {
+  await page.goto(SHOWCASE);
+  const shell = page.locator(".frog-terminal.show-shell");
+  const field = shell.getByRole("textbox", { name: "Pond shell command" });
+  await field.scrollIntoViewIfNeeded();
+  const before = (await shell.boundingBox())!.height;
+
+  for (let step = 0; step < 30; step += 1) {
+    await field.fill("help");
+    await field.press("Enter");
+  }
+
+  const after = (await shell.boundingBox())!.height;
+  expect(after).toBeLessThanOrEqual(22 * 16 + 1);
+  expect(after).toBeGreaterThanOrEqual(before - 1);
+  const screen = shell.locator(".frog-terminal__screen");
+  expect(
+    await screen.evaluate(
+      (element) => element.scrollHeight > element.clientHeight,
+    ),
+  ).toBe(true);
+});

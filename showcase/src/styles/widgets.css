@@ -83,7 +83,7 @@
 .show-player__screen[data-playing] > span::before {
   background: repeating-linear-gradient(
     to top,
-    var(--frog-accent) 0 4px,
+    var(--frog-accent-lit) 0 4px,
     transparent 4px var(--show-cell)
   );
 }
@@ -172,7 +172,7 @@
 }
 
 .show-blocks__save[aria-pressed="true"] {
-  border-color: var(--frog-accent);
+  border-color: var(--frog-accent-lit);
   background: var(--frog-accent-deep);
   box-shadow: var(--frog-well-shade);
 }

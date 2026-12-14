@@ -37,11 +37,6 @@
   outline-offset: 2px;
 }
 
-.frog-icon-button--outline,
-.frog-icon-button--solid {
-  margin-bottom: var(--frog-key-depth);
-}
-
 .frog-icon-button--outline {
   --frog-icon-button-edge: var(--frog-border-strong);
 

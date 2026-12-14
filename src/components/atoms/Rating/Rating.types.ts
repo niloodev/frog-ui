@@ -17,6 +17,8 @@ export interface RatingProps extends Omit<
   disabled?: boolean;
   /** Picking the chosen score again takes it back to zero, as when nothing was rated. */
   clearable?: boolean;
+  /** Shows the label above the stars, like the label of a field. */
+  showLabel?: boolean;
   /** Shows the number beside the stars. */
   showValue?: boolean;
   /** Field name, for forms. */

@@ -4,7 +4,7 @@ import type { Tone } from "@/tools";
 
 export interface FeaturedCardProps extends Omit<
   HTMLAttributes<HTMLElement>,
-  "title"
+  "title" | "onSelect" | "color"
 > {
   title: string;
   titleLevel?: 2 | 3 | 4 | 5 | 6;
@@ -18,7 +18,13 @@ export interface FeaturedCardProps extends Omit<
   /** Drawing in place of the initials, such as an SVG. */
   art?: ReactNode;
   tone?: Tone;
-  /** Button at the end of the first line. */
+  /** Any CSS color for the border and the light, such as the color of a game. From a source you trust. Wins over `tone`. */
+  color?: string;
+  /** Button at the end of the first line. Stays pressable when the whole card opens. */
   action?: ReactNode;
+  /** Makes the whole card a link. Wins over `onSelect`. Needs to come from a source you trust. */
+  href?: string;
+  /** Makes the whole card a button, when there is no page to go to. */
+  onSelect?: () => void;
   ref?: Ref<HTMLElement>;
 }

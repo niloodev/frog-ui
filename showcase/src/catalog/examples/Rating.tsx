@@ -21,3 +21,7 @@ export function Sizes() {
     </Stack>
   );
 }
+
+export function WithLabel() {
+  return <Rating label="Your rating" defaultValue={3} showLabel clearable />;
+}

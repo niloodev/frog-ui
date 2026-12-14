@@ -13,9 +13,9 @@ Camadas: paleta > semântico > destaque e tons > componente. Componente nunca us
 | Superfícies | `surface-sunken` (onde se digita), `surface-app`, `surface-card`, `surface-raised`, `surface-well` |
 | Texto | `text-strong`, `text-body`, `text-dim`. `text-faint` é **só decorativo** |
 | Bordas | `border`, `border-strong`; `border-control` (3:1) onde a borda é o que mostra o controle |
-| Destaque atual | `accent`, `accent-bright`, `-dim`, `-deep`, `-glow`, `-on` preenchem. Texto, ícone e foco usam `accent-text` (clareia cor própria escura) |
-| Tom do componente | classe `frog-tone-<tom>` define `tone`, `tone-on`, `tone-dim`, `tone-deep`, `tone-glow` e `tone-text` para texto |
-| Tipo | `font-mono` (JetBrains Mono: tudo que se lê), `font-pixel` (VT323: títulos e números grandes), `font-label` (Silkscreen: selos, rótulos curtos e chamadas). Escalas `text-*`, `label-*` e `pixel-*` |
+| Destaque atual | `accent`, `accent-bright`, `-dim`, `-deep`, `-glow`, `-on` preenchem. Texto, ícone e foco usam `accent-text` (clareia cor própria escura); o que acende (célula, interruptor ligado) usa `accent-lit` |
+| Tom do componente | classe `frog-tone-<tom>` define `tone`, `tone-on`, `tone-dim`, `tone-deep`, `tone-glow`, `tone-text` para texto e `tone-lit` para o que acende |
+| Tipo | `font-mono` (JetBrains Mono: tudo que se lê), `font-pixel` (VT323: títulos e números grandes), `font-label` (Silkscreen: selos, rótulos curtos e chamadas). Escalas `text-*`, `label-*` e `pixel-*`. Enquanto as fontes chegam, reservas do mesmo tamanho (`Frog * Fallback` em `fonts.css`), medidas por `node scripts/font-metrics.mjs` |
 | Séries | `series-1` a `series-5`, na ordem que melhor se separa para daltônicos |
 | Espaço | `space-1` a `space-9`, base de 4px. Altura de controle: `control-sm`, `-md`, `-lg` |
 | Forma | `radius-sm` 3px (controles), `-md` 5px (cartões), `-lg` 8px (janelas), `-full` (pontos e trilhos) |
@@ -29,7 +29,7 @@ Camadas: paleta > semântico > destaque e tons > componente. Componente nunca us
 
 | Material | Como se faz | Onde |
 |---|---|---|
-| Tecla | `key-light` em cima e uma base sólida de `key-depth` embaixo. Ao pressionar, desce 2px | Botões, Select, Kbd, botão deslizante |
+| Tecla | `key-light` em cima e uma base sólida de `key-depth` embaixo, só desenhada (sombra), fora do layout: todo controle alinha pela face. Ao pressionar, desce 2px | Botões, Select, Kbd, botão deslizante |
 | Poço | `surface-sunken` + `well-shade` | Campos, trilhos, SegmentedControl |
 | Painel | `panel-sheen` sobre `surface-card` + `panel-edge` | Card, Window, StatTile |
 | LED | Ponto com `led` | Badge, StatusDot, Tag |
@@ -48,7 +48,7 @@ Camadas: paleta > semântico > destaque e tons > componente. Componente nunca us
 | Entrada em cena | `Reveal`: `crt` para painéis, `glitch` para títulos, `rise` para a abertura. Uma vez, e nunca em tudo |
 | Pixel | VT323 tem um peso só e letras estreitas: corpo grande, entrelinha 1, nunca abaixo de `pixel-sm` em texto que se lê |
 | Silkscreen | Uma a três palavras, caixa alta, `tracking-caps`. Nunca em frase |
-| Lista que abre | `surface-raised`, `border-strong`, `radius-md`, base de `key-depth` e `shadow-lg`. O item com o foco usa `surface-well` e contorno `border-control`; o escolhido, `accent-deep` e o visto. Classe `frog-popup` para a entrada |
+| Lista que abre | `surface-raised`, `border-strong`, `radius-md`, base de `key-depth` e `shadow-lg`. O item com o foco (no menu) ou ativo (na lista de opções) usa `surface-well` e o anel `focus-ring` por dentro, como na `NavList`; no menu, o anel só aparece com o teclado e é vermelho no item de perigo; o escolhido, `accent-deep` e o visto. Classe `frog-popup` para a entrada |
 | Modal | `<dialog>` com a classe `frog-modal`: painel com o fio do fósforo na borda de onde nasce, título em pixel, rodapé em `surface-raised`. Fundo em `overlay` com scanlines |
 | Abertura | `BootScreen` no lugar do app, só na primeira visita: `Logo size="xl"` com fósforo, log curto e um botão. Pular e entrar no mesmo lugar, dica de tecla só onde a tecla funciona, e nada se mexe com movimento reduzido |
 | Moldura | `AppShell`: barra em cima, lateral ao lado ou na gaveta, página e rodapé. Lateral `panel` em app, `plain` em página de texto |

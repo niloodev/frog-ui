@@ -16,6 +16,10 @@
   --frog-rating-size: 0.875rem;
 }
 
+.frog-rating--sm .frog-rating__stars {
+  gap: 0.125rem;
+}
+
 .frog-rating--lg {
   --frog-rating-size: 1.75rem;
 }
@@ -80,7 +84,7 @@
 }
 
 .frog-rating__empty {
-  fill: var(--frog-border-strong);
+  fill: var(--frog-border-control);
 }
 
 .frog-rating__full {
@@ -114,4 +118,21 @@
     inset: -0.5rem 0;
     height: calc(100% + 1rem);
   }
+}
+
+.frog-rating--labelled {
+  flex-wrap: wrap;
+}
+
+.frog-rating__label {
+  float: inline-start;
+  width: 100%;
+  margin: 0 0 var(--frog-space-1);
+  padding: 0;
+  color: var(--frog-text-body);
+  font-family: var(--frog-font-label);
+  font-size: var(--frog-label-md);
+  line-height: 1.4;
+  letter-spacing: var(--frog-tracking-caps);
+  text-transform: uppercase;
 }

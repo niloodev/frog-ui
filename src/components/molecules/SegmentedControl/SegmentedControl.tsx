@@ -2,6 +2,7 @@
 
 import { useId, useImperativeHandle, useRef, useState } from "react";
 
+import { Tooltip } from "@/components/molecules/Tooltip";
 import { useControllableState, useFormReset } from "@/hooks";
 import { cx } from "@/tools";
 
@@ -55,27 +56,39 @@ export function SegmentedControl<TValue extends string = string>({
       )}
       {...props}
     >
-      {items.map((item) => (
-        <label key={`${item.value}-${resets}`} className="frog-segmented__item">
-          <input
-            type="radio"
-            className="frog-segmented__input"
-            name={name ?? autoName}
-            value={item.value}
-            checked={item.value === current}
-            disabled={item.disabled}
-            onChange={() => setCurrent(item.value)}
-          />
-          {item.icon && (
-            <span className="frog-segmented__icon" aria-hidden="true">
-              {item.icon}
+      {items.map((item) => {
+        const option = (
+          <label
+            key={`${item.value}-${resets}`}
+            className="frog-segmented__item"
+          >
+            <input
+              type="radio"
+              className="frog-segmented__input"
+              name={name ?? autoName}
+              value={item.value}
+              checked={item.value === current}
+              disabled={item.disabled}
+              onChange={() => setCurrent(item.value)}
+            />
+            {item.icon && (
+              <span className="frog-segmented__icon" aria-hidden="true">
+                {item.icon}
+              </span>
+            )}
+            <span className={item.iconOnly ? "frog-sr-only" : undefined}>
+              {item.label}
             </span>
-          )}
-          <span className={item.iconOnly ? "frog-sr-only" : undefined}>
-            {item.label}
-          </span>
-        </label>
-      ))}
+          </label>
+        );
+        return item.iconOnly ? (
+          <Tooltip key={`${item.value}-${resets}`} content={item.label}>
+            {option}
+          </Tooltip>
+        ) : (
+          option
+        );
+      })}
     </fieldset>
   );
 }

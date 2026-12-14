@@ -18,6 +18,7 @@ export function Rating({
   readOnly = false,
   clearable = false,
   disabled = false,
+  showLabel = false,
   showValue = false,
   name,
   size = "md",
@@ -40,6 +41,7 @@ export function Rating({
     "frog-rating",
     `frog-rating--${size}`,
     `frog-rating--${shape}`,
+    showLabel && "frog-rating--labelled",
     className,
   );
   const score = showValue && (
@@ -51,6 +53,11 @@ export function Rating({
   if (readOnly) {
     return (
       <span ref={elementRef} className={classes} {...props}>
+        {showLabel && (
+          <span className="frog-rating__label" aria-hidden="true">
+            {label}
+          </span>
+        )}
         <span
           role="img"
           aria-label={`${label}: ${
@@ -75,7 +82,9 @@ export function Rating({
       disabled={disabled}
       {...props}
     >
-      <legend className="frog-sr-only">{label}</legend>
+      <legend className={showLabel ? "frog-rating__label" : "frog-sr-only"}>
+        {label}
+      </legend>
       <span key={rating.resets} className="frog-rating__stars">
         {rating.stars.map((star) => (
           <label key={star.score} className="frog-rating__option">

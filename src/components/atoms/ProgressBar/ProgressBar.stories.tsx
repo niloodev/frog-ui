@@ -40,3 +40,11 @@ export const IndeterminateBar: Story = {
     variant: "bar",
   },
 };
+
+export const Ongoing: Story = {
+  args: {
+    label: "Season 3, still airing",
+    ongoing: true,
+    valueText: "Episode 7",
+  },
+};

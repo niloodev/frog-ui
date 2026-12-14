@@ -27,6 +27,7 @@
 :root,
 [data-accent] {
   --frog-accent-text: var(--frog-accent);
+  --frog-accent-lit: var(--frog-accent);
   --frog-accent-bright: color-mix(in srgb, var(--frog-accent) 78%, #ffffff);
   --frog-accent-text-bright: color-mix(
     in srgb,
@@ -47,9 +48,10 @@
 
 [data-accent="custom"] {
   --frog-accent-text: oklch(from var(--frog-accent) max(l, 0.74) c h);
+  --frog-accent-lit: oklch(from var(--frog-accent) max(l, 0.62) c h);
   --frog-accent-floor: 0.74;
   --frog-accent-on: color(
-    from var(--frog-accent) xyz-d65 clamp(0.004, (0.18 - y) * 1000, 0.95)
-      clamp(0.004, (0.18 - y) * 1000, 1) clamp(0.004, (0.18 - y) * 1000, 1.089)
+    from var(--frog-accent) xyz-d65 clamp(0, (0.18 - y) * 1000, 0.95)
+      clamp(0, (0.18 - y) * 1000, 1) clamp(0, (0.18 - y) * 1000, 1.089)
   );
 }

@@ -41,3 +41,14 @@ export const WithError: Story = {
   args: { error: "Pick one the heron cannot see" },
 };
 export const Disabled: Story = { args: { disabled: true, inline: true } };
+
+export const NamedSwatches: Story = {
+  args: {
+    inline: true,
+    swatches: [
+      { value: "#4dea8a", label: "Phosphor green" },
+      { value: "#a06bff", label: "Purple" },
+      { value: "#ff8a4c", label: "Orange" },
+    ],
+  },
+};

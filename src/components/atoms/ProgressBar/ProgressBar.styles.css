@@ -67,8 +67,8 @@
 .frog-progress__track--segments .frog-progress__fill {
   background: linear-gradient(
       180deg,
-      color-mix(in srgb, var(--frog-tone) 72%, var(--frog-text-strong)),
-      var(--frog-tone) 45%
+      color-mix(in srgb, var(--frog-tone-lit) 72%, var(--frog-text-strong)),
+      var(--frog-tone-lit) 45%
     )
     0 0 / var(--frog-progress) 100% no-repeat;
   mask: var(--frog-cells);
@@ -87,8 +87,8 @@
   border-radius: inherit;
   background: linear-gradient(
     90deg,
-    color-mix(in srgb, var(--frog-tone) 55%, var(--frog-black)),
-    var(--frog-tone)
+    color-mix(in srgb, var(--frog-tone-lit) 55%, var(--frog-black)),
+    var(--frog-tone-lit)
   );
   transition: width var(--frog-dur-slow) var(--frog-ease-out);
 }
@@ -105,9 +105,17 @@
   .frog-progress__fill::before {
   position: absolute;
   inset: 0 78% 0 0;
-  background: var(--frog-tone);
+  background: var(--frog-tone-lit);
   transform: translateX(124%);
   content: "";
+}
+
+.frog-progress__track[data-ongoing] .frog-progress__light {
+  mask-image: linear-gradient(
+    to right,
+    var(--frog-black) 40%,
+    color-mix(in srgb, var(--frog-black) 30%, transparent)
+  );
 }
 
 @media (prefers-reduced-motion: no-preference) {

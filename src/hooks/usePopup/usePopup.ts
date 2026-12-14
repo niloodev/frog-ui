@@ -3,7 +3,7 @@
 import { useEffect, useLayoutEffect, useRef } from "react";
 import type { RefObject } from "react";
 
-const GAP = 6;
+const GAP = 8;
 const EDGE = 8;
 const ENOUGH = 200;
 

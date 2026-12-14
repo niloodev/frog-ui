@@ -34,7 +34,7 @@ for (const id of ["combobox--default", "multiselect--chosen"]) {
         width: Math.round(one!.width - two!.width),
       };
     });
-    expect(gap).toEqual({ below: 6, width: 0 });
+    expect(gap).toEqual({ below: 8, width: 0 });
 
     await page.mouse.click(5, 400);
     await expect(list).toBeHidden();

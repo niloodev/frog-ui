@@ -1,4 +1,9 @@
-import { Button, EmptyState, FrogMark } from "@niloodev/frog-ui";
+import {
+  Button,
+  EmptyState,
+  FrogMark,
+  TriangleAlertIcon,
+} from "@niloodev/frog-ui";
 
 export function Example() {
   return (
@@ -8,6 +13,19 @@ export function Example() {
       action={<Button>Start a game</Button>}
     >
       They show up here after the first hour of play.
+    </EmptyState>
+  );
+}
+
+export function AsAnError() {
+  return (
+    <EmptyState
+      tone="danger"
+      art={<TriangleAlertIcon />}
+      title="The library did not load"
+      action={<Button variant="secondary">Try again</Button>}
+    >
+      The file may be open in another window.
     </EmptyState>
   );
 }

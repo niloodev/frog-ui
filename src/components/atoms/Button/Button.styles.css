@@ -10,7 +10,7 @@
   justify-content: center;
   gap: var(--frog-space-2);
   min-height: var(--frog-control-md);
-  margin: 0 0 var(--frog-key-depth);
+  margin: 0;
   padding: 0 var(--frog-space-4);
   border: 1px solid var(--frog-button-edge);
   border-radius: var(--frog-radius-sm);

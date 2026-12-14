@@ -1,5 +1,5 @@
 import { Heading } from "@/components/atoms";
-import { cx } from "@/tools";
+import { cx, toneClass } from "@/tools";
 
 import type { EmptyStateProps } from "./EmptyState.types";
 
@@ -10,6 +10,7 @@ export function EmptyState({
   art,
   action,
   outlined = false,
+  tone,
   className,
   children,
   ...props
@@ -24,7 +25,11 @@ export function EmptyState({
       {...props}
     >
       {art && (
-        <div className="frog-empty__art" aria-hidden="true">
+        <div
+          className={cx("frog-empty__art", tone && toneClass(tone))}
+          data-tone={tone}
+          aria-hidden="true"
+        >
           {art}
         </div>
       )}

@@ -33,3 +33,16 @@ it("takes a drawing in place of the initials", () => {
   expect(screen.getByTestId("art")).toBeInTheDocument();
   expect(screen.queryByText("LT")).toBeNull();
 });
+
+describe("PosterCard, opened and colored", () => {
+  it("takes any color for its border, and keeps its own style", () => {
+    const { container } = render(
+      <PosterCard title="Kelp" color="#a06bff" style={{ width: 200 }} />,
+    );
+    const card = container.querySelector<HTMLElement>(".frog-poster")!;
+
+    expect(card).toHaveAttribute("data-colored");
+    expect(card.style.getPropertyValue("--frog-tone")).toBe("#a06bff");
+    expect(card.style.width).toBe("200px");
+  });
+});

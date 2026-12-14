@@ -20,3 +20,13 @@ export function UpToThree() {
     />
   );
 }
+
+export function WithSuggestions() {
+  return (
+    <TagInput
+      label="Genres"
+      defaultValue={["Horror"]}
+      suggestions={["Action", "Puzzle", "Platformer"]}
+    />
+  );
+}

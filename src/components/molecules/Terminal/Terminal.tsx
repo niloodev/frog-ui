@@ -13,7 +13,9 @@ export function Terminal({
   prompt = "$",
   onCommand,
   label = "Terminal",
+  maxHeight,
   className,
+  style,
   ...props
 }: TerminalProps) {
   const { screenRef, inputRef, focusInput } = useTerminal({ lines });
@@ -21,6 +23,7 @@ export function Terminal({
   return (
     <div
       className={cx("frog-terminal", className)}
+      style={maxHeight ? { maxHeight, ...style } : style}
       {...props}
       onClick={(event) => {
         props.onClick?.(event);

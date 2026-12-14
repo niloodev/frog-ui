@@ -1,4 +1,4 @@
-import { cx, initialsOf, toneClass } from "@/tools";
+import { cx, initialsOf, toneClass, toneStyle } from "@/tools";
 
 import type { FeaturedCardProps } from "./FeaturedCard.types";
 
@@ -12,8 +12,12 @@ export function FeaturedCard({
   src,
   art,
   tone = "accent",
+  color,
   action,
+  href,
+  onSelect,
   className,
+  style,
   children,
   ...props
 }: FeaturedCardProps) {
@@ -21,16 +25,26 @@ export function FeaturedCard({
 
   return (
     <article
-      className={cx("frog-featured", toneClass(tone), className)}
+      className={cx(
+        "frog-featured",
+        toneClass(tone),
+        Boolean(href || onSelect) && "frog-featured--interactive",
+        className,
+      )}
+      data-colored={color ? true : undefined}
+      style={toneStyle(color, style)}
       {...props}
     >
-      <span
-        className={art ? "frog-featured__art" : "frog-featured__initials"}
-        aria-hidden="true"
-      >
-        {art ?? initialsOf(title)}
-      </span>
+      {(art || (!src && !action)) && (
+        <span
+          className={art ? "frog-featured__art" : "frog-featured__initials"}
+          aria-hidden="true"
+        >
+          {art ?? initialsOf(title)}
+        </span>
+      )}
       {src && <img src={src} alt="" className="frog-featured__image" />}
+      {src && <span className="frog-featured__veil" aria-hidden="true" />}
       <div className="frog-featured__head">
         {icon && (
           <span className="frog-featured__icon" aria-hidden="true">
@@ -42,7 +56,23 @@ export function FeaturedCard({
         {action && <div className="frog-featured__action">{action}</div>}
       </div>
       <div className="frog-featured__body">
-        <Title className="frog-featured__title">{title}</Title>
+        <Title className="frog-featured__title">
+          {href ? (
+            <a href={href} className="frog-featured__target">
+              {title}
+            </a>
+          ) : onSelect ? (
+            <button
+              type="button"
+              className="frog-featured__target"
+              onClick={onSelect}
+            >
+              {title}
+            </button>
+          ) : (
+            title
+          )}
+        </Title>
         {children}
       </div>
     </article>

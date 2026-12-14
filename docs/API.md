@@ -22,7 +22,8 @@ Peças que dividem estilo pedem mais de um arquivo:
 | `DatePicker` | `css/calendar.css` |
 | `MultiSelect` | `css/combobox.css` e `css/tag-input.css` |
 | `ImageCropper` | `css/field.css`, `css/file-upload.css`, `css/slider.css` e `css/button.css` |
-| `ColorPicker` | `css/field.css`, `css/input.css` e `css/icon-button.css` |
+| `ColorPicker` | `css/field.css`, `css/input.css`, `css/icon-button.css` e, com cores nomeadas, `css/tooltip.css` |
+| `SegmentedControl` com itens `iconOnly` | `css/tooltip.css` |
 | `LineChart` | `css/button.css` |
 | `BarChart`, `DonutChart` | `css/line-chart.css` e `css/button.css` |
 | `DataTable` | `css/checkbox.css`, `css/pagination.css`, `css/skeleton.css` e `css/button.css` |
@@ -135,7 +136,7 @@ O pacote não limpa o que recebe.
 
 | Onde | Risco | Faça |
 |---|---|---|
-| `--frog-accent`, `--frog-tone`, `width` e `height` do `Skeleton`, `min` do `Grid`, `width` das colunas e `maxHeight` da `DataTable`, `height` dos gráficos, qualquer `style` | No servidor, o React escreve o texto como veio: `red;position:fixed;...` vira CSS na página de todos | Aceite só o formato esperado, como `/^#[0-9a-f]{6}$/i` |
+| `--frog-accent`, `--frog-tone`, `width` e `height` do `Skeleton`, `min` do `Grid`, `width` das colunas e `maxHeight` da `DataTable`, `maxHeight` do `Terminal`, `color` do `PosterCard` e do `FeaturedCard`, `height` dos gráficos, qualquer `style` | No servidor, o React escreve o texto como veio: `red;position:fixed;...` vira CSS na página de todos | Aceite só o formato esperado, como `/^#[0-9a-f]{6}$/i` |
 | `src` e `href` | A imagem avisa o servidor do dono; o link leva para onde ele quiser | Aceite só endereços seus ou `https:` de origens conhecidas |
 
 ## O que quebra quem usa

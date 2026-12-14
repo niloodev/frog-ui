@@ -1,6 +1,4 @@
-import type { CSSProperties } from "react";
-
-import { toneClass } from "@/tools";
+import { toneClass, toneStyle } from "@/tools";
 
 import type { ChartSeries } from "./LineChart.types";
 
@@ -11,9 +9,7 @@ export function seriesColor({ tone }: ChartSeries, index: number, of: number) {
   if (tone || of === 1) return { className: toneClass(tone ?? "accent") };
   return {
     className: "frog-tone-series",
-    style: {
-      "--frog-tone": `var(--frog-series-${(index % COLORS) + 1})`,
-    } as CSSProperties,
+    style: toneStyle(`var(--frog-series-${(index % COLORS) + 1})`),
   };
 }
 

@@ -136,7 +136,9 @@ function readExamples(name: string): CatalogExample[] {
   return [...source.matchAll(/export function (\w+)\(\) \{\n([^]*?)\n\}/g)]
     .filter(([, title]) => title !== "Preview" && title !== "Sample")
     .map(([, title, body]) => ({
-      title: title!.replaceAll(/(?<=[a-z])(?=[A-Z])/g, " ").toLowerCase(),
+      title: title!
+        .replaceAll(/(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/g, " ")
+        .toLowerCase(),
       Component: modules[path]![title!]!,
       code: readCode(body!),
     }));

@@ -30,7 +30,7 @@
 }
 
 .frog-menu__item:focus-visible {
-  box-shadow: inset 0 0 0 1px var(--frog-border-control);
+  outline: var(--frog-focus-ring);
 }
 
 .frog-menu__item--danger {
@@ -42,7 +42,7 @@
 }
 
 .frog-menu__item--danger:focus-visible {
-  box-shadow: inset 0 0 0 1px var(--frog-danger);
+  outline-color: var(--frog-danger);
 }
 
 .frog-menu__item[aria-disabled] {

@@ -10,6 +10,10 @@
   font-family: var(--frog-font-mono);
 }
 
+.frog-poster[data-colored] {
+  border-color: color-mix(in srgb, var(--frog-tone) 60%, transparent);
+}
+
 .frog-poster--interactive {
   transition-property: transform, border-color, box-shadow;
   transition-duration: var(--frog-dur-med);
@@ -17,7 +21,7 @@
 }
 
 .frog-poster--interactive:hover {
-  border-color: var(--frog-tone-dim);
+  border-color: var(--frog-tone);
   box-shadow:
     var(--frog-shadow-md),
     0 0 26px color-mix(in srgb, var(--frog-tone) 16%, transparent);

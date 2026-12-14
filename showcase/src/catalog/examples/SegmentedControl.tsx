@@ -1,4 +1,4 @@
-import { SegmentedControl } from "@niloodev/frog-ui";
+import { ChartIcon, SegmentedControl, TableIcon } from "@niloodev/frog-ui";
 
 export function Example() {
   return (
@@ -36,6 +36,18 @@ export function Chips() {
         { value: "about", label: "About" },
         { value: "work", label: "Work" },
         { value: "play", label: "Play" },
+      ]}
+    />
+  );
+}
+
+export function OnlyIcons() {
+  return (
+    <SegmentedControl
+      label="Show as"
+      items={[
+        { value: "table", label: "Table", icon: <TableIcon />, iconOnly: true },
+        { value: "chart", label: "Chart", icon: <ChartIcon />, iconOnly: true },
       ]}
     />
   );

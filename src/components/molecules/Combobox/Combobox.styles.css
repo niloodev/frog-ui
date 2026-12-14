@@ -35,10 +35,9 @@
 }
 
 .frog-options__item[data-active] {
-  outline: 2px solid transparent;
+  outline: var(--frog-focus-ring);
   outline-offset: -2px;
   background: var(--frog-surface-well);
-  box-shadow: inset 0 0 0 1px var(--frog-border-control);
 }
 
 .frog-options__item[aria-selected="true"] {

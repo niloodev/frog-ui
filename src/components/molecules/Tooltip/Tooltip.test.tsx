@@ -1,7 +1,7 @@
 import { act, fireEvent, render, screen } from "@testing-library/react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
-import { Button } from "@/components/atoms";
+import { Button, IconButton } from "@/components/atoms";
 
 import { Tooltip } from "./Tooltip";
 
@@ -110,4 +110,48 @@ describe("Tooltip", () => {
       expect(screen.getByText("Saves")).toHaveAttribute("data-side", side);
     },
   );
+
+  it("does not describe a control with its own name again", () => {
+    render(
+      <>
+        <Tooltip content="Delete">
+          <button aria-label="delete">x</button>
+        </Tooltip>
+        <Tooltip content="Settings">
+          <IconButton label="Settings" icon={<span />} />
+        </Tooltip>
+        <Tooltip content="Saved two minutes ago">
+          <button>Save</button>
+        </Tooltip>
+        <Tooltip content="Export">
+          <button>
+            <svg />
+            Export
+          </button>
+        </Tooltip>
+        <Tooltip content="Delete">
+          <button aria-label="Delete" aria-labelledby="named">
+            x
+          </button>
+        </Tooltip>
+        <span id="named">Delete the tape</span>
+      </>,
+    );
+
+    expect(screen.getByRole("button", { name: "delete" })).not.toHaveAttribute(
+      "aria-describedby",
+    );
+    expect(
+      screen.getByRole("button", { name: "Settings" }),
+    ).not.toHaveAttribute("aria-describedby");
+    expect(
+      screen.getByRole("button", { name: "Save" }),
+    ).toHaveAccessibleDescription("Saved two minutes ago");
+    expect(screen.getByRole("button", { name: "Export" })).not.toHaveAttribute(
+      "aria-describedby",
+    );
+    expect(
+      screen.getByRole("button", { name: "Delete the tape" }),
+    ).toHaveAccessibleDescription("Delete");
+  });
 });

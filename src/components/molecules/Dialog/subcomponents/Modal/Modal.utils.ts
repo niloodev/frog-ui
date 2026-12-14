@@ -1,3 +1,5 @@
+import { FOCUSABLE } from "@/tools";
+
 let locks = 0;
 let before = { overflow: "", paddingRight: "" };
 
@@ -30,13 +32,38 @@ export const wayOut = (dialog: HTMLDialogElement) =>
     })
     .map((animation) => animation.finished);
 
-/** What was asked for, or the choice already made when the browser stops at another one of its group. */
+/**
+ * What was asked for; else the choice already made when the browser stops at another one of its group;
+ * else the first control, when the browser stopped at the scrolling body.
+ */
 export function firstFocus(dialog: HTMLElement) {
   const asked = dialog.querySelector<HTMLElement>("[data-autofocus]");
+  if (asked) return asked;
   const current = document.activeElement;
-  if (asked || !(current instanceof HTMLInputElement)) return asked;
-  if (current.type !== "radio" || current.checked) return null;
-  return dialog.querySelector<HTMLElement>(
-    `input[type="radio"][name="${CSS.escape(current.name)}"]:checked`,
+  if (current instanceof HTMLInputElement) {
+    if (current.type !== "radio" || current.checked) return null;
+    return dialog.querySelector<HTMLElement>(
+      `input[type="radio"][name="${CSS.escape(current.name)}"]:checked`,
+    );
+  }
+  if (!current?.classList.contains("frog-modal__body")) return null;
+  const reachable = [...dialog.querySelectorAll<HTMLElement>(FOCUSABLE)].filter(
+    (control) =>
+      control !== current &&
+      control.tabIndex >= 0 &&
+      !(control instanceof HTMLInputElement && control.type === "hidden") &&
+      (control.checkVisibility?.() ?? true),
   );
+  const first = reachable[0];
+  if (
+    first instanceof HTMLInputElement &&
+    first.type === "radio" &&
+    !first.checked
+  )
+    return (
+      dialog.querySelector<HTMLElement>(
+        `input[type="radio"][name="${CSS.escape(first.name)}"]:checked`,
+      ) ?? first
+    );
+  return first ?? null;
 }

@@ -43,3 +43,14 @@ function Echo() {
 }
 
 export const Interactive: Story = { render: () => <Echo /> };
+export const WithMaxHeight: Story = {
+  args: {
+    maxHeight: "12rem",
+    lines: Array.from({ length: 40 }, (_, index) => ({
+      id: index,
+      kind: index % 5 === 0 ? ("command" as const) : ("dim" as const),
+      content: `line ${index + 1}: reading the pond`,
+    })),
+    onCommand: () => undefined,
+  },
+};

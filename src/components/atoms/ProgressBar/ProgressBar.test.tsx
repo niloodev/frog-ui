@@ -46,4 +46,15 @@ describe("ProgressBar", () => {
   ])("%d%% lights %d of 20 cells", (percent, expected) => {
     expect(litSegments(percent, 20)).toBe(expected);
   });
+
+  it("says it is still going when the total is not known, and stays still", () => {
+    render(<ProgressBar label="Season 3" ongoing value={7} />);
+    const bar = screen.getByRole("progressbar", { name: "Season 3" });
+
+    expect(bar).not.toHaveAttribute("aria-valuenow");
+    expect(bar).toHaveAttribute("aria-valuetext", "In progress");
+    expect(screen.getByText("In progress")).toBeVisible();
+    expect(bar).toHaveAttribute("data-ongoing");
+    expect(bar).not.toHaveAttribute("data-indeterminate");
+  });
 });

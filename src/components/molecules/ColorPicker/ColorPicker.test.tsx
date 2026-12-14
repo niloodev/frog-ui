@@ -1,4 +1,4 @@
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -161,4 +161,28 @@ describe("colors", () => {
   ])("reads %j as %j", (text, expected) =>
     expect(readColor(text)).toBe(expected),
   );
+
+  it("reads a ready color by its name when it has one", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <ColorPicker
+        label="Game color"
+        inline
+        swatches={[{ value: "#A06BFF", label: "Purple" }, "#4dea8a"]}
+        onValueChange={onValueChange}
+      />,
+    );
+    const ready = screen.getByRole("group", { name: "Ready colors" });
+
+    await userEvent.click(
+      within(ready).getByRole("button", { name: "Purple" }),
+    );
+    expect(onValueChange).toHaveBeenLastCalledWith("#a06bff");
+    expect(
+      within(ready).getByRole("button", { name: "Purple" }),
+    ).toHaveAttribute("aria-pressed", "true");
+    expect(
+      within(ready).getByRole("button", { name: "#4dea8a" }),
+    ).toBeInTheDocument();
+  });
 });

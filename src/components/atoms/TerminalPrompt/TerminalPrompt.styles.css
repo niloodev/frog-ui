@@ -33,7 +33,11 @@
 }
 
 .frog-terminal-prompt__input:placeholder-shown:not(:focus) {
-  --frog-prompt-hollow: var(--frog-accent-dim);
+  --frog-prompt-hollow: color-mix(
+    in srgb,
+    var(--frog-accent-text) 60%,
+    transparent
+  );
 
   background:
     linear-gradient(

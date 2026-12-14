@@ -5,6 +5,7 @@ import { describe, expect, it, vi } from "vitest";
 import { Button } from "@/components/atoms";
 
 import { Dialog } from "./Dialog";
+import { firstFocus } from "./subcomponents/Modal/Modal.utils";
 
 describe("Dialog", () => {
   it("opens from its trigger, keeps its handler and closes from the footer", async () => {
@@ -168,5 +169,45 @@ describe("Dialog", () => {
     await userEvent.click(screen.getByRole("button", { name: "Delete" }));
 
     expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("gives the focus back to what opened it, also when it leaves the page open", () => {
+    function Page({ isShown }: { isShown: boolean }) {
+      return (
+        <>
+          <button>Edit</button>
+          {isShown && (
+            <Dialog title="Edit the tape" defaultOpen>
+              <input aria-label="Title" />
+            </Dialog>
+          )}
+        </>
+      );
+    }
+    const { rerender } = render(<Page isShown={false} />);
+    const edit = screen.getByRole("button", { name: "Edit" });
+    edit.focus();
+
+    rerender(<Page isShown />);
+    screen.getByRole("textbox", { name: "Title" }).focus();
+    rerender(<Page isShown={false} />);
+
+    expect(edit).toHaveFocus();
+  });
+
+  it("starts at the first control, not at the body that scrolls", () => {
+    const dialog = document.createElement("div");
+    dialog.innerHTML =
+      '<div class="frog-modal__body" tabindex="0"><input aria-label="Name"></div><button>Close</button>';
+    document.body.append(dialog);
+    dialog.querySelector<HTMLElement>(".frog-modal__body")!.focus();
+
+    expect(firstFocus(dialog)).toBe(dialog.querySelector("input"));
+
+    dialog.innerHTML =
+      '<div class="frog-modal__body" tabindex="0"><button tabindex="-1">Tab one</button><input type="hidden"><input type="radio" name="theme" value="light"><input type="radio" name="theme" value="dark" checked></div>';
+    dialog.querySelector<HTMLElement>(".frog-modal__body")!.focus();
+    expect(firstFocus(dialog)).toBe(dialog.querySelector('[value="dark"]'));
+    dialog.remove();
   });
 });

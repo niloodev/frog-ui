@@ -71,7 +71,7 @@
 }
 
 .frog-switch__track:has(:checked) {
-  border-color: var(--frog-accent);
+  border-color: var(--frog-accent-lit);
   background: var(--frog-accent-deep);
   box-shadow:
     var(--frog-well-shade),
@@ -79,8 +79,8 @@
 }
 
 .frog-switch__input:checked + .frog-switch__knob {
-  border-color: var(--frog-accent-bright);
-  background: var(--frog-accent);
+  border-color: var(--frog-accent-text-bright);
+  background: var(--frog-accent-lit);
   transform: translateX(1.25rem);
 }
 

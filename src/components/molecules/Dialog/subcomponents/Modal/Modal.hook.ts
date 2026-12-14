@@ -37,6 +37,7 @@ export function useModal({
   const dialogRef = useRef<HTMLDialogElement>(null);
   useImperativeHandle(ref, () => dialogRef.current!);
   const pressedOutside = useRef(false);
+  const opener = useRef<HTMLElement | null>(null);
   const latest = useRef(finalFocus);
   useEffect(() => {
     latest.current = finalFocus;
@@ -52,8 +53,19 @@ export function useModal({
   const [scrolls, setScrolls] = useState(false);
 
   const [attempts, setAttempts] = useState(0);
+  /** Where the focus goes back: what was asked for, else what opened the modal, if it is still there. */
   const giveFocus = () => {
-    if (document.activeElement === document.body) latest.current?.()?.focus();
+    const active = document.activeElement;
+    const isLost =
+      !active ||
+      active === document.body ||
+      !active.isConnected ||
+      Boolean(dialogRef.current?.contains(active));
+    if (!isLost) return;
+    const back =
+      latest.current?.() ??
+      (opener.current?.isConnected ? opener.current : undefined);
+    back?.focus();
   };
 
   useLayoutEffect(() => {
@@ -70,7 +82,14 @@ export function useModal({
     if (!dialog) return;
     if (open) {
       const body = dialog.querySelector(".frog-modal__body");
-      if (!dialog.open) dialog.showModal();
+      if (!dialog.open) {
+        const active = document.activeElement;
+        opener.current =
+          active instanceof HTMLElement && !dialog.contains(active)
+            ? active
+            : null;
+        dialog.showModal();
+      }
       setScrolls(Boolean(body && body.scrollHeight > body.clientHeight));
       firstFocus(dialog)?.focus();
       const unlock = lockScroll();

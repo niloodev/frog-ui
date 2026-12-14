@@ -244,7 +244,7 @@
 @media (40rem <= width < 60rem) {
   .show-app__tools {
     grid-template:
-      "search search search add" auto
+      "search search add add" auto
       "shelf order view extras" auto / 1fr 1fr auto auto;
   }
 
@@ -368,6 +368,10 @@
     display: grid;
     grid-template-columns: repeat(2, 1fr);
     width: 100%;
+  }
+
+  .show-screens__apps > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
   }
 }
 

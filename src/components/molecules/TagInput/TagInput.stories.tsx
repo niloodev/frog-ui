@@ -36,3 +36,10 @@ export const WithError: Story = { args: { error: "Add one tag at least" } };
 export const Disabled: Story = {
   args: { disabled: true, defaultValue: ["puzzle"] },
 };
+
+export const WithSuggestions: Story = {
+  args: {
+    defaultValue: ["Horror"],
+    suggestions: ["Horror", "Action", "Puzzle", "Platformer", "Visual novel"],
+  },
+};

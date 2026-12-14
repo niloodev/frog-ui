@@ -9,6 +9,7 @@ export function Field({
   hint,
   error,
   aside,
+  after,
   className,
   children,
   ...props
@@ -44,6 +45,7 @@ export function Field({
           {message}
         </p>
       )}
+      {after}
     </div>
   );
 }

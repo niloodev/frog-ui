@@ -15,5 +15,7 @@ export interface FieldProps
   controlId: string;
   /** Shown at the end of the label, such as a counter. */
   aside?: ReactNode;
+  /** Shown under the message, such as suggestions for the control. */
+  after?: ReactNode;
   ref?: Ref<HTMLDivElement>;
 }

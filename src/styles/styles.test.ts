@@ -66,6 +66,49 @@ describe("contrast (WCAG 2.2 AA)", () => {
     },
   );
 
+  it("text on an own color stays at 4.5:1 on both sides of the switch", () => {
+    const source = readFileSync(join(STYLES, "tokens/accents.css"), "utf8");
+    const [, floor, switchAt] =
+      /clamp\(([\d.]+), \(([\d.]+) - y\) \* 1000, 1\)/.exec(source) ?? [];
+    const ratio = (one: number, two: number) =>
+      (Math.max(one, two) + 0.05) / (Math.min(one, two) + 0.05);
+
+    expect(Number(floor)).toBe(0);
+    for (let y = 0; y <= 1; y += 0.001) {
+      const isRamp = y > Number(switchAt) - 0.001 && y < Number(switchAt);
+      if (isRamp) continue;
+      const on = y < Number(switchAt) ? 1 : Number(floor);
+      expect(ratio(y, on), `luminance ${y.toFixed(3)}`).toBeGreaterThanOrEqual(
+        4.5,
+      );
+    }
+  });
+
+  it("the base of a key is only drawn, so every control lines up by its face", () => {
+    for (const unit of [
+      "atoms/Button/Button",
+      "atoms/IconButton/IconButton",
+      "atoms/Select/Select",
+    ]) {
+      const sheet = readFileSync(
+        join(COMPONENTS, `${unit}.styles.css`),
+        "utf8",
+      );
+      expect(sheet, unit).not.toMatch(/(margin|margin-bottom):[^;]*key-depth/);
+    }
+  });
+
+  it("empty rating stars are drawn with the 3:1 control border", () => {
+    const rating = readFileSync(
+      join(COMPONENTS, "atoms/Rating/Rating.styles.css"),
+      "utf8",
+    );
+
+    expect(rating).toMatch(
+      /\.frog-rating__empty \{\s*fill: var\(--frog-border-control\)/,
+    );
+  });
+
   it.each(SURFACES.slice(0, 4))(
     "control borders on %s are at least 3:1",
     (surface) => {

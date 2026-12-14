@@ -28,5 +28,11 @@ export interface TagInputProps
   removedLabel?: (tag: string) => string;
   /** Name of the button that takes a tag out. */
   removeLabel?: (tag: string) => string;
+  /** Tags to add with one press, shown under the field until they are in. Keep the list short. */
+  suggestions?: readonly string[];
+  /** Name of the group of suggestions. */
+  suggestionsLabel?: string;
+  /** Name of the button that adds a suggestion. */
+  suggestLabel?: (tag: string) => string;
   ref?: Ref<HTMLInputElement>;
 }

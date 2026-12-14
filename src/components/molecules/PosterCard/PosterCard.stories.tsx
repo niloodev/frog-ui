@@ -55,3 +55,8 @@ export const LongTitle: Story = {
     subtitle: "Podcast with a long description",
   },
 };
+
+export const OwnColor: Story = {
+  decorators: narrow,
+  args: { color: "#a06bff", onSelect: () => undefined },
+};

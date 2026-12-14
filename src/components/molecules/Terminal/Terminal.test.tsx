@@ -59,4 +59,18 @@ describe("Terminal", () => {
 
     expect(screen.getByRole("button", { name: "Retry" })).toHaveFocus();
   });
+
+  it("keeps to the height it is given, along with its own style", () => {
+    const { container } = render(
+      <Terminal
+        maxHeight="12rem"
+        style={{ width: 300 }}
+        lines={[{ id: 1, content: "ready" }]}
+      />,
+    );
+    const box = container.querySelector<HTMLElement>(".frog-terminal")!;
+
+    expect(box.style.maxHeight).toBe("12rem");
+    expect(box.style.width).toBe("300px");
+  });
 });

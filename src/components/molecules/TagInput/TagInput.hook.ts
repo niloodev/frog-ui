@@ -72,6 +72,14 @@ export function useTagInput({
   };
   const leave = useLateBlur(() => draft && add(draft));
 
+  /** A suggestion goes in like a typed tag, and what was being typed stays. */
+  const pick = (tag: string) => {
+    const typed = draft;
+    add(tag);
+    setDraft(typed);
+    inputRef.current?.focus();
+  };
+
   const remove = (tag: string) => {
     setRefusal(undefined);
     setTags(tags.filter((other) => other !== tag));
@@ -92,6 +100,7 @@ export function useTagInput({
       setRefusal(undefined);
     },
     leave,
+    pick,
     remove,
     onKeyDown: (event: KeyboardEvent<HTMLInputElement>) => {
       if (event.nativeEvent.isComposing) return;

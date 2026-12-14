@@ -4,6 +4,41 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Added
+
+- `maxHeight` on `Terminal`: past it, the lines scroll inside and follow the last one.
+- `suggestions` on `TagInput`: tags to add with one press, read aloud like typed ones.
+- `swatches` on `ColorPicker` take `{ value, label }`, so a screen reader says the name of the color.
+- `showLabel` on `Rating`, for a visible label like the one of a field.
+- `ongoing` on `ProgressBar`, for a total not known yet: the light fades out and stays still.
+- `tone` on `EmptyState`, for an empty that is an error.
+- `color` on `PosterCard` and `FeaturedCard`: any color for the border and the light.
+- `href` and `onSelect` on `FeaturedCard`, to open from the whole card.
+- Stand-in fonts in `fonts.css`, sized like VT323, JetBrains Mono and Silkscreen (one per weight), so the text barely moves when they arrive. Silkscreen waits about 100ms before showing the stand-in.
+- `after` on `Field`, for content under the message.
+- `accent-lit` and `tone-lit` tokens: what lights up (cells, a switch that is on) stays visible with a dark own color.
+- The list of a `Sidebar` fades at the end while there is more to scroll.
+
+### Changed
+
+- The base of a key on `Button`, `IconButton` and `Select` is only drawn and no longer takes 3px of the layout, so every control lines up by its face. Buttons stacked with no gap may need `gap` of 3px.
+- Menu items and the active option of `Combobox` and `MultiSelect` show the focus ring of the accent, like `NavList`.
+- Menus, popovers and tooltips open 8px from their trigger instead of 6px.
+- The resting cursor of `TerminalPrompt` is drawn with the readable accent, the border of a pressable `PosterCard` lights fully on hover, and small `Rating` stars sit closer.
+- `SegmentedControl` and `ColorPicker` bring `Tooltip` with them.
+- The lines of a `Terminal` taller than its content fill the box, so the prompt sits at the bottom.
+- `FeaturedCard` shows its picture whole, with a veil only under the text, and hides the initials when there is a picture or an action.
+
+### Fixed
+
+- Text on an own color (`data-accent="custom"`) stays at 4.5:1 next to the point where it turns from light to dark.
+- Empty stars of an editable `Rating` reach 3:1.
+- A repeated tag in `TagInput` shows its message right under the field, marks the field as invalid, and keeps its text readable while it flashes.
+- `Tooltip` no longer describes a control with its own name.
+- `Dialog` gives the focus back to what opened it also when it leaves the page open, and starts at the first control instead of the scrolling body.
+- Text over the picture of a `FeaturedCard` reaches 4.5:1 under a veil.
+- Items of `SegmentedControl` that are only an icon show their name in a tooltip.
+
 ## [0.1.0] - 2026-12-13
 
 ### Added

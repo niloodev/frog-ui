@@ -2,7 +2,6 @@
   position: relative;
   display: flex;
   align-items: center;
-  margin-bottom: var(--frog-key-depth);
   border: 1px solid var(--frog-border-control);
   border-radius: var(--frog-radius-sm);
   background: var(--frog-surface-raised);

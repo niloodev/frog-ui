@@ -1,4 +1,4 @@
-import { cx, initialsOf, toneClass } from "@/tools";
+import { cx, initialsOf, toneClass, toneStyle } from "@/tools";
 
 import type { PosterCardProps } from "./PosterCard.types";
 
@@ -10,12 +10,14 @@ export function PosterCard({
   src,
   art,
   tone = "accent",
+  color,
   badge,
   corner,
   footer,
   href,
   onSelect,
   className,
+  style,
   ...props
 }: PosterCardProps) {
   const Title = `h${titleLevel}` as const;
@@ -28,6 +30,8 @@ export function PosterCard({
         Boolean(href || onSelect) && "frog-poster--interactive",
         className,
       )}
+      data-colored={color ? true : undefined}
+      style={toneStyle(color, style)}
       {...props}
     >
       <div className="frog-poster__cover">

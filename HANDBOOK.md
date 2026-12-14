@@ -17,7 +17,7 @@ Every prop of every component is typed, and the types carry a one line descripti
 
 ```tsx
 import "@niloodev/frog-ui/styles.css";
-import "@niloodev/frog-ui/fonts.css"; // optional: VT323, JetBrains Mono, Silkscreen
+import "@niloodev/frog-ui/fonts.css"; // optional: VT323, JetBrains Mono, Silkscreen, with stand-ins sized like them
 
 export function App() {
   return (
@@ -140,11 +140,14 @@ Every field (`Input`, `Select`, `Combobox`, `DatePicker`, `ColorPicker`, `ImageC
 - `BootScreen` is the first screen of an app, drawn **in place of** the app, not over it: `{isIn ? <App /> : <BootScreen fullscreen title={<Logo name="POND" size="xl" />} lines={lines} onEnter={() => setIsIn(true)} />}`. Show it once (remember the visit), keep the log short, and move the focus into the app in `onEnter`.
 - `Window` already draws a `Titlebar`. Use `Titlebar` alone only on top of a panel of your own.
 - `Terminal` already has a `TerminalPrompt` when `onCommand` is set. Use `TerminalPrompt` alone for a single command line; Enter never sends the form around it.
+- Give a `Terminal` that keeps growing a `maxHeight` (`"22rem"`): the lines scroll inside and follow the last one.
 
 ## 7. Forms
 
 - Dates are strings `YYYY-MM-DD`, without time or time zone (`DatePicker`, `Calendar`).
-- Colors from `ColorPicker` are always `#rrggbb` in lower case, or `""`. Half typed text is never reported.
+- Colors from `ColorPicker` are always `#rrggbb` in lower case, or `""`. Half typed text is never reported. Give `swatches` a `label` (`{ value: "#a06bff", label: "Purple" }`) so screen readers say a name, not a code.
+- `TagInput suggestions` adds a tag with one press; `Rating showLabel` shows the label like a field.
+- `ProgressBar`: leave `value` out while loading (it runs); use `ongoing` when the total is not known yet (it stays still).
 - `FileUpload` and `AvatarUpload` only collect files. Sending them, and the progress bar (`renderStatus`), are yours. `accept` and `maxSize` are a comfort: check again on the server.
 - `ImageCropper` lets the person choose a picture and cut it in place. `onFileChange` gets a new `File` (`outputWidth`, `outputType`, `quality`), and the native input holds it, so a plain form submit sends the cut picture. The new file carries no location or camera data, and an SVG becomes pixels. With `src` from another origin the picture shows but can only be changed or removed.
 - Validate on blur or on submit, and say what to do in `error`: "Use at least 12 characters", not "Invalid".
@@ -193,7 +196,7 @@ The package does not clean what it receives, on purpose. You validate at the edg
 
 | Where | Risk | Do |
 |---|---|---|
-| `--frog-accent`, `--frog-tone`, `style`, `width`/`height` of `Skeleton`, `min` of `Grid` | On the server React writes the text as it is: `red;position:fixed;...` becomes CSS | Accept only the expected shape, such as `/^#[0-9a-f]{6}$/i` |
+| `--frog-accent`, `--frog-tone`, `style`, `width`/`height` of `Skeleton`, `min` of `Grid`, `maxHeight` of `Terminal`, `color` of `PosterCard` and `FeaturedCard` | On the server React writes the text as it is: `red;position:fixed;...` becomes CSS | Accept only the expected shape, such as `/^#[0-9a-f]{6}$/i` |
 | `href` and `src` everywhere (links, `Breadcrumb`, `CommandPalette`, `Avatar`) | A link goes where its author wants; an image calls its owner's server | Accept only your own addresses or `https:` from known origins |
 | Files (`FileUpload`, `ImageCropper`) | `accept` can be bypassed | Check type and size again on the server |
 
@@ -215,6 +218,7 @@ The package does not clean what it receives, on purpose. You validate at the edg
 | A whole table redraws on every click | `columns` built inline on every render | `useMemo` or a module constant |
 | A chart axis shows `0.25` steps | All values are zero | Pass an empty `series` and let the empty state speak |
 | A cut picture is blurry | `outputWidth` larger than the cut part of the source | The package never upscales; ask for a bigger picture |
+| Buttons in a column touch each other | Since 0.2.0 the base of a key is only drawn, outside the layout | Leave at least `gap` of 3px between stacked buttons |
 | Text in a custom color is unreadable | Text written with the raw color | Use `--frog-accent-text` or `--frog-tone-text` |
 | A toast cannot be clicked while a dialog is open | Your own toast lives outside the modal, which makes the rest of the page inert | Use `toast()` and the `Toaster`: it moves into the open modal |
 

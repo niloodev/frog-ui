@@ -10,6 +10,7 @@ export function Shell() {
       label="Pond shell"
       lines={lines}
       onCommand={run}
+      maxHeight="22rem"
       className="show-shell"
     />
   );

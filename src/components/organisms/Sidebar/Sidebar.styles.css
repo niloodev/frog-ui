@@ -40,6 +40,7 @@
   padding: var(--frog-space-2) var(--frog-space-3);
   overflow: hidden auto;
   overscroll-behavior: contain;
+  scroll-padding-block-end: 2rem;
   scrollbar-width: thin;
 }
 
@@ -72,4 +73,32 @@
   display: grid;
   justify-items: center;
   width: 2.5rem;
+}
+
+@supports (animation-timeline: scroll()) {
+  .frog-sidebar__places {
+    mask-image: linear-gradient(
+      var(--frog-black) calc(100% - var(--frog-sidebar-fade)),
+      transparent
+    );
+    animation: frog-sidebar-fade linear;
+    animation-timeline: scroll(self);
+  }
+}
+
+@property --frog-sidebar-fade {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes frog-sidebar-fade {
+  from,
+  90% {
+    --frog-sidebar-fade: 2rem;
+  }
+
+  to {
+    --frog-sidebar-fade: 0px;
+  }
 }

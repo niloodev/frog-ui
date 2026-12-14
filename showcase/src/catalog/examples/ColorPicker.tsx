@@ -6,7 +6,13 @@ export function Example() {
       inline
       label="Phosphor"
       defaultValue="#4ee98a"
-      swatches={["#4ee98a", "#4d8bff", "#f5c451", "#5cc8e8", "#e16bd0"]}
+      swatches={[
+        { value: "#4ee98a", label: "Green" },
+        { value: "#4d8bff", label: "Azure" },
+        { value: "#f5c451", label: "Amber" },
+        { value: "#5cc8e8", label: "Cyan" },
+        { value: "#e16bd0", label: "Magenta" },
+      ]}
     />
   );
 }

@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Button, FrogMark } from "@/components/atoms";
+import { Button, FrogMark, TriangleAlertIcon } from "@/components/atoms";
 
 import { EmptyState } from "./EmptyState";
 
@@ -28,5 +28,15 @@ export const LongText: Story = {
     title: "Nothing in the pond is called supercalifragilisticexpialidocious",
     children:
       "Try fewer letters, another spelling, or clear the filters to see everything that lives here, including the ones that only come out at night.",
+  },
+};
+
+export const AsAnError: Story = {
+  args: {
+    title: "The library did not load",
+    tone: "danger",
+    art: <TriangleAlertIcon />,
+    action: <Button variant="secondary">Try again</Button>,
+    children: "Check the disk and try again.",
   },
 };

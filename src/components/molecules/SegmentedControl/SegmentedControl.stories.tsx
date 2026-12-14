@@ -1,6 +1,6 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { FolderIcon, InboxIcon } from "@/components/atoms";
+import { ChartIcon, TableIcon } from "@/components/atoms";
 
 import { SegmentedControl } from "./SegmentedControl";
 
@@ -26,8 +26,8 @@ export const IconsOnly: Story = {
   args: {
     label: "View",
     items: [
-      { value: "grid", label: "Grid", icon: <InboxIcon />, iconOnly: true },
-      { value: "list", label: "List", icon: <FolderIcon />, iconOnly: true },
+      { value: "table", label: "Table", icon: <TableIcon />, iconOnly: true },
+      { value: "chart", label: "Chart", icon: <ChartIcon />, iconOnly: true },
     ],
   },
 };

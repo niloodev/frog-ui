@@ -13,6 +13,8 @@ export function ProgressBar({
   label,
   valueText,
   variant = "segments",
+  ongoing = false,
+  ongoingLabel = "In progress",
   segments = 20,
   size = "md",
   tone = "accent",
@@ -21,15 +23,17 @@ export function ProgressBar({
   ...props
 }: ProgressBarProps) {
   const labelId = useId();
-  const percent = value === undefined ? undefined : percentOf(value, max);
-  const fill =
-    variant === "segments"
+  const percent =
+    value === undefined || ongoing ? undefined : percentOf(value, max);
+  const fill = ongoing
+    ? 100
+    : variant === "segments"
       ? (litSegments(percent ?? 0, segments) / segments) * 100
       : (percent ?? 0);
   const text =
     valueText === true
       ? percent !== undefined && `${Math.round(percent)}%`
-      : valueText;
+      : (valueText ?? (ongoing ? ongoingLabel : undefined));
 
   return (
     <div className={cx("frog-progress", toneClass(tone), className)} {...props}>
@@ -51,7 +55,8 @@ export function ProgressBar({
         aria-valuemax={100}
         aria-valuenow={percent === undefined ? undefined : Math.round(percent)}
         aria-valuetext={text || undefined}
-        data-indeterminate={percent === undefined || undefined}
+        data-indeterminate={(percent === undefined && !ongoing) || undefined}
+        data-ongoing={ongoing || undefined}
         className={cx(
           "frog-progress__track",
           `frog-progress__track--${variant}`,

@@ -120,4 +120,22 @@ describe("Rating", () => {
 
     expect(screen.getByRole("radio", { name: "3 stars" })).toBeChecked();
   });
+
+  it("can show its label like a field, without saying it twice", () => {
+    render(
+      <>
+        <Rating label="Your rating" defaultValue={3} showLabel />
+        <Rating label="Average" value={4} readOnly showLabel />
+      </>,
+    );
+
+    expect(
+      screen.getByRole("group", { name: "Your rating" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Your rating")).not.toHaveClass("frog-sr-only");
+    expect(
+      screen.getByRole("img", { name: "Average: 4 out of 5" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Average")).toHaveAttribute("aria-hidden", "true");
+  });
 });
