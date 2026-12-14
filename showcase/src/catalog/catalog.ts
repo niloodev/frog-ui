@@ -38,8 +38,6 @@ export interface CatalogEntry {
   imports: string;
   /** Drawing for the shelf, when the component has nothing to show in place. */
   Preview?: ComponentType;
-  /** Something to try it with, under the first example. */
-  Sample?: ComponentType;
   /** Hides until someone asks for it, so its page shows the drawing too. */
   opens: boolean;
 }
@@ -135,7 +133,7 @@ function readExamples(name: string): CatalogExample[] {
   const path = `./examples/${name}.tsx`;
   const source = sources[path]!;
   return [...source.matchAll(/export function (\w+)\(\) \{\n([^]*?)\n\}/g)]
-    .filter(([, title]) => title !== "Preview" && title !== "Sample")
+    .filter(([, title]) => title !== "Preview")
     .map(([, title, body]) => ({
       title: title!
         .replaceAll(/(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/g, " ")
@@ -192,7 +190,6 @@ const entry = (
     examples,
     imports: readImport(name, examples),
     Preview: modules[`./examples/${name}.tsx`]!.Preview,
-    Sample: modules[`./examples/${name}.tsx`]!.Sample,
     opens:
       group === "Layers" || name === "Toaster" || name === "CommandPalette",
   };

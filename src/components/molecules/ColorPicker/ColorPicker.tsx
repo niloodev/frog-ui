@@ -18,6 +18,7 @@ export function ColorPicker({
   openLabel = "Open the colors",
   dialogLabel = "Colors",
   panelLabels,
+  suffix,
   className,
   error,
   placeholder = "#3bf08c",
@@ -77,19 +78,24 @@ export function ColorPicker({
           />
         }
         suffix={
-          inline ? undefined : (
-            <IconButton
-              ref={buttonRef}
-              label={openLabel}
-              icon={<PaletteIcon />}
-              size="sm"
-              aria-haspopup="dialog"
-              aria-expanded={picker.open}
-              aria-controls={picker.open ? picker.popupId : undefined}
-              disabled={isOff}
-              className="frog-color-picker__button"
-              onClick={() => picker.setOpen(!picker.open)}
-            />
+          inline ? (
+            suffix
+          ) : (
+            <>
+              {suffix}
+              <IconButton
+                ref={buttonRef}
+                label={openLabel}
+                icon={<PaletteIcon />}
+                size="sm"
+                aria-haspopup="dialog"
+                aria-expanded={picker.open}
+                aria-controls={picker.open ? picker.popupId : undefined}
+                disabled={isOff}
+                className="frog-color-picker__button"
+                onClick={() => picker.setOpen(!picker.open)}
+              />
+            </>
           )
         }
       />

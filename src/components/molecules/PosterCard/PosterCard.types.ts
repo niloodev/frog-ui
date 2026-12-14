@@ -15,7 +15,7 @@ export interface PosterCardProps extends Omit<
   /** Drawing in place of the initials, such as an SVG. */
   art?: ReactNode;
   tone?: Tone;
-  /** Any CSS color for the border and the light, such as the color of a game. From a source you trust. Wins over `tone`. */
+  /** Any CSS color for the border and the light, such as the color of a game. From a source you trust. Text and icons keep `tone`, or stay neutral when no `tone` is given. */
   color?: string;
   /** Top corner, usually a Badge. */
   badge?: ReactNode;

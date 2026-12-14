@@ -109,6 +109,51 @@
   font-size: var(--frog-text-sm);
 }
 
+.frog-rating__value--empty {
+  color: var(--frog-text-dim);
+}
+
+.frog-rating__preview {
+  display: none;
+}
+
+@media (hover: hover) {
+  .frog-rating:not(:disabled)
+    :where(
+      .frog-rating__stars:has(.frog-rating__option:hover)
+        .frog-rating__option:not(:hover ~ .frog-rating__option)
+    )
+    .frog-rating__full {
+    clip-path: none;
+  }
+
+  .frog-rating:not(:disabled)
+    :where(.frog-rating__option:hover ~ .frog-rating__option)
+    .frog-rating__full {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .frog-rating--clearable:not(:disabled)
+    .frog-rating__stars:has(.frog-rating__option:hover > :checked)
+    .frog-rating__full {
+    clip-path: inset(0 100% 0 0);
+  }
+
+  .frog-rating--clearable:not(:disabled):has(
+      .frog-rating__option:hover > :checked
+    )
+    > .frog-rating__value:not(.frog-rating__preview) {
+    display: none;
+  }
+
+  .frog-rating--clearable:not(:disabled):has(
+      .frog-rating__option:hover > :checked
+    )
+    > .frog-rating__preview {
+    display: inline;
+  }
+}
+
 .frog-rating__value b {
   color: var(--frog-rating-color);
 }
@@ -122,12 +167,19 @@
 
 .frog-rating--labelled {
   flex-wrap: wrap;
+  align-content: flex-start;
+  row-gap: 0;
+}
+
+.frog-rating--labelled > .frog-rating__stars {
+  align-items: center;
+  min-height: var(--frog-control-md);
 }
 
 .frog-rating__label {
   float: inline-start;
   width: 100%;
-  margin: 0 0 var(--frog-space-1);
+  margin: 0 0 var(--frog-field-gap);
   padding: 0;
   color: var(--frog-text-body);
   font-family: var(--frog-font-label);

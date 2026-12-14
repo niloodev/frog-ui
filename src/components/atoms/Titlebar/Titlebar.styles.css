@@ -37,3 +37,55 @@
   letter-spacing: var(--frog-tracking-caps);
   text-transform: uppercase;
 }
+
+.frog-titlebar[data-flush] {
+  padding-inline-end: 0;
+}
+
+.frog-titlebar[data-flush] > .frog-titlebar__title {
+  pointer-events: none;
+}
+
+.frog-titlebar[data-flush] > .frog-titlebar__aside {
+  align-self: stretch;
+}
+
+.frog-titlebar[data-flush] > .frog-titlebar__aside > :last-child {
+  --frog-key-depth: 0px;
+
+  display: flex;
+  align-self: stretch;
+  margin-inline-start: var(--frog-space-3);
+}
+
+.frog-titlebar[data-flush] > .frog-titlebar__aside > :last-child > * {
+  min-inline-size: var(--frog-control-lg);
+  height: auto;
+  border-radius: 0;
+}
+
+.frog-titlebar[data-flush]
+  > .frog-titlebar__aside
+  > :last-child
+  > :not(:disabled):hover {
+  background: var(--frog-border-strong);
+}
+
+.frog-titlebar[data-flush]
+  > .frog-titlebar__aside
+  > :last-child
+  > :last-child:not(:disabled):hover {
+  background: var(--frog-danger-glow);
+  color: var(--frog-danger);
+}
+
+.frog-titlebar[data-flush]
+  > .frog-titlebar__aside
+  > :last-child
+  :focus-visible {
+  outline-offset: -2px;
+}
+
+.frog-titlebar[data-flush] > .frog-titlebar__aside > :last-child > :last-child {
+  border-start-end-radius: var(--frog-titlebar-corner, 0);
+}

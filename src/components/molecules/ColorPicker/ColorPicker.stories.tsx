@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { IconButton, UndoIcon } from "@/components/atoms";
+
 import { ColorPicker } from "./ColorPicker";
 
 const swatches = [
@@ -50,5 +52,13 @@ export const NamedSwatches: Story = {
       { value: "#a06bff", label: "Purple" },
       { value: "#ff8a4c", label: "Orange" },
     ],
+  },
+};
+export const WithAction: Story = {
+  args: {
+    hint: "The color of the game, on its card",
+    suffix: (
+      <IconButton label="Back to the default" icon={<UndoIcon />} size="sm" />
+    ),
   },
 };

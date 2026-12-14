@@ -25,10 +25,17 @@ export function BootLog({
   delay,
   reserve = true,
   onDone,
+  onLine,
   className,
   ...props
 }: BootLogProps) {
-  const count = useBootLog({ total: lines.length, interval, delay, onDone });
+  const count = useBootLog({
+    total: lines.length,
+    interval,
+    delay,
+    onDone,
+    onLine,
+  });
   const rendered = reserve ? lines : lines.slice(0, count);
 
   return (

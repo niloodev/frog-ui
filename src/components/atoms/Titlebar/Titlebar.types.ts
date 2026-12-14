@@ -12,5 +12,7 @@ export interface TitlebarProps extends Omit<
   aside?: ReactNode;
   /** The three dots of a window at the start, only decoration. Without them the title reads as a label: one to three words. */
   dots?: boolean;
+  /** For a window without a frame: the end touches the right edge, and its last element (group the window buttons in it) fills the height; the last button turns red on hover. Presses on the title reach the bar. */
+  flush?: boolean;
   ref?: Ref<HTMLDivElement>;
 }

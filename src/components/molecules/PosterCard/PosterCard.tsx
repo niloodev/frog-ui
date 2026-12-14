@@ -10,7 +10,7 @@ export function PosterCard({
   subtitle,
   src,
   art,
-  tone = "accent",
+  tone,
   color,
   badge,
   corner,
@@ -27,7 +27,7 @@ export function PosterCard({
     <article
       className={cx(
         "frog-poster",
-        toneClass(tone),
+        toneClass(tone ?? "accent"),
         Boolean(href || onSelect) && "frog-poster--interactive",
         className,
       )}
@@ -39,12 +39,21 @@ export function PosterCard({
         title={title}
         src={src}
         art={art}
-        tone={tone}
+        tone={tone ?? "accent"}
         color={color}
         className="frog-poster__cover"
       >
         {badge && <div className="frog-poster__badge">{badge}</div>}
-        {corner && <div className="frog-poster__corner">{corner}</div>}
+        {corner && (
+          <div
+            className={cx(
+              "frog-poster__corner",
+              color && (tone ? toneClass(tone) : "frog-poster__corner--plain"),
+            )}
+          >
+            {corner}
+          </div>
+        )}
       </Cover>
       <div className="frog-poster__body">
         <Title className="frog-poster__title" title={title}>

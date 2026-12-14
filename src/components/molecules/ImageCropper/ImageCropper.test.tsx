@@ -226,6 +226,56 @@ describe("ImageCropper", () => {
     expect(screen.getByRole("button", { name: "Search" })).toBeVisible();
   });
 
+  it("puts the extra action right under the empty frame, before the hint", () => {
+    render(
+      <ImageCropper
+        label="Cover"
+        hint="Wide pictures work best"
+        actions={<button type="button">Search</button>}
+      />,
+    );
+    const action = screen.getByRole("button", { name: "Search" });
+    const hint = screen.getByText("Wide pictures work best");
+
+    expect(action.parentElement?.previousElementSibling).toHaveClass(
+      "frog-image-cropper__frame",
+    );
+    expect(
+      action.compareDocumentPosition(hint) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy();
+  });
+
+  it("lights the empty frame while a file is dragged over it", () => {
+    const onDragEnter = vi.fn();
+    const onDragLeave = vi.fn();
+    render(
+      <ImageCropper
+        label="Cover"
+        labels={{ release: "Solte para usar" }}
+        onDragEnter={onDragEnter}
+        onDragLeave={onDragLeave}
+      />,
+    );
+    const frame = document.querySelector(".frog-image-cropper__frame")!;
+    const files = { dataTransfer: { types: ["Files"] } };
+
+    fireEvent.dragEnter(input(), { dataTransfer: { types: ["text/plain"] } });
+    expect(frame).not.toHaveAttribute("data-over");
+
+    fireEvent.dragEnter(input(), files);
+    expect(frame).toHaveAttribute("data-over");
+    expect(screen.getByText("Solte para usar")).toBeVisible();
+
+    fireEvent.dragLeave(input(), files);
+    expect(frame).not.toHaveAttribute("data-over");
+    expect(onDragEnter).toHaveBeenCalledTimes(2);
+    expect(onDragLeave).toHaveBeenCalledOnce();
+
+    fireEvent.dragEnter(input(), files);
+    fireEvent.drop(input(), files);
+    expect(frame).not.toHaveAttribute("data-over");
+  });
+
   it("names its icon buttons when compact, also when tall", async () => {
     const { rerender } = render(
       <ImageCropper label="Cover" aspect={2 / 3} src="/pond.png" />,

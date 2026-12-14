@@ -62,4 +62,20 @@ describe("AppShell", () => {
     expect(drawer.getByText("Saves")).toBeVisible();
     expect(drawer.queryByRole("button", { name: "Show the names" })).toBeNull();
   });
+
+  it("hands its bar the attributes of a window without a frame", () => {
+    render(
+      <AppShell
+        brand="POND"
+        topbarProps={{ flush: true, "data-tauri-drag-region": true }}
+      >
+        Page
+      </AppShell>,
+    );
+
+    const bar = screen.getByRole("banner");
+    expect(bar).toHaveAttribute("data-flush");
+    expect(bar).toHaveAttribute("data-tauri-drag-region");
+    expect(bar).toHaveClass("frog-topbar--sticky");
+  });
 });

@@ -1,4 +1,4 @@
-import { Badge, PosterCard, ProgressBar } from "@niloodev/frog-ui";
+import { Badge, PlayIcon, PosterCard, ProgressBar } from "@niloodev/frog-ui";
 
 import { Sprite } from "../../components/Sprite";
 
@@ -46,6 +46,20 @@ export function Preview() {
         subtitle="Film, 2019"
         tone="info"
         badge={<Badge tone="info">Seen</Badge>}
+      />
+    </div>
+  );
+}
+
+export function GameColor() {
+  return (
+    <div style={{ width: 152 }}>
+      <PosterCard
+        title="Moth Racer"
+        subtitle="Game, 2023"
+        color="#c8642d"
+        corner={<PlayIcon />}
+        onSelect={() => undefined}
       />
     </div>
   );

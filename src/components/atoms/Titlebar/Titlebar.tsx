@@ -9,12 +9,14 @@ export function Titlebar({
   titleId,
   aside,
   dots = true,
+  flush = false,
   className,
   ...props
 }: TitlebarProps) {
   return (
     <div
       data-plain={!dots || undefined}
+      data-flush={flush || undefined}
       className={cx("frog-titlebar", className)}
       {...props}
     >

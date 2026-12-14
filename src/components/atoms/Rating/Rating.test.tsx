@@ -1,4 +1,4 @@
-import { render, screen } from "@testing-library/react";
+import { fireEvent, render, screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { createRef } from "react";
 import { describe, expect, it, vi } from "vitest";
@@ -137,5 +137,158 @@ describe("Rating", () => {
       screen.getByRole("img", { name: "Average: 4 out of 5" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Average")).toHaveAttribute("aria-hidden", "true");
+  });
+
+  it("clears from the keyboard even when the engine sends no click", () => {
+    const onValueChange = vi.fn();
+    render(
+      <Rating
+        label="Your rating"
+        defaultValue={3}
+        clearable
+        onValueChange={onValueChange}
+      />,
+    );
+    const chosen = screen.getByRole("radio", { name: "3 stars" });
+
+    expect(fireEvent.keyDown(chosen, { key: " " })).toBe(false);
+
+    expect(onValueChange).toHaveBeenLastCalledWith(0);
+    expect(chosen).not.toBeChecked();
+  });
+
+  it.each(["{Delete}", "{Backspace}"])("clears with %s", async (key) => {
+    render(<Rating label="Your rating" defaultValue={4} clearable />);
+
+    await userEvent.tab();
+    await userEvent.keyboard(key);
+
+    expect(screen.getByRole("radio", { name: "4 stars" })).not.toBeChecked();
+  });
+
+  it("still sends the form with Enter, and keeps the score", async () => {
+    const onSubmit = vi.fn();
+    render(
+      <form
+        aria-label="Review"
+        onSubmit={(event) => {
+          event.preventDefault();
+          onSubmit();
+        }}
+      >
+        <Rating label="Your rating" defaultValue={2} clearable />
+        <button type="submit">Send</button>
+      </form>,
+    );
+    const chosen = screen.getByRole("radio", { name: "2 stars" });
+
+    expect(fireEvent.keyDown(chosen, { key: "Enter" })).toBe(true);
+    expect(chosen).toBeChecked();
+  });
+
+  it("does not clear with Space on a score not chosen", () => {
+    render(<Rating label="Your rating" defaultValue={2} clearable />);
+
+    fireEvent.keyDown(screen.getByRole("radio", { name: "4 stars" }), {
+      key: " ",
+    });
+
+    expect(screen.getByRole("radio", { name: "2 stars" })).toBeChecked();
+  });
+
+  it("brings the focus to the first star when a press clears it", async () => {
+    render(<Rating label="Your rating" defaultValue={3} clearable />);
+
+    await userEvent.click(screen.getByRole("radio", { name: "3 stars" }));
+
+    expect(screen.getByRole("radio", { name: "1 star" })).toHaveFocus();
+  });
+
+  it("leaves the focus where it was when the owner keeps the score", () => {
+    render(
+      <Rating
+        label="Your rating"
+        value={3}
+        onValueChange={vi.fn()}
+        clearable
+      />,
+    );
+    const chosen = screen.getByRole("radio", { name: "3 stars" });
+    chosen.focus();
+
+    fireEvent.keyDown(chosen, { key: "Delete" });
+
+    expect(chosen).toHaveFocus();
+    expect(chosen).toBeChecked();
+  });
+
+  it("keeps a description of its own along with the empty words", () => {
+    render(
+      <>
+        <p id="why">Rate after playing</p>
+        <Rating label="Your rating" aria-describedby="why" />
+      </>,
+    );
+
+    expect(
+      screen.getByRole("group", { name: "Your rating" }),
+    ).toHaveAccessibleDescription("Rate after playing No rating");
+  });
+
+  it("leaves the keys alone when it is not clearable", async () => {
+    render(<Rating label="Your rating" defaultValue={4} />);
+
+    await userEvent.tab();
+    await userEvent.keyboard("{Delete}");
+
+    expect(screen.getByRole("radio", { name: "4 stars" })).toBeChecked();
+  });
+
+  it("says when there is no score, and announces the clearing", async () => {
+    render(<Rating label="Your rating" defaultValue={1} clearable />);
+    const group = screen.getByRole("group", { name: "Your rating" });
+    expect(group).not.toHaveAccessibleDescription();
+    expect(screen.getByRole("status")).toHaveTextContent("");
+
+    await userEvent.click(screen.getByRole("radio", { name: "1 star" }));
+
+    expect(group).toHaveAccessibleDescription("No rating");
+    expect(screen.getByRole("status")).toHaveTextContent("No rating");
+  });
+
+  it("shows the empty words beside the stars and in the read only name", () => {
+    render(
+      <>
+        <Rating label="Score" showValue emptyLabel="Sem nota" />
+        <Rating label="Average" value={0} readOnly />
+      </>,
+    );
+
+    expect(
+      screen.getByText("Sem nota", { selector: ".frog-rating__value" }),
+    ).toBeVisible();
+    expect(
+      screen.getByRole("img", { name: "Average: No rating" }),
+    ).toBeVisible();
+  });
+
+  it("lets the empty rating be passed with one Tab, and comes back to the first star", async () => {
+    render(
+      <>
+        <Rating label="Your rating" defaultValue={3} clearable />
+        <button>After</button>
+      </>,
+    );
+
+    await userEvent.tab();
+    await userEvent.keyboard("{Delete}");
+
+    expect(screen.getByRole("radio", { name: "1 star" })).toHaveFocus();
+    expect(screen.getByRole("radio", { name: "2 stars" })).toHaveAttribute(
+      "tabindex",
+      "-1",
+    );
+    await userEvent.tab();
+    expect(screen.getByRole("button", { name: "After" })).toHaveFocus();
   });
 });

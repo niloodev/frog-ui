@@ -52,3 +52,11 @@ export const WithPicture: Story = {
     src: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 4 2'%3E%3Crect width='4' height='2' fill='%23f2f2f2'/%3E%3Crect width='2' height='2' fill='%2399c2ff'/%3E%3C/svg%3E",
   },
 };
+export const DarkColor: Story = {
+  args: {
+    title: "Hollow Deep",
+    kind: "Series",
+    color: "#2a0a4a",
+    href: "#hollow-deep",
+  },
+};

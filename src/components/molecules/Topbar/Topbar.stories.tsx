@@ -1,6 +1,15 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Button, Link } from "@/components/atoms";
+import {
+  Button,
+  SquareIcon,
+  IconButton,
+  Link,
+  MinusIcon,
+  XIcon,
+} from "@/components/atoms";
+
+import { Logo } from "@/components/molecules/Logo";
 
 import { Topbar } from "./Topbar";
 
@@ -29,3 +38,22 @@ export const Default: Story = {
   },
 };
 export const OwnBrand: Story = { args: { brand: "FROG" } };
+export const FlushWindowButtons: Story = {
+  parameters: { layout: "fullscreen" },
+  args: {
+    brand: <Logo name="VEE" size="sm" />,
+    flush: true,
+    children: (
+      <>
+        <Button size="sm" variant="secondary">
+          Search
+        </Button>
+        <div>
+          <IconButton label="Minimize" icon={<MinusIcon />} />
+          <IconButton label="Maximize" icon={<SquareIcon />} />
+          <IconButton label="Close" icon={<XIcon />} />
+        </div>
+      </>
+    ),
+  },
+};

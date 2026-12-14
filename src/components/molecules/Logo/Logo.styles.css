@@ -21,6 +21,7 @@
 }
 
 .frog-logo__tile {
+  color: var(--frog-accent-text);
   display: grid;
   flex: none;
   place-items: center;
@@ -31,6 +32,12 @@
   border-radius: var(--frog-radius-md);
   background: var(--frog-panel-sheen), var(--frog-surface-raised);
   box-shadow: var(--frog-panel-edge);
+}
+
+.frog-logo__tile > :is(svg, img) {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
 }
 
 .frog-logo__tile > svg {

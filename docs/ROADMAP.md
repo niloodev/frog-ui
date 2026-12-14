@@ -17,6 +17,7 @@ Uma etapa fecha com: `npm run check` e `npm run test:e2e` verdes, validação do
 | 7 | Release `v0.1.0` | Instala e roda num projeto Vite e num Next novos | ✅ (decisões #56 e #59) |
 | 8 | Pendências do Vee (0.2.0) | Fonte sem salto (CLS abaixo de 0,02), `Terminal` com `maxHeight` e as pendências de acessibilidade e de API (decisão #61) | ✅ |
 | 9 | Pendências grandes do Vee (0.3.0) | `ImageCropper` com imagem pronta e compacto, `DataTable` com clique na linha e colunas que encolhem, peça de capa (decisão #63). Tarefa no quadro do autor | ✅ |
+| 10 | Pendências do Vee (0.4.0) | As pendências #26 a #34 do Vee e o realce ao arrastar do `ImageCropper` (decisão #64) | ✅ |
 
 A lista de componentes de cada grupo está em `docs/DOMAIN.md`. As etapas 2 a 6 ficam com o que a etapa 1 não antecipou.
 
@@ -35,7 +36,8 @@ Ficaram no clone, por serem do portfólio: o palco de rolagem (`ScrollStage`) e 
 | Etapa | Achado |
 |---|---|
 | 7 | Passar as camadas, os avisos e a troca de Skip para Start do `BootScreen` num iPhone, num Android, no NVDA e no VoiceOver |
-| 9 | `ImageCropper` não acende a área vazia ao arrastar um arquivo por cima (`data-over` nunca é posto, vem de antes). Ao ligar, o arraste vence o erro: borda, cantos e ícone no destaque |
+| 10 | Conferir no Firefox e no WebKit que Space na estrela marcada do `Rating clearable` deixa a nota em zero (o e2e só roda no Chromium; lá, o foco vai à primeira estrela e nenhum clique volta a marcar) |
+| 10 | Confirmar no Vee (Tauri) que a barra `flush` com `data-tauri-drag-region` arrasta a janela: o clique no vazio e no título já chega ao elemento com o atributo |
 
 ## Histórico
 
@@ -51,3 +53,4 @@ Ficaram no clone, por serem do portfólio: o palco de rolagem (`ScrollStage`) e 
 | 2026-12-13 | 7 | Medições (lateral e `Topbar` sem problema, sombra do `Terminal` refeita), CI por SHA, SEO do showcase (45/100 antes) com páginas prontas, Vercel em `frog-ui.niloo.dev`, `0.1.0` no npm e release no GitHub | Teste em Vite e Next novos e aparelhos ficaram com o autor (decisão #56) |
 | 2026-12-13 | 8 | design-critic 8,1 numa rodada com os 15 achados corrigidos (decisão #47), ok do autor; security, quality, ui e performance: corrigir, e foi corrigido | A Silkscreen varia de largura por letra: com a fonte muito atrasada, o cabeçalho ainda anda um pouco |
 | 2026-12-14 | 9 | design-critic 7,7 numa rodada com os 18 achados corrigidos (decisão #47), ok do autor; quality, security, ui e performance: corrigir, e foi corrigido; as correções visíveis da revisão passaram por uma rodada curta do critic (8,3, os 8 achados corrigidos) | Realce ao arrastar no `ImageCropper`, em "Achados abertos" |
+| 2026-12-14 | 10 | design-critic 8,0 numa rodada com os 17 achados corrigidos (decisão #47), ok do autor; security e performance: aprovado; quality e ui: corrigir, e foi corrigido (Enter não limpa o `Rating`, `flush` só no grupo de botões de janela, `onLine` sem linha fantasma, testes que faltavam); as correções visíveis passaram por uma rodada curta do critic (8,2, os 13 achados corrigidos) | Space no Firefox e no WebKit e o arraste no Tauri, em "Achados abertos" |

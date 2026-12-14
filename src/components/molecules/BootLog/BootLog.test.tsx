@@ -75,4 +75,59 @@ describe("BootLog", () => {
     expect(screen.getByText("three")).toBeInTheDocument();
     expect(onDone).toHaveBeenCalledOnce();
   });
+
+  it("tells how many lines are shown, for progress kept outside", () => {
+    const onLine = vi.fn();
+    render(
+      <BootLog
+        lines={["mounting", "linking", "ready"]}
+        delay={100}
+        interval={50}
+        onLine={onLine}
+      />,
+    );
+
+    act(() => void vi.advanceTimersByTime(200));
+
+    expect(onLine.mock.calls).toEqual([[1], [2], [3]]);
+  });
+
+  it("tells once, with every line, when there is no interval", () => {
+    const onLine = vi.fn();
+    render(
+      <BootLog lines={["one", "two", "three"]} interval={0} onLine={onLine} />,
+    );
+
+    act(() => void vi.advanceTimersByTime(0));
+
+    expect(onLine.mock.calls).toEqual([[3]]);
+  });
+
+  it("tells once, with every line, when motion is reduced", () => {
+    const media = vi.spyOn(window, "matchMedia").mockImplementation(
+      (query: string) =>
+        ({
+          matches: query.includes("reduce"),
+          media: query,
+        }) as MediaQueryList,
+    );
+    const onLine = vi.fn();
+    render(<BootLog lines={["one", "two"]} onLine={onLine} />);
+
+    act(() => void vi.advanceTimersByTime(0));
+
+    expect(onLine.mock.calls).toEqual([[2]]);
+    media.mockRestore();
+  });
+
+  it("tells no line when there is none, and is still done", () => {
+    const onLine = vi.fn();
+    const onDone = vi.fn();
+    render(<BootLog lines={[]} delay={0} onLine={onLine} onDone={onDone} />);
+
+    act(() => void vi.advanceTimersByTime(0));
+
+    expect(onLine).not.toHaveBeenCalled();
+    expect(onDone).toHaveBeenCalledOnce();
+  });
 });

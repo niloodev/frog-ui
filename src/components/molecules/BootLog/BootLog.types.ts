@@ -14,6 +14,8 @@ export interface BootLogProps extends Omit<
   delay?: number;
   /** Keeps the final height from the start, so nothing around it moves. */
   reserve?: boolean;
+  /** Each time lines appear, with how many are shown. With reduced motion or no interval, once, with all of them. */
+  onLine?: (shown: number) => void;
   onDone?: () => void;
   ref?: Ref<HTMLDivElement>;
 }

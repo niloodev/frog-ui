@@ -31,6 +31,7 @@ export function AppShell({
   footer,
   skipLabel = "Skip to the content",
   menuLabel = "Menu",
+  topbarProps,
   className,
   children,
   ...props
@@ -43,6 +44,7 @@ export function AppShell({
         {skipLabel}
       </a>
       <Topbar
+        {...topbarProps}
         sticky
         title={title}
         brand={

@@ -385,6 +385,23 @@ export function RotateIcon(props: GlyphProps) {
   );
 }
 
+export function UndoIcon(props: GlyphProps) {
+  return (
+    <Icon {...props}>
+      <path d="M9 14 4 9l5-5" />
+      <path d="M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11" />
+    </Icon>
+  );
+}
+
+export function SquareIcon(props: GlyphProps) {
+  return (
+    <Icon {...props}>
+      <rect width="16" height="16" x="4" y="4" rx="1" />
+    </Icon>
+  );
+}
+
 export function CropIcon(props: GlyphProps) {
   return (
     <Icon {...props}>

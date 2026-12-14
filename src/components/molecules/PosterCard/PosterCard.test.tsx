@@ -45,4 +45,30 @@ describe("PosterCard, opened and colored", () => {
     expect(card.style.getPropertyValue("--frog-tone")).toBe("#a06bff");
     expect(card.style.width).toBe("200px");
   });
+
+  it("keeps the corner words in its tone, not in the color", () => {
+    render(
+      <PosterCard
+        title="Kelp"
+        color="#2a0a4a"
+        tone="info"
+        corner={<span>Native</span>}
+      />,
+    );
+
+    expect(screen.getByText("Native").parentElement).toHaveClass(
+      "frog-poster__corner",
+      "frog-tone-info",
+    );
+  });
+
+  it("keeps the corner neutral when the color comes without a tone", () => {
+    render(
+      <PosterCard title="Kelp" color="#2a0a4a" corner={<span>Native</span>} />,
+    );
+
+    expect(screen.getByText("Native").parentElement).toHaveClass(
+      "frog-poster__corner--plain",
+    );
+  });
 });

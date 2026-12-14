@@ -1,4 +1,6 @@
 .frog-window {
+  --frog-titlebar-corner: calc(var(--frog-radius-lg) - 1px);
+
   display: flex;
   flex-direction: column;
   min-width: 0;

@@ -56,4 +56,18 @@ describe("FeaturedCard, opened and colored", () => {
     expect(card.style.getPropertyValue("--frog-tone")).toBe("#a06bff");
     expect(container.querySelector(".frog-featured__veil")).toBeInTheDocument();
   });
+
+  it("keeps the kind in its tone, or neutral, never in the color", () => {
+    const { rerender } = render(
+      <FeaturedCard title="Kelp" color="#2a0a4a" kind="Native" />,
+    );
+    const head = () => screen.getByText("Native").parentElement;
+    expect(head()).toHaveClass("frog-featured__head--plain");
+
+    rerender(
+      <FeaturedCard title="Kelp" color="#2a0a4a" kind="Native" tone="info" />,
+    );
+    expect(head()).toHaveClass("frog-tone-info");
+    expect(head()).not.toHaveClass("frog-featured__head--plain");
+  });
 });

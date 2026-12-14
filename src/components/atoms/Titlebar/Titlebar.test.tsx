@@ -38,4 +38,13 @@ describe("Titlebar", () => {
     ).toHaveClass("frog-titlebar__aside");
     expect(ref.current).toHaveClass("frog-titlebar");
   });
+
+  it("can reach the right edge, for the buttons of a window", () => {
+    const { container, rerender } = render(<Titlebar title="Vee" />);
+    expect(container.firstElementChild).not.toHaveAttribute("data-flush");
+
+    rerender(<Titlebar title="Vee" flush />);
+
+    expect(container.firstElementChild).toHaveAttribute("data-flush");
+  });
 });
