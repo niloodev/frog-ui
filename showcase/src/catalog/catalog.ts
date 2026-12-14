@@ -55,6 +55,7 @@ const SHAPES: Record<string, Shape> = {
   Icon: "big",
   Timeline: "tall",
   PosterCard: "tall",
+  Cover: "tall",
   Terminal: "wide",
   BootScreen: "wide",
   DropdownMenu: "tall",
@@ -559,6 +560,12 @@ export const CATALOG: CatalogEntry[] = [
     "molecules",
     "PosterCard",
     "The cover of something in a collection.",
+  ),
+  entry(
+    "Data",
+    "atoms",
+    "Cover",
+    "A cover on its own: the picture, or initials that glow.",
   ),
   entry(
     "Data",

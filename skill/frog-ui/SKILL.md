@@ -18,7 +18,7 @@ It has setup, the contract every component follows, recipes and the pitfalls alr
 3. Every field has `label` or `aria-label`. Controlled is `value` + `onValueChange`; uncontrolled is `defaultValue`.
 4. `trigger` and the child of `Tooltip` are one element that takes a ref, such as `Button`.
 5. `AppShell` already renders `<main>`. Keep sidebar state in the parent. Put `CommandPalette` in `actions`.
-6. `DataTable` columns live outside the render or in `useMemo`. The first column names the row.
+6. `DataTable` columns live outside the render or in `useMemo`. The first column names the row; `onRowOpen` or `rowHref` makes it open the row, so it holds no other control. Long text: column `overflow`, never a width cap of your own.
 7. Charts: a `title`, at most five series, units in `formatValue`, `null` for missing values.
 8. Values from users that end in `style`, `href` or `src` are validated by you: the package does not clean them.
 9. Interface text: second person, sentence case, no emoji. Dark only: never build a light theme.

@@ -21,7 +21,8 @@ Peças que dividem estilo pedem mais de um arquivo:
 | `ContextMenu` | `css/dropdown-menu.css` |
 | `DatePicker` | `css/calendar.css` |
 | `MultiSelect` | `css/combobox.css` e `css/tag-input.css` |
-| `ImageCropper` | `css/field.css`, `css/file-upload.css`, `css/slider.css` e `css/button.css` |
+| `ImageCropper` | `css/field.css`, `css/file-upload.css`, `css/slider.css`, `css/button.css` e `css/spinner.css`; com `size="sm"` ou `aspect` abaixo de 0,84, também `css/icon-button.css` e `css/tooltip.css` |
+| `PosterCard` | `css/cover.css` |
 | `ColorPicker` | `css/field.css`, `css/input.css`, `css/icon-button.css` e, com cores nomeadas, `css/tooltip.css` |
 | `SegmentedControl` com itens `iconOnly` | `css/tooltip.css` |
 | `LineChart` | `css/button.css` |
@@ -101,7 +102,7 @@ A barra é fixa. Para ela não cobrir o que recebe o foco, ponha `scroll-padding
 
 ## Imagens e cores
 
-`ImageCropper` desenha o recorte num arquivo novo: o resultado não leva localização nem dados da câmera, e um SVG vira pixels. O campo nativo guarda o recorte, então um formulário comum já envia a imagem certa. Com `src` de outro endereço, a imagem aparece, mas só dá para trocar ou remover.
+`ImageCropper` desenha o recorte num arquivo novo: o resultado não leva localização nem dados da câmera, e um SVG vira pixels. O campo nativo guarda o recorte, então um formulário comum já envia a imagem certa. `Adjust` recorta de novo também o `src` que veio pronto: `data:` e `blob:` sempre, outro endereço só com CORS (sem ele, o campo avisa). A área vazia segue `aspect` (com teto de altura), `size="sm"` serve para avatar e ícone, e `actions` põe uma ação a mais na barra e sob a área vazia.
 
 `ColorPicker` só avisa cores inteiras, sempre como `#rrggbb`. O conta-gotas aparece onde o navegador tem (`EyeDropper`, hoje no Chrome e no Edge).
 
@@ -111,10 +112,13 @@ A barra é fixa. Para ela não cobrir o que recebe o foco, ponha `scroll-padding
 |---|---|
 | Ordenar no servidor | `sorted` com `sort` e `onSortChange` |
 | Muitas linhas | `pageSize`, ou `maxHeight` para rolar dentro. Com `columns` fora do render ou em `useMemo`: um array novo redesenha todas |
-| Dezenas de milhares de linhas | `virtual`: só as linhas à vista são desenhadas (até 100 mil testadas). Toda linha tem a mesma altura e texto longo é cortado. As colunas têm um piso (o nome até 12rem, colunas alinhadas à direita 6rem, o resto 9rem, ou o seu `width`); abaixo dele a tabela rola para o lado. O rodapé diz que linhas estão à vista, ordenar volta ao topo, e a linha com o foco fica desenhada enquanto se rola. Acima de umas 400 mil linhas, use páginas: o navegador para de crescer a página |
+| Dezenas de milhares de linhas | `virtual`: só as linhas à vista são desenhadas (até 100 mil testadas). Toda linha tem a mesma altura e texto longo é cortado. As colunas têm um piso (o nome até 12rem, colunas alinhadas à direita 7rem, o resto 9rem, ou o seu `width`); abaixo dele a tabela rola para o lado. O rodapé diz que linhas estão à vista, ordenar volta ao topo, e a linha com o foco fica desenhada enquanto se rola. Acima de umas 400 mil linhas, use páginas: o navegador para de crescer a página |
 | Uma cor para cada série | `tone`. Sem ele, a ordem é fixa: verde, magenta, âmbar, azul e vermelho (`--frog-series-1` a `-5`) |
 | Mais de cinco séries | Junte as menores ou divida em gráficos: a sexta repetiria a primeira cor |
 | Uma linha que não parte do zero | `min` no `LineChart`. Barras partem sempre do zero |
+| Coluna com texto longo | `overflow` na coluna: `truncate` corta com reticências (o `value` inteiro no `title`) e fica com o espaço que sobra; `wrap` quebra a linha. O `width` vira o piso. Na `virtual`, sempre corta |
+| Abrir a linha pelo clique | `onRowOpen` (botão) ou `rowHref` (link, abre em outra aba). A célula que nomeia a linha vira esse alvo, a única parada de Tab da linha; a caixa de seleção e os controles das outras células seguem com o próprio clique |
+| Uma cor por linha | `rowTone` ou `rowColor` acendem um ponto antes do nome. Diga o mesmo em texto numa célula |
 
 Tabela e gráficos recebem funções (`rowId`, `render`, `formatValue`): no Next, monte-os num componente com `"use client"`.
 
@@ -136,8 +140,8 @@ O pacote não limpa o que recebe.
 
 | Onde | Risco | Faça |
 |---|---|---|
-| `--frog-accent`, `--frog-tone`, `width` e `height` do `Skeleton`, `min` do `Grid`, `width` das colunas e `maxHeight` da `DataTable`, `maxHeight` do `Terminal`, `color` do `PosterCard` e do `FeaturedCard`, `height` dos gráficos, qualquer `style` | No servidor, o React escreve o texto como veio: `red;position:fixed;...` vira CSS na página de todos | Aceite só o formato esperado, como `/^#[0-9a-f]{6}$/i` |
-| `src` e `href` | A imagem avisa o servidor do dono; o link leva para onde ele quiser | Aceite só endereços seus ou `https:` de origens conhecidas |
+| `--frog-accent`, `--frog-tone`, `width` e `height` do `Skeleton`, `min` do `Grid`, `width` das colunas, `maxHeight` e `rowColor` da `DataTable`, `maxHeight` do `Terminal`, `color` do `Cover`, do `PosterCard` e do `FeaturedCard`, `height` dos gráficos, qualquer `style` | No servidor, o React escreve o texto como veio: `red;position:fixed;...` vira CSS na página de todos | Aceite só o formato esperado, como `/^#[0-9a-f]{6}$/i` |
+| `src`, `href` e `rowHref` | A imagem avisa o servidor do dono; o link leva para onde ele quiser | Aceite só endereços seus ou `https:` de origens conhecidas |
 
 ## O que quebra quem usa
 

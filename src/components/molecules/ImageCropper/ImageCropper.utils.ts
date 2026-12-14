@@ -76,6 +76,28 @@ export function placeBehind(natural: Size, aspect: number, crop: Crop) {
   };
 }
 
+const UNSAFE = new Set('\\/:*?"<>|');
+const isSafe = (letter: string) =>
+  letter.charCodeAt(0) > 31 && letter !== "\u007f" && !UNSAFE.has(letter);
+
+function decode(part: string) {
+  try {
+    return decodeURIComponent(part);
+  } catch {
+    return part;
+  }
+}
+
+/** A file name for a picture that came from an address: no folders, no characters a server could misread, 100 at most. */
+export function nameOf(source: string) {
+  if (/^(data|blob):/.test(source)) return "picture";
+  const last = source.split(/[?#]/)[0]!.split("/").pop() ?? "";
+  const name = [...decode(last)]
+    .map((letter) => (isSafe(letter) ? letter : "-"))
+    .join("");
+  return name.slice(-100) || "picture";
+}
+
 const ENDINGS: Record<string, string> = {
   "image/png": "png",
   "image/jpeg": "jpg",

@@ -32,9 +32,9 @@ Camadas: paleta > semântico > destaque e tons > componente. Componente nunca us
 | Tecla | `key-light` em cima e uma base sólida de `key-depth` embaixo, só desenhada (sombra), fora do layout: todo controle alinha pela face. Ao pressionar, desce 2px | Botões, Select, Kbd, botão deslizante |
 | Poço | `surface-sunken` + `well-shade` | Campos, trilhos, SegmentedControl |
 | Painel | `panel-sheen` sobre `surface-card` + `panel-edge` | Card, Window, StatTile |
-| LED | Ponto com `led` | Badge, StatusDot, Tag |
+| LED | Ponto com `led` | Badge, StatusDot, Tag, linha da DataTable |
 | Fósforo | Brilho na cor do destaque | Título de abertura, segmentos acesos, item ativo |
-| Tela | `scanlines` | Avatar, PosterCard, Terminal, Skeleton |
+| Tela | `scanlines` | Avatar, Cover, PosterCard, Terminal, Skeleton |
 
 `data-material="flat"` zera teclas, poços e painéis, para quem prefere tudo plano. Componente novo usa os tokens de material, nunca a sombra direto, ou o modo plano quebra.
 
@@ -53,7 +53,8 @@ Camadas: paleta > semântico > destaque e tons > componente. Componente nunca us
 | Abertura | `BootScreen` no lugar do app, só na primeira visita: `Logo size="xl"` com fósforo, log curto e um botão. Pular e entrar no mesmo lugar, dica de tecla só onde a tecla funciona, e nada se mexe com movimento reduzido |
 | Moldura | `AppShell`: barra em cima, lateral ao lado ou na gaveta, página e rodapé. Lateral `panel` em app, `plain` em página de texto |
 | Paleta de comandos | Campo grande em poço, grupos em Silkscreen, linha atual em `accent-deep`. Teclas no rodapé só com mouse e teclado |
-| Tabela de dados | Com `virtual`, linhas de altura igual e texto cortado com reticências. Cabeçalho em Silkscreen sobre `surface-raised`, preso no topo. Linha escolhida em `accent-deep`. Número à direita, com algarismos da mesma largura |
+| Tabela de dados | Com `virtual`, linhas de altura igual e texto cortado com reticências. Cabeçalho em Silkscreen sobre `surface-raised`, preso no topo. Linha escolhida em `accent-deep`. Número à direita, com algarismos da mesma largura. Linha que abre: traço de 1px em `border-strong` sob o nome, que vira 2px em `accent-text` no hover (no foco fica só o anel); cor da linha num LED quadrado antes do nome, com o lugar guardado nas linhas sem cor |
+| Capa | `Cover`: tela com scanlines no tom, iniciais em pixel com fósforo. Sozinha na página, `glow` acende por fora com sombra que desce, nunca halo parado. Como o hover do `PosterCard`, o brilho fica no material plano |
 | Gráfico | Grade de 1px, linha de 2px com brilho, barras em células acesas de 4px. Uma série usa o destaque; várias, a ordem `series-1` a `-5`. Texto nunca na cor da série, e tabela sempre junto |
 | Recorte de imagem | Janela com cantos de visor no destaque, o resto da foto escurecido atrás, terços só enquanto se move |
 | Menu | Item com uma coluna só à esquerda (ícone ou visto). Perigo em vermelho, no fim, depois de uma linha |

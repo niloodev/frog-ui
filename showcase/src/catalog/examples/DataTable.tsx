@@ -1,4 +1,4 @@
-import { DataTable, Stack, StatusDot, Text } from "@niloodev/frog-ui";
+import { DataTable, Stack, StatusDot, Text, toast } from "@niloodev/frog-ui";
 import { useMemo } from "react";
 
 export function Example() {
@@ -31,6 +31,53 @@ export function Example() {
         },
       ]}
     />
+  );
+}
+
+const GENRES = {
+  Puzzle: "#a06bff",
+  Racing: "#e0a43a",
+  Adventure: "#5fb4ff",
+} as const;
+
+const GAMES = [
+  { id: "1", title: "Hollow Pond", genre: "Puzzle", hours: 41 },
+  {
+    id: "2",
+    title: "Low Tide, the Director's Cut",
+    genre: "Racing",
+    hours: 12,
+  },
+  { id: "3", title: "Kelp", genre: "Adventure", hours: 7 },
+] as const;
+
+export function OpensRows() {
+  return (
+    <div style={{ width: "100%", maxWidth: "30rem" }}>
+      <DataTable
+        caption="Games"
+        rows={GAMES}
+        rowId={(game) => game.id}
+        onRowOpen={(game) => toast(`Opening ${game.title}`)}
+        rowColor={(game) => GENRES[game.genre]}
+        columns={[
+          {
+            id: "title",
+            label: "Title",
+            value: (game) => game.title,
+            overflow: "truncate",
+            width: "6rem",
+          },
+          { id: "genre", label: "Genre", value: (game) => game.genre },
+          {
+            id: "hours",
+            label: "Hours",
+            value: (game) => game.hours,
+            align: "end",
+          },
+        ]}
+      />
+    </div>
   );
 }
 

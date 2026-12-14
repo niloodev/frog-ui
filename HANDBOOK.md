@@ -149,7 +149,7 @@ Every field (`Input`, `Select`, `Combobox`, `DatePicker`, `ColorPicker`, `ImageC
 - `TagInput suggestions` adds a tag with one press; `Rating showLabel` shows the label like a field.
 - `ProgressBar`: leave `value` out while loading (it runs); use `ongoing` when the total is not known yet (it stays still).
 - `FileUpload` and `AvatarUpload` only collect files. Sending them, and the progress bar (`renderStatus`), are yours. `accept` and `maxSize` are a comfort: check again on the server.
-- `ImageCropper` lets the person choose a picture and cut it in place. `onFileChange` gets a new `File` (`outputWidth`, `outputType`, `quality`), and the native input holds it, so a plain form submit sends the cut picture. The new file carries no location or camera data, and an SVG becomes pixels. With `src` from another origin the picture shows but can only be changed or removed.
+- `ImageCropper` lets the person choose a picture and cut it in place. `onFileChange` gets a new `File` (`outputWidth`, `outputType`, `quality`), and the native input holds it, so a plain form submit sends the cut picture. The new file carries no location or camera data, and an SVG becomes pixels. `Adjust` also cuts again a picture that came ready in `src`: `data:` and `blob:` always work, another origin only with CORS (otherwise it says so). `aspect` shapes the empty area too, `size="sm"` fits an avatar or an icon, and `actions` holds one more button, such as "Search covers", in the bar and under the empty area.
 - Validate on blur or on submit, and say what to do in `error`: "Use at least 12 characters", not "Invalid".
 
 ## 8. Data
@@ -170,8 +170,15 @@ const columns = useMemo<DataColumn<Save>[]>(() => [
 - `value` is what sorting compares and what shows without `render`. `sortable` needs `value`. Missing values always sort last.
 - Keep `columns` and `rowId` stable (`useMemo`, module constants). Rows are memoized: choosing one only redraws that row, unless the columns change.
 - Server sorting: `sorted` + `sort` + `onSortChange`.
-- Many rows: `virtual` draws only the rows in sight (tested with 100,000). Every row gets the same height and long text is cut with an ellipsis. Columns have a floor (the name up to 12rem, end-aligned columns 6rem, the rest 9rem, or your `width`); below it the table scrolls sideways. The footer says which rows are in sight. Pages (`pageSize`) are the other way, when people need to say "page 3", and the only one past about 400,000 rows, where browsers stop growing a page.
+- Many rows: `virtual` draws only the rows in sight (tested with 100,000). Every row gets the same height and long text is cut with an ellipsis. Columns have a floor (the name up to 12rem, end-aligned columns 7rem, the rest 9rem, or your `width`); below it the table scrolls sideways. The footer says which rows are in sight. Pages (`pageSize`) are the other way, when people need to say "page 3", and the only one past about 400,000 rows, where browsers stop growing a page.
 - `caption` is required. Use `hideCaption` when a visible title is already next to it.
+- A column with long text takes `overflow`: `"truncate"` cuts it with an ellipsis (the whole `value` shows on hover) and takes the room the others leave; `"wrap"` breaks the line. `width` is then the narrowest it gets. Do not cap the width yourself. Without `overflow`, text stays on one line and the table scrolls sideways.
+- Open a row from anywhere on it with `onRowOpen` (a button) or `rowHref` (a link, so a new tab works). The first cell becomes that button or link, the one Tab stop of the row; the selection box and the controls of other cells keep their own press. The first column must not hold another control. Keep `onRowOpen` stable (`useCallback`).
+- `rowTone` or `rowColor` (any color, such as the color of a game) lights a dot before the name. Say the same in words in a cell: a color alone is not read.
+
+### Covers
+
+- `PosterCard` is the cover in a collection. For the cover alone, such as the poster of an item page, use `Cover`: the picture (`src`, with `alt` when the cover says something the title next to it does not), or initials over a screen in its `tone` or `color`. `glow` lights it from outside; `aspect` defaults to `3 / 4`. Its picture loads lazily: pass `loading="eager"` to the poster in sight when the page opens.
 
 ### Charts
 
@@ -196,8 +203,8 @@ The package does not clean what it receives, on purpose. You validate at the edg
 
 | Where | Risk | Do |
 |---|---|---|
-| `--frog-accent`, `--frog-tone`, `style`, `width`/`height` of `Skeleton`, `min` of `Grid`, `maxHeight` of `Terminal`, `color` of `PosterCard` and `FeaturedCard` | On the server React writes the text as it is: `red;position:fixed;...` becomes CSS | Accept only the expected shape, such as `/^#[0-9a-f]{6}$/i` |
-| `href` and `src` everywhere (links, `Breadcrumb`, `CommandPalette`, `Avatar`) | A link goes where its author wants; an image calls its owner's server | Accept only your own addresses or `https:` from known origins |
+| `--frog-accent`, `--frog-tone`, `style`, `width`/`height` of `Skeleton`, `min` of `Grid`, `maxHeight` of `Terminal`, `color` of `Cover`, `PosterCard` and `FeaturedCard`, `rowColor` of `DataTable` | On the server React writes the text as it is: `red;position:fixed;...` becomes CSS | Accept only the expected shape, such as `/^#[0-9a-f]{6}$/i` |
+| `href` and `src` everywhere (links, `Breadcrumb`, `CommandPalette`, `Avatar`, `rowHref` of `DataTable`) | A link goes where its author wants; an image calls its owner's server | Accept only your own addresses or `https:` from known origins |
 | Files (`FileUpload`, `ImageCropper`) | `accept` can be bypassed | Check type and size again on the server |
 
 ## 11. Writing the interface

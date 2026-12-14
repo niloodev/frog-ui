@@ -8,6 +8,7 @@
 @import "../components/atoms/Code/Code.styles.css";
 @import "../components/atoms/Container/Container.styles.css";
 @import "../components/atoms/CountUp/CountUp.styles.css";
+@import "../components/atoms/Cover/Cover.styles.css";
 @import "../components/atoms/Divider/Divider.styles.css";
 @import "../components/atoms/Field/Field.styles.css";
 @import "../components/atoms/FrogMark/FrogMark.styles.css";

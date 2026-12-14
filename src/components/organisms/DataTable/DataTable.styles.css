@@ -132,7 +132,7 @@
   border-bottom: 0;
 }
 
-.frog-table__row:hover {
+.frog-table__row:is(:hover, :has(.frog-table__open:focus-visible)) {
   --frog-table-ground: var(--frog-surface-raised);
 }
 
@@ -144,6 +144,7 @@
   padding: 0.25rem var(--frog-space-4);
   font-weight: 400;
   text-align: start;
+  white-space: nowrap;
 }
 
 th.frog-table__cell {
@@ -162,6 +163,84 @@ th.frog-table__cell {
 
 :is(.frog-table__head, .frog-table__cell)[data-align="center"] {
   text-align: center;
+}
+
+.frog-table__cell[data-overflow] {
+  min-width: 0;
+}
+
+.frog-table__cell[data-overflow="wrap"] {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+:is(.frog-table__head, .frog-table__cell)[data-overflow="truncate"] {
+  max-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.frog-table__row[data-opens] {
+  cursor: pointer;
+}
+
+.frog-table__open {
+  display: inline-flex;
+  max-width: 100%;
+  align-items: center;
+  margin: 0 -0.375rem;
+  padding: 0.25rem 0.375rem;
+  border: 0;
+  border-radius: var(--frog-radius-sm);
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: start;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.frog-table__label {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  box-shadow: inset 0 -1px var(--frog-table-rule, var(--frog-border-strong));
+}
+
+.frog-table__cell[data-overflow="wrap"] .frog-table__label {
+  white-space: normal;
+}
+
+.frog-table__row[data-opens]:hover .frog-table__open:not(:focus-visible) {
+  --frog-table-rule: var(--frog-accent-text);
+}
+
+.frog-table__row[data-opens]:hover
+  .frog-table__open:not(:focus-visible)
+  .frog-table__label {
+  box-shadow: inset 0 -2px var(--frog-table-rule);
+}
+
+.frog-table__open:focus-visible {
+  outline: var(--frog-focus-ring);
+  outline-offset: -2px;
+}
+
+.frog-table__mark[data-off] {
+  visibility: hidden;
+}
+
+.frog-table__mark {
+  flex: none;
+  display: inline-block;
+  width: 0.375rem;
+  height: 0.375rem;
+  margin-right: 0.625rem;
+  border-radius: 0;
+  background-color: var(--frog-tone);
+  box-shadow: var(--frog-led);
+  vertical-align: middle;
 }
 
 .frog-table[data-size="sm"] .frog-status-dot {
@@ -200,6 +279,10 @@ th.frog-table__cell {
 
 .frog-table__chosen > :only-child:empty {
   display: none;
+}
+
+.frog-table__chosen > [role="status"]:empty {
+  position: absolute;
 }
 
 .frog-table__cell[data-align="end"] > .frog-skeleton {
@@ -255,6 +338,10 @@ th.frog-table__cell {
 @media (forced-colors: active) {
   .frog-table__row[aria-selected="true"] > :first-child {
     border-left: 3px solid highlight;
+  }
+
+  .frog-table__mark {
+    border: 1px solid canvastext;
   }
 }
 

@@ -140,3 +140,70 @@ export const LongText: Story = {
     ),
   ],
 };
+
+const POND_COLORS: Record<string, string> = {
+  "Old mill": "#e0a43a",
+  "North reeds": "#4dea8a",
+  Station: "#5fb4ff",
+  "Low tide": "#c77dff",
+};
+
+export const OpensRows: Story = {
+  args: {
+    selectable: true,
+    onRowOpen: () => undefined,
+    rowColor: ({ pond }) => POND_COLORS[pond],
+  },
+};
+export const OpensLinks: Story = {
+  args: {
+    rowHref: ({ id }) => `#${id}`,
+    rowTone: ({ weight }) => (weight > 60 ? "warning" : undefined),
+  },
+};
+export const OpensVirtualRows: Story = {
+  tags: ["heavy", "!autodocs"],
+  args: {
+    rows: frogs(10_000),
+    virtual: true,
+    selectable: true,
+    size: "sm",
+    rowHref: ({ id }) => `#${id}`,
+    rowColor: ({ pond }) => POND_COLORS[pond],
+  },
+};
+
+const longNames = frogs(6).map((frog, index) => ({
+  ...frog,
+  name:
+    index % 2
+      ? `${frog.name}, who sings every night by the old water mill until dawn`
+      : frog.name,
+}));
+
+export const NarrowColumns: Story = {
+  args: {
+    rows: longNames,
+    onRowOpen: () => undefined,
+    rowColor: ({ pond }) => POND_COLORS[pond],
+    columns: [
+      { ...columns[0]!, overflow: "truncate", width: "7rem" },
+      { ...columns[1]!, overflow: "wrap", width: "5rem" },
+      ...columns.slice(2),
+    ],
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: "40rem" }}>
+        <Story />
+      </div>
+    ),
+  ],
+};
+export const WrappedNames: Story = {
+  args: {
+    rows: longNames,
+    columns: [{ ...columns[0]!, overflow: "wrap" }, ...columns.slice(1)],
+  },
+  decorators: NarrowColumns.decorators,
+};

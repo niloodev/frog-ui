@@ -17,6 +17,7 @@ export const ALIASES: Record<string, readonly string[]> = {
   Container: ["wrapper"],
   ContextMenu: ["right click"],
   CopyField: ["clipboard"],
+  Cover: ["poster", "artwork", "thumbnail", "placeholder"],
   DataTable: ["grid", "table", "spreadsheet", "sort"],
   DatePicker: ["date", "calendar"],
   DescriptionList: ["definition", "key value", "facts"],

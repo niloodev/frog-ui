@@ -1,3 +1,5 @@
+import type { MouseEvent } from "react";
+
 import type { DataColumn, DataSort } from "./DataTable.types";
 
 const order = new Intl.Collator(undefined, {
@@ -49,3 +51,54 @@ export function nextSort(sort: DataSort | null, id: string): DataSort | null {
 
 export const writeValue = (value: Comparable) =>
   value instanceof Date ? value.toLocaleDateString() : String(value ?? "");
+
+const CONTROLS = [
+  "a",
+  "button",
+  "input",
+  "select",
+  "textarea",
+  "label",
+  "summary",
+  "[contenteditable]",
+  '[tabindex]:not([tabindex="-1"])',
+  ...["button", "checkbox", "link", "menuitem", "switch", "slider", "tab"].map(
+    (role) => `[role="${role}"]`,
+  ),
+  ".frog-table__check",
+].join(", ");
+
+/** The control the press landed on inside the row, if any: those keep their own press. */
+function controlIn(row: HTMLElement, target: EventTarget | null) {
+  const control = target instanceof Element ? target.closest(CONTROLS) : null;
+  return control && row.contains(control) ? control : null;
+}
+
+/**
+ * Hands a press on the row to the button or link that opens it, keeping Ctrl, Shift and the middle button.
+ * Skips presses on other controls and the end of a text selection.
+ */
+export function openFromRow(event: MouseEvent<HTMLElement>) {
+  const row = event.currentTarget;
+  if (event.button > 1 || controlIn(row, event.target)) return;
+  if (row.ownerDocument.getSelection()?.toString()) return;
+  const opener = row.querySelector<HTMLElement>(".frog-table__open");
+  if (!opener) return;
+  event.stopPropagation();
+  if (event.button === 1) {
+    if (opener instanceof HTMLAnchorElement) {
+      window.open(opener.href, "_blank", "noopener");
+    }
+    return;
+  }
+  opener.dispatchEvent(
+    new MouseEvent("click", {
+      bubbles: true,
+      cancelable: true,
+      ctrlKey: event.ctrlKey,
+      metaKey: event.metaKey,
+      shiftKey: event.shiftKey,
+      altKey: event.altKey,
+    }),
+  );
+}

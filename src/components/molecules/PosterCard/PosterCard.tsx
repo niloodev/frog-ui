@@ -1,4 +1,5 @@
-import { cx, initialsOf, toneClass, toneStyle } from "@/tools";
+import { Cover } from "@/components/atoms";
+import { cx, toneClass, toneStyle } from "@/tools";
 
 import type { PosterCardProps } from "./PosterCard.types";
 
@@ -34,17 +35,17 @@ export function PosterCard({
       style={toneStyle(color, style)}
       {...props}
     >
-      <div className="frog-poster__cover">
-        <span
-          className={art ? "frog-poster__art" : "frog-poster__initials"}
-          aria-hidden="true"
-        >
-          {art ?? initialsOf(title)}
-        </span>
-        {src && <img src={src} alt="" className="frog-poster__image" />}
+      <Cover
+        title={title}
+        src={src}
+        art={art}
+        tone={tone}
+        color={color}
+        className="frog-poster__cover"
+      >
         {badge && <div className="frog-poster__badge">{badge}</div>}
         {corner && <div className="frog-poster__corner">{corner}</div>}
-      </div>
+      </Cover>
       <div className="frog-poster__body">
         <Title className="frog-poster__title" title={title}>
           {href ? (

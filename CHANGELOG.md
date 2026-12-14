@@ -4,6 +4,23 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Added
+
+- `Cover`: the cover of an item on its own, with its picture (loaded lazily) or its initials over a screen in its color, and `glow` to light it from outside.
+- `onRowOpen` and `rowHref` on `DataTable`: a press anywhere on a row opens it, through a button or a link in the cell that names the row. The selection box and the controls of other cells keep their own press, and Tab still stops once per row.
+- `rowTone` and `rowColor` on `DataTable`: a lit dot before the name of each row.
+- `overflow` on the columns of `DataTable`: `truncate` cuts long text with an ellipsis and keeps it whole on hover, `wrap` breaks the line.
+- The adjust button of `ImageCropper` also cuts again a picture that came ready in `src`, such as a `data:` address.
+- `size="sm"` on `ImageCropper`, for an avatar or an icon, and `actions`, for one more button in its bar and under the empty area.
+
+### Changed
+
+- The empty area and the stage of `ImageCropper` take the shape of `aspect`, up to a height, instead of always lying down. A square cropper is now square.
+- Cells of `DataTable` keep their text on one line, so rows keep one height and a narrow table scrolls sideways. Use `overflow: "wrap"` on a column to break its lines.
+- In a `virtual` `DataTable`, the column that names the row takes the room left, and the others stay at their floor (now 7rem for end-aligned columns).
+- An `ImageCropper` with a tall `aspect` shows icon buttons in its bar, like `size="sm"`, so they fit.
+- `PosterCard` draws its cover with `Cover`, so `art` drawn in `currentColor` now takes the color of its tone. With one CSS file per component, import `css/cover.css` along with `css/poster-card.css`.
+
 ## [0.2.0] - 2026-12-13
 
 ### Added
