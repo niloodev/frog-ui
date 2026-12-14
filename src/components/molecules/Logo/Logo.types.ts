@@ -6,7 +6,7 @@ export interface LogoProps extends Omit<
 > {
   /** Name written beside the mark. */
   name: string;
-  /** Replaces the frog. */
+  /** Replaces the frog. An `svg` or `img` fills the tile, whatever its own size. */
   mark?: ReactNode;
   /** `xl` is for an opening screen. */
   size?: "sm" | "md" | "lg" | "xl";

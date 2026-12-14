@@ -58,3 +58,22 @@ export const LongText: Story = {
 };
 export const WithError: Story = { args: { error: "Choose a cover" } };
 export const Disabled: Story = { args: { disabled: true } };
+export const CompactNarrowWithAction: Story = {
+  decorators: [
+    (Story) => (
+      <div style={{ width: "12rem" }}>
+        <Story />
+      </div>
+    ),
+  ],
+  args: {
+    label: "Icon",
+    size: "sm",
+    hint: "Square, up to 1\u00a0MB",
+    actions: (
+      <Button size="sm" variant="secondary" icon={<SearchIcon />}>
+        Search
+      </Button>
+    ),
+  },
+};

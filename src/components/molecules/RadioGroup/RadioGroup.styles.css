@@ -9,7 +9,7 @@
 }
 
 .frog-radio-group__label {
-  margin-bottom: 0.4375rem;
+  margin-bottom: var(--frog-field-gap);
   padding: 0;
   color: var(--frog-text-body);
   font-family: var(--frog-font-label);

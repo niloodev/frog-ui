@@ -15,8 +15,10 @@ export interface RatingProps extends Omit<
   /** Shows the value, decimals included, without letting anyone change it. */
   readOnly?: boolean;
   disabled?: boolean;
-  /** Picking the chosen score again takes it back to zero, as when nothing was rated. */
+  /** Picking the chosen score again (a press, or Space), Delete or Backspace take it back to zero, as when nothing was rated. */
   clearable?: boolean;
+  /** Words for a score of zero, announced and shown with `showValue`. Defaults to "No rating". */
+  emptyLabel?: string;
   /** Shows the label above the stars, like the label of a field. */
   showLabel?: boolean;
   /** Shows the number beside the stars. */

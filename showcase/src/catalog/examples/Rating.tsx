@@ -1,4 +1,4 @@
-import { Rating, Stack } from "@niloodev/frog-ui";
+import { NumberInput, Rating, Stack } from "@niloodev/frog-ui";
 
 export function Example() {
   return <Rating label="Your rating" defaultValue={4} showValue clearable />;
@@ -24,4 +24,19 @@ export function Sizes() {
 
 export function WithLabel() {
   return <Rating label="Your rating" defaultValue={3} showLabel clearable />;
+}
+
+export function NoScoreYet() {
+  return (
+    <Rating label="Your rating" showValue clearable emptyLabel="Not rated" />
+  );
+}
+
+export function BesideAField() {
+  return (
+    <Stack direction="row" gap={5}>
+      <NumberInput label="Year" defaultValue={2026} />
+      <Rating label="Rating" showLabel clearable defaultValue={4} />
+    </Stack>
+  );
 }

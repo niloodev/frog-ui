@@ -7,6 +7,16 @@ export function Example() {
       aspect={16 / 9}
       maxSize={5 * 1024 * 1024}
       hint="PNG or JPG, up to 5 MB"
+      actions={
+        <Button
+          size="sm"
+          variant="secondary"
+          icon={<ImageIcon />}
+          onClick={(event) => void tryPicture(event.currentTarget)}
+        >
+          Try it with a pond
+        </Button>
+      }
     />
   );
 }
@@ -25,7 +35,7 @@ export function TallWithAction() {
       label="Cover"
       aspect={2 / 3}
       actions={
-        <Button size="sm" variant="ghost" icon={<SearchIcon />}>
+        <Button size="sm" variant="secondary" icon={<SearchIcon />}>
           Search covers
         </Button>
       }
@@ -73,17 +83,4 @@ async function tryPicture(button: HTMLElement) {
   box.items.add(new File([blob], "pond.png", { type: "image/png" }));
   field.files = box.files;
   field.dispatchEvent(new Event("change", { bubbles: true }));
-}
-
-export function Sample() {
-  return (
-    <Button
-      size="sm"
-      variant="secondary"
-      icon={<ImageIcon />}
-      onClick={(event) => void tryPicture(event.currentTarget)}
-    >
-      Try it with a pond
-    </Button>
-  );
 }

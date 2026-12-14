@@ -65,8 +65,13 @@
 .frog-input__suffix {
   display: inline-flex;
   flex: none;
+  gap: var(--frog-space-1);
   align-items: center;
   color: var(--frog-text-dim);
+}
+
+.frog-input .frog-input__suffix :focus-visible {
+  outline-offset: -2px;
 }
 
 .frog-input__control {

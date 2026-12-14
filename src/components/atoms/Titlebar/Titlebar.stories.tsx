@@ -1,6 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { StatusDot, Text } from "@/components/atoms";
+import {
+  SquareIcon,
+  IconButton,
+  MinusIcon,
+  StatusDot,
+  Text,
+  XIcon,
+} from "@/components/atoms";
 
 import { Titlebar } from "./Titlebar";
 
@@ -48,3 +55,20 @@ export const LongTitle: Story = {
   },
 };
 export const EmptyTitle: Story = { args: { title: "" } };
+export const FlushWindowButtons: Story = {
+  args: {
+    title: "Vee",
+    dots: false,
+    flush: true,
+    aside: (
+      <>
+        <StatusDot tone="success">Synced</StatusDot>
+        <div>
+          <IconButton label="Minimize" icon={<MinusIcon />} />
+          <IconButton label="Maximize" icon={<SquareIcon />} />
+          <IconButton label="Close" icon={<XIcon />} />
+        </div>
+      </>
+    ),
+  },
+};

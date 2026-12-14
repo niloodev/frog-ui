@@ -1,6 +1,7 @@
 "use client";
 
-import { useId, useImperativeHandle, useRef, useState } from "react";
+import { useEffect, useId, useImperativeHandle, useRef, useState } from "react";
+import type { KeyboardEvent } from "react";
 
 import { useControllableState, useFormReset } from "@/hooks";
 
@@ -42,6 +43,22 @@ export function useRating({
     setResets((count) => count + 1);
   });
 
+  const focusesFirst = useRef(false);
+  useEffect(() => {
+    if (!focusesFirst.current) return;
+    focusesFirst.current = false;
+    if (current === 0) {
+      elementRef.current
+        ?.querySelector<HTMLInputElement>(".frog-rating__input")
+        ?.focus();
+    }
+  }, [current]);
+
+  const clear = () => {
+    focusesFirst.current = true;
+    setCurrent(0);
+  };
+
   const stars = Array.from({ length: max }, (_, index) => ({
     score: index + 1,
     fill: Math.min(1, Math.max(0, current - index)),
@@ -55,10 +72,22 @@ export function useRating({
     current,
     max,
     groupName: name ?? id,
-    select: (score: number) => setCurrent(score),
+    select: (score: number) => {
+      focusesFirst.current = false;
+      setCurrent(score);
+    },
     /** A press on the score already chosen takes it back to zero, when clearable. */
     pressAgain: (isChosen: boolean) => {
-      if (clearable && isChosen) setCurrent(0);
+      if (clearable && isChosen) clear();
     },
+    /** Delete and Backspace clear; Space clears the chosen score, as some engines send no click for it. Enter still sends the form. */
+    clearByKey: (event: KeyboardEvent<HTMLInputElement>, isChosen: boolean) => {
+      if (!clearable) return;
+      const erases = event.key === "Delete" || event.key === "Backspace";
+      if (!erases && !(event.key === " " && isChosen)) return;
+      event.preventDefault();
+      clear();
+    },
+    statusId: `${id}-status`,
   };
 }

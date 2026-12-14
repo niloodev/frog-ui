@@ -61,6 +61,7 @@ export function ImageCropper({
     tooLarge = `Choose one up to ${writeSize(maxSize ?? 0)}`,
     broken = "That picture does not open. Try another",
     unreachable = "This picture cannot be cut again here. Press Change to pick the file",
+    release = "Release to use it",
   } = labels;
   const autoId = useId();
   const controlId = id ?? autoId;
@@ -101,10 +102,6 @@ export function ImageCropper({
       className={cx("frog-image-cropper", className)}
       data-size={size}
       style={{ "--frog-crop-aspect": aspect } as CSSProperties}
-      after={
-        phase === "empty" &&
-        actions && <div className="frog-image-cropper__more">{actions}</div>
-      }
     >
       <div
         role="group"
@@ -113,6 +110,7 @@ export function ImageCropper({
         data-phase={phase}
         data-shape={shape}
         data-invalid={Boolean(problem) || undefined}
+        data-over={(phase === "empty" && cropper.over) || undefined}
         aria-disabled={props.disabled || undefined}
         className={cx(
           "frog-image-cropper__frame",
@@ -129,6 +127,19 @@ export function ImageCropper({
           data-start={phase === "empty" || undefined}
           {...fieldAria(controlId, { hint, error: problem }, props)}
           className="frog-file-upload__input frog-image-cropper__input"
+          onDragEnter={(event) => {
+            props.onDragEnter?.(event);
+            if (event.dataTransfer.types.includes("Files"))
+              cropper.setOver(true);
+          }}
+          onDragLeave={(event) => {
+            props.onDragLeave?.(event);
+            cropper.setOver(false);
+          }}
+          onDrop={(event) => {
+            props.onDrop?.(event);
+            cropper.setOver(false);
+          }}
           onChange={(event) => {
             onChange?.(event);
             cropper.pick(event.target.files?.[0]);
@@ -139,7 +150,7 @@ export function ImageCropper({
             <ImageIcon size="2rem" className="frog-file-upload__icon" />
             <span className="frog-file-upload__text">
               <span className="frog-file-upload__prompt">{prompt}</span>{" "}
-              <span>{details}</span>
+              <span>{cropper.over ? release : details}</span>
             </span>
           </>
         )}
@@ -205,6 +216,9 @@ export function ImageCropper({
           </>
         )}
       </div>
+      {phase === "empty" && actions && (
+        <div className="frog-image-cropper__more">{actions}</div>
+      )}
     </Field>
   );
 }

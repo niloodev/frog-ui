@@ -17,7 +17,7 @@ Camadas: paleta > semântico > destaque e tons > componente. Componente nunca us
 | Tom do componente | classe `frog-tone-<tom>` define `tone`, `tone-on`, `tone-dim`, `tone-deep`, `tone-glow`, `tone-text` para texto e `tone-lit` para o que acende |
 | Tipo | `font-mono` (JetBrains Mono: tudo que se lê), `font-pixel` (VT323: títulos e números grandes), `font-label` (Silkscreen: selos, rótulos curtos e chamadas). Escalas `text-*`, `label-*` e `pixel-*`. Enquanto as fontes chegam, reservas do mesmo tamanho (`Frog * Fallback` em `fonts.css`), medidas por `node scripts/font-metrics.mjs` |
 | Séries | `series-1` a `series-5`, na ordem que melhor se separa para daltônicos |
-| Espaço | `space-1` a `space-9`, base de 4px. Altura de controle: `control-sm`, `-md`, `-lg` |
+| Espaço | `space-1` a `space-9`, base de 4px. Altura de controle: `control-sm`, `-md`, `-lg`. `field-gap` (7px, exceção à base desde a etapa 1) entre o rótulo e o controle (`Field`, `RadioGroup`, `Rating showLabel`) |
 | Forma | `radius-sm` 3px (controles), `-md` 5px (cartões), `-lg` 8px (janelas), `-full` (pontos e trilhos) |
 | Movimento | `dur-fast` 110ms, `-med` 200ms, `-slow` 320ms, `ease-out`. Com movimento reduzido viram ~0 |
 | Foco | `outline: var(--frog-focus-ring)`, com `outline-offset`. Campo: halo `accent-glow`, e `danger-glow` com erro |
@@ -51,6 +51,7 @@ Camadas: paleta > semântico > destaque e tons > componente. Componente nunca us
 | Lista que abre | `surface-raised`, `border-strong`, `radius-md`, base de `key-depth` e `shadow-lg`. O item com o foco (no menu) ou ativo (na lista de opções) usa `surface-well` e o anel `focus-ring` por dentro, como na `NavList`; no menu, o anel só aparece com o teclado e é vermelho no item de perigo; o escolhido, `accent-deep` e o visto. Classe `frog-popup` para a entrada |
 | Modal | `<dialog>` com a classe `frog-modal`: painel com o fio do fósforo na borda de onde nasce, título em pixel, rodapé em `surface-raised`. Fundo em `overlay` com scanlines |
 | Abertura | `BootScreen` no lugar do app, só na primeira visita: `Logo size="xl"` com fósforo, log curto e um botão. Pular e entrar no mesmo lugar, dica de tecla só onde a tecla funciona, e nada se mexe com movimento reduzido |
+| Janela sem moldura | `flush` na `Titlebar` e na `Topbar` (`titlebarProps` da `Window`, `topbarProps` do `AppShell`): só o último grupo do fim encosta na borda e enche a altura, com botões retos, sem base de tecla, foco por dentro, hover um degrau acima e o último (fechar) em `danger`. O clique no vazio e no título chega à barra, para a região de arraste |
 | Moldura | `AppShell`: barra em cima, lateral ao lado ou na gaveta, página e rodapé. Lateral `panel` em app, `plain` em página de texto |
 | Paleta de comandos | Campo grande em poço, grupos em Silkscreen, linha atual em `accent-deep`. Teclas no rodapé só com mouse e teclado |
 | Tabela de dados | Com `virtual`, linhas de altura igual e texto cortado com reticências. Cabeçalho em Silkscreen sobre `surface-raised`, preso no topo. Linha escolhida em `accent-deep`. Número à direita, com algarismos da mesma largura. Linha que abre: traço de 1px em `border-strong` sob o nome, que vira 2px em `accent-text` no hover (no foco fica só o anel); cor da linha num LED quadrado antes do nome, com o lugar guardado nas linhas sem cor |

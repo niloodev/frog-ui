@@ -1,4 +1,14 @@
-import { NavList, Stack, StatusDot, Titlebar } from "@niloodev/frog-ui";
+import {
+  IconButton,
+  MinusIcon,
+  NavList,
+  Stack,
+  SquareIcon,
+  StatusDot,
+  Titlebar,
+  Window,
+  XIcon,
+} from "@niloodev/frog-ui";
 import { useState } from "react";
 
 export function Example() {
@@ -33,4 +43,23 @@ export function Example() {
 
 export function WithoutDots() {
   return <Titlebar title="logs" dots={false} />;
+}
+
+export function WindowButtons() {
+  return (
+    <Window
+      title="Vee"
+      titlebarProps={{ flush: true, dots: false }}
+      aside={
+        <div>
+          <IconButton label="Minimize" icon={<MinusIcon />} />
+          <IconButton label="Maximize" icon={<SquareIcon />} />
+          <IconButton label="Close" icon={<XIcon />} />
+        </div>
+      }
+      style={{ width: "100%", maxWidth: "32rem" }}
+    >
+      The buttons reach the edge and fill the bar.
+    </Window>
+  );
 }

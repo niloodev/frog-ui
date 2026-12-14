@@ -56,4 +56,6 @@ export interface ImageCropperLabels {
   broken?: string;
   /** When `src` cannot be read to cut it again. */
   unreachable?: string;
+  /** In place of `details` while a file is dragged over the empty area. */
+  release?: string;
 }

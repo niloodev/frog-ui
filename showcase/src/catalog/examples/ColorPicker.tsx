@@ -1,4 +1,5 @@
-import { ColorPicker } from "@niloodev/frog-ui";
+import { ColorPicker, IconButton, UndoIcon } from "@niloodev/frog-ui";
+import { useState } from "react";
 
 export function Example() {
   return (
@@ -19,4 +20,23 @@ export function Example() {
 
 export function InAField() {
   return <ColorPicker label="Lily pad" defaultValue="#e16bd0" />;
+}
+
+export function WithAction() {
+  const [color, setColor] = useState("#e16bd0");
+  return (
+    <ColorPicker
+      label="Color of the game"
+      value={color}
+      onValueChange={setColor}
+      suffix={
+        <IconButton
+          label="Back to the default"
+          icon={<UndoIcon />}
+          size="sm"
+          onClick={() => setColor("#4ee98a")}
+        />
+      }
+    />
+  );
 }

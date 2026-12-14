@@ -11,7 +11,7 @@ export function FeaturedCard({
   caption,
   src,
   art,
-  tone = "accent",
+  tone,
   color,
   action,
   href,
@@ -27,7 +27,7 @@ export function FeaturedCard({
     <article
       className={cx(
         "frog-featured",
-        toneClass(tone),
+        toneClass(tone ?? "accent"),
         Boolean(href || onSelect) && "frog-featured--interactive",
         className,
       )}
@@ -45,7 +45,12 @@ export function FeaturedCard({
       )}
       {src && <img src={src} alt="" className="frog-featured__image" />}
       {src && <span className="frog-featured__veil" aria-hidden="true" />}
-      <div className="frog-featured__head">
+      <div
+        className={cx(
+          "frog-featured__head",
+          color && (tone ? toneClass(tone) : "frog-featured__head--plain"),
+        )}
+      >
         {icon && (
           <span className="frog-featured__icon" aria-hidden="true">
             {icon}

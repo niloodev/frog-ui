@@ -12,6 +12,7 @@ export function Window({
   footer,
   flush = false,
   active = false,
+  titlebarProps,
   className,
   children,
   ...props
@@ -24,7 +25,12 @@ export function Window({
       className={cx("frog-window", active && "frog-window--active", className)}
       {...props}
     >
-      <Titlebar title={title} titleId={titleId} aside={aside} />
+      <Titlebar
+        {...titlebarProps}
+        title={title}
+        titleId={titleId}
+        aside={aside}
+      />
       <div
         className={cx("frog-window__body", flush && "frog-window__body--flush")}
       >

@@ -74,6 +74,7 @@ export function useImageCropper({
   const round = useRef(0);
   const download = useRef<AbortController>(null);
   const [isCutting, setIsCutting] = useState(false);
+  const [over, setOver] = useState(false);
   /** Drops what is still on its way: a cut being drawn or a picture being fetched. */
   const stop = () => {
     round.current += 1;
@@ -116,8 +117,11 @@ export function useImageCropper({
     cut,
     current,
     problem,
+    over,
+    setOver,
     openPicker: () => inputRef.current?.click(),
     pick: (file?: File) => {
+      setOver(false);
       keep(cut?.file);
       if (!file) return;
       stop();

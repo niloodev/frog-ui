@@ -1,7 +1,7 @@
 .frog-field {
   display: flex;
   flex-direction: column;
-  gap: 0.4375rem;
+  gap: var(--frog-field-gap);
   min-width: 0;
   font-family: var(--frog-font-mono);
 }

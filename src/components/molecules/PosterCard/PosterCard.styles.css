@@ -11,7 +11,7 @@
 }
 
 .frog-poster[data-colored] {
-  border-color: color-mix(in srgb, var(--frog-tone) 60%, transparent);
+  border-color: color-mix(in srgb, var(--frog-tone-lit) 60%, transparent);
 }
 
 .frog-poster--interactive {
@@ -21,10 +21,11 @@
 }
 
 .frog-poster--interactive:hover {
-  border-color: var(--frog-tone);
+  border-color: var(--frog-tone-lit);
   box-shadow:
     var(--frog-shadow-md),
-    0 0 26px color-mix(in srgb, var(--frog-tone) 16%, transparent);
+    0 0 0 1px var(--frog-tone-lit),
+    0 0 26px color-mix(in srgb, var(--frog-tone-lit) 22%, transparent);
   transform: translateY(calc(-1 * var(--frog-lift)));
 }
 
@@ -62,6 +63,10 @@
   background: color-mix(in srgb, var(--frog-black) 78%, transparent);
   color: var(--frog-tone-text);
   font-size: var(--frog-text-xs);
+}
+
+.frog-poster__corner--plain {
+  color: var(--frog-text-strong);
 }
 
 .frog-poster__body {

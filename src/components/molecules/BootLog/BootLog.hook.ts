@@ -4,7 +4,10 @@ import { useEffect, useRef, useState } from "react";
 
 import type { BootLogProps } from "./BootLog.types";
 
-type BootLogHookProps = Pick<BootLogProps, "interval" | "delay" | "onDone"> & {
+type BootLogHookProps = Pick<
+  BootLogProps,
+  "interval" | "delay" | "onDone" | "onLine"
+> & {
   total: number;
 };
 
@@ -13,14 +16,17 @@ export function useBootLog({
   interval = 320,
   delay = 500,
   onDone,
+  onLine,
 }: BootLogHookProps) {
   const [count, setCount] = useState(0);
   const shownRef = useRef(0);
   const onDoneRef = useRef(onDone);
+  const onLineRef = useRef(onLine);
 
   useEffect(() => {
     onDoneRef.current = onDone;
-  }, [onDone]);
+    onLineRef.current = onLine;
+  }, [onDone, onLine]);
 
   useEffect(() => {
     const still = window.matchMedia?.(
@@ -31,8 +37,11 @@ export function useBootLog({
     let timer: ReturnType<typeof setTimeout>;
 
     const next = () => {
-      shownRef.current = still || interval === 0 ? total : shownRef.current + 1;
-      setCount(shownRef.current);
+      const shown =
+        still || interval === 0 ? total : Math.min(total, shownRef.current + 1);
+      if (shown > shownRef.current) onLineRef.current?.(shown);
+      shownRef.current = shown;
+      setCount(shown);
       if (shownRef.current < total) timer = setTimeout(next, interval);
       else onDoneRef.current?.();
     };

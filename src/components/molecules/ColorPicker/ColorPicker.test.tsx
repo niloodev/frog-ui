@@ -8,6 +8,26 @@ import { readColor, toHex, toHsv } from "./ColorPicker.utils";
 const field = () => screen.getByRole("textbox", { name: "Phosphor" });
 
 describe("ColorPicker", () => {
+  it("puts an action of its own before the button of the colors", async () => {
+    const onClear = vi.fn();
+    const { rerender } = render(
+      <ColorPicker
+        label="Phosphor"
+        suffix={<button onClick={onClear}>Clear</button>}
+      />,
+    );
+    const clear = screen.getByRole("button", { name: "Clear" });
+
+    expect(clear.nextElementSibling).toHaveAccessibleName("Open the colors");
+    await userEvent.click(clear);
+    expect(onClear).toHaveBeenCalledOnce();
+
+    rerender(
+      <ColorPicker inline label="Phosphor" suffix={<button>Clear</button>} />,
+    );
+    expect(screen.getByRole("button", { name: "Clear" })).toBeVisible();
+  });
+
   it("only tells whole colors, whatever the way they are typed", async () => {
     const onValueChange = vi.fn();
     render(<ColorPicker label="Phosphor" onValueChange={onValueChange} />);

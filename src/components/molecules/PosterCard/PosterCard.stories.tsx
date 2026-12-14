@@ -60,3 +60,13 @@ export const OwnColor: Story = {
   decorators: narrow,
   args: { color: "#a06bff", onSelect: () => undefined },
 };
+export const DarkColor: Story = {
+  decorators: narrow,
+  args: {
+    title: "Hollow Deep",
+    subtitle: "Native",
+    color: "#2a0a4a",
+    corner: <PlayIcon />,
+    onSelect: () => undefined,
+  },
+};

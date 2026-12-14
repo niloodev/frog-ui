@@ -132,6 +132,7 @@ Every field (`Input`, `Select`, `Combobox`, `DatePicker`, `ColorPicker`, `ImageC
 - The same `sidebar` element is drawn beside the page from 60rem and inside a drawer below that. Keep state that must survive (a filter text, a selection) **outside** of the sidebar, in the parent.
 - Put `CommandPalette` in `actions` (or anywhere outside the sidebar), never inside it: on narrow screens the sidebar is hidden.
 - The bar is sticky. Add `scroll-padding-top: 3.5rem` to `html` so it never covers the focused element.
+- For a window without a frame (such as Tauri), pass `topbarProps={{ flush: true, "data-tauri-drag-region": true }}` and put the window buttons last in `actions`, **grouped in one element** (`<div>{minimize}{maximize}{close}</div>`): that group reaches the right edge and fills the height, square, while the other actions keep their look. Presses on the empty bar and on the title reach the `<header>`, where the drag attribute is. Use ghost `IconButton`s (the default) there. `Titlebar flush` does the same with the last element of `aside`, and `Window titlebarProps={{ flush: true, dots: false }}` gives it to a whole window. The last button of the group (close) turns red on hover.
 - `NavList iconsOnly` and a collapsed `Sidebar` need an `icon` on every item.
 - `CommandPalette` items: `group`, `icon`, `note`, `keywords` (synonyms people will type), `href` or `onSelect`, and `searchOnly` for things that should only appear when searched. `shortcut` only draws keys: listening to them is your job.
 
@@ -139,6 +140,7 @@ Every field (`Input`, `Select`, `Combobox`, `DatePicker`, `ColorPicker`, `ImageC
 
 - `BootScreen` is the first screen of an app, drawn **in place of** the app, not over it: `{isIn ? <App /> : <BootScreen fullscreen title={<Logo name="POND" size="xl" />} lines={lines} onEnter={() => setIsIn(true)} />}`. Show it once (remember the visit), keep the log short, and move the focus into the app in `onEnter`.
 - `Window` already draws a `Titlebar`. Use `Titlebar` alone only on top of a panel of your own.
+- To follow a `BootLog` from outside (a progress bar), use `onLine`, which gets how many lines are shown, and keep its `interval` and `reserve`.
 - `Terminal` already has a `TerminalPrompt` when `onCommand` is set. Use `TerminalPrompt` alone for a single command line; Enter never sends the form around it.
 - Give a `Terminal` that keeps growing a `maxHeight` (`"22rem"`): the lines scroll inside and follow the last one.
 
@@ -146,10 +148,11 @@ Every field (`Input`, `Select`, `Combobox`, `DatePicker`, `ColorPicker`, `ImageC
 
 - Dates are strings `YYYY-MM-DD`, without time or time zone (`DatePicker`, `Calendar`).
 - Colors from `ColorPicker` are always `#rrggbb` in lower case, or `""`. Half typed text is never reported. Give `swatches` a `label` (`{ value: "#a06bff", label: "Purple" }`) so screen readers say a name, not a code.
-- `TagInput suggestions` adds a tag with one press; `Rating showLabel` shows the label like a field.
+- `TagInput suggestions` adds a tag with one press; `Rating showLabel` shows the label like a field. `Rating clearable` clears with a press or Space on the chosen score, Delete or Backspace (Enter still sends the form); translate `emptyLabel` with the rest.
+- `ColorPicker suffix` holds one action at the end of the field, such as going back to the default color (`UndoIcon`). Use a ghost `IconButton` (the default), and do not disable it when its work is done: the focus would fall to the page.
 - `ProgressBar`: leave `value` out while loading (it runs); use `ongoing` when the total is not known yet (it stays still).
 - `FileUpload` and `AvatarUpload` only collect files. Sending them, and the progress bar (`renderStatus`), are yours. `accept` and `maxSize` are a comfort: check again on the server.
-- `ImageCropper` lets the person choose a picture and cut it in place. `onFileChange` gets a new `File` (`outputWidth`, `outputType`, `quality`), and the native input holds it, so a plain form submit sends the cut picture. The new file carries no location or camera data, and an SVG becomes pixels. `Adjust` also cuts again a picture that came ready in `src`: `data:` and `blob:` always work, another origin only with CORS (otherwise it says so). `aspect` shapes the empty area too, `size="sm"` fits an avatar or an icon, and `actions` holds one more button, such as "Search covers", in the bar and under the empty area.
+- `ImageCropper` lets the person choose a picture and cut it in place. `onFileChange` gets a new `File` (`outputWidth`, `outputType`, `quality`), and the native input holds it, so a plain form submit sends the cut picture. The new file carries no location or camera data, and an SVG becomes pixels. `Adjust` also cuts again a picture that came ready in `src`: `data:` and `blob:` always work, another origin only with CORS (otherwise it says so). `aspect` shapes the empty area too, `size="sm"` fits an avatar or an icon, and `actions` holds one more button, such as "Search covers", in the bar and right under the empty area. While a file is dragged over the empty area it lights up and says `labels.release`.
 - Validate on blur or on submit, and say what to do in `error`: "Use at least 12 characters", not "Invalid".
 
 ## 8. Data
@@ -179,6 +182,8 @@ const columns = useMemo<DataColumn<Save>[]>(() => [
 ### Covers
 
 - `PosterCard` is the cover in a collection. For the cover alone, such as the poster of an item page, use `Cover`: the picture (`src`, with `alt` when the cover says something the title next to it does not), or initials over a screen in its `tone` or `color`. `glow` lights it from outside; `aspect` defaults to `3 / 4`. Its picture loads lazily: pass `loading="eager"` to the poster in sight when the page opens.
+- `color` on `PosterCard` and `FeaturedCard` (the color of a game) lights only the border, the glow and the background. The kind, its icon and the corner follow `tone` when you give one, and stay neutral otherwise.
+- `Logo mark` takes any `svg` or `img` and fills the tile with it. Draw it in `currentColor` to take the accent.
 
 ### Charts
 

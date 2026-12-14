@@ -8,6 +8,7 @@ export function Topbar({
   brand,
   title,
   sticky = false,
+  flush = false,
   className,
   children,
   ...props
@@ -15,6 +16,7 @@ export function Topbar({
   return (
     <header
       className={cx("frog-topbar", sticky && "frog-topbar--sticky", className)}
+      data-flush={flush || undefined}
       {...props}
     >
       <div className="frog-topbar__inner">

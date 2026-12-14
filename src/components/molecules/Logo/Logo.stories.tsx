@@ -1,5 +1,7 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
+import { tracePixels } from "@/tools";
+
 import { Logo } from "./Logo";
 
 const meta = {
@@ -23,3 +25,26 @@ export const Sizes: Story = {
   ),
 };
 export const Opening: Story = { args: { size: "xl" } };
+const PLAY = [
+  "+*     ",
+  "+***   ",
+  "+***** ",
+  "+******",
+  "+****--",
+  "+**--  ",
+  "+-     ",
+];
+
+export const OwnMark: Story = {
+  args: {
+    size: "xl",
+    name: "VEE",
+    mark: (
+      <svg viewBox="0 0 7 7" shapeRendering="crispEdges" aria-hidden="true">
+        <path fill="currentColor" d={tracePixels(PLAY, "*")} />
+        <path fill="var(--frog-text-strong)" d={tracePixels(PLAY, "+")} />
+        <path fill="var(--frog-accent-deep)" d={tracePixels(PLAY, "-")} />
+      </svg>
+    ),
+  },
+};

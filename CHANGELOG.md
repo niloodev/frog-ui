@@ -4,6 +4,34 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-14
+
+### Added
+
+- `Rating clearable` also clears with Delete or Backspace, and with Space on the chosen score, also where the browser sends no click for it, and then the focus goes to the first star. Enter still sends the form. A score of zero says `emptyLabel` ("No rating"): announced, shown with `showValue` and in the name of a read only rating.
+- An editable `Rating` previews the score under the pointer, and, when clearable, the chosen score shows it would empty.
+- `flush` on `Titlebar` and `Topbar`, for a window without a frame: the last element at the end, the group of window buttons, touches the right edge and fills the height, square, with the last one (close) red on hover, and presses on the empty bar and the title reach the bar, for a drag region.
+- `topbarProps` on `AppShell` and `titlebarProps` on `Window`: attributes for their bar, such as `flush` or `data-tauri-drag-region`.
+- `onLine` on `BootLog`: how many lines are shown, each time one appears, for a progress kept outside.
+- `suffix` on `ColorPicker`: an action at the end of the field, before the button of the colors.
+- The empty area of `ImageCropper` lights up while a file (not text) is dragged over it, also when it shows an error, and says `labels.release` ("Release to use it").
+- `UndoIcon` and `SquareIcon`, for going back to a default and for the maximize button of a window.
+
+### Changed
+
+- `color` on `PosterCard` and `FeaturedCard` no longer paints the kind, its icon and the corner: they follow `tone` when you give one and stay neutral otherwise, so a dark color does not make them hard to read. The hover of a card that opens lights its border more, also with a dark color.
+- An `svg` or `img` given as `mark` to `Logo` fills the tile, whatever its own size, and a mark drawn in `currentColor` takes the accent.
+- The focus ring of a button at the end of a field (`suffix`) is drawn inside, so it does not cover the border of the field.
+- With `showLabel`, the stars of `Rating` sit in a row as tall as a field, centered like its text.
+- The empty text of `ImageCropper` keeps clear of the corner marks.
+- The `actions` of an empty `ImageCropper` come right under the area, before the hint.
+- A read only `Rating` of zero is named "No rating" (`emptyLabel`) instead of "0 out of 5".
+
+### Fixed
+
+- The label of `Rating showLabel` sits as far from the stars as the label of a field from its control, so both line up side by side.
+- The text of an empty `ImageCropper` breaks inside the area when it is narrow, instead of going past the border.
+
 ## [0.3.0] - 2026-12-14
 
 ### Added
