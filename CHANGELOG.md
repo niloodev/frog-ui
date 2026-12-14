@@ -4,6 +4,8 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-14
+
 ### Added
 
 - `Cover`: the cover of an item on its own, with its picture (loaded lazily) or its initials over a screen in its color, and `glow` to light it from outside.

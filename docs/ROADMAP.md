@@ -16,7 +16,7 @@ Uma etapa fecha com: `npm run check` e `npm run test:e2e` verdes, validação do
 | 6 | Assinatura retrô | Animações param com movimento reduzido | ✅ (decisão #54) |
 | 7 | Release `v0.1.0` | Instala e roda num projeto Vite e num Next novos | ✅ (decisões #56 e #59) |
 | 8 | Pendências do Vee (0.2.0) | Fonte sem salto (CLS abaixo de 0,02), `Terminal` com `maxHeight` e as pendências de acessibilidade e de API (decisão #61) | ✅ |
-| 9 | Pendências grandes do Vee (0.3.0) | `ImageCropper` com imagem pronta e compacto, `DataTable` com clique na linha e colunas que encolhem, peça de capa (decisão #63). Tarefa no quadro do autor | ✅ (validar) |
+| 9 | Pendências grandes do Vee (0.3.0) | `ImageCropper` com imagem pronta e compacto, `DataTable` com clique na linha e colunas que encolhem, peça de capa (decisão #63). Tarefa no quadro do autor | ✅ |
 
 A lista de componentes de cada grupo está em `docs/DOMAIN.md`. As etapas 2 a 6 ficam com o que a etapa 1 não antecipou.
 
