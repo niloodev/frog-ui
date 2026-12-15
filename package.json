@@ -1,9 +1,9 @@
 {
   "name": "@niloodev/frog-ui",
-  "version": "0.4.0",
+  "version": "0.4.1",
   "description": "Retro terminal design system for React: phosphor accents, pixel headings, zero runtime dependencies.",
   "license": "MIT",
-  "author": "niloodev (https://github.com/niloodev)",
+  "author": "Ezequiel Nilo (https://www.niloo.dev)",
   "homepage": "https://frog-ui.niloo.dev/",
   "repository": {
     "type": "git",

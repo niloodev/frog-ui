@@ -251,9 +251,12 @@ test("the changelog reads like a page and leads to the parts", async ({
   await expectAccessible(page);
   await expectNoOverflow(page);
 
-  await page.getByRole("link", { name: "DataTable" }).first().click();
+  // Whatever part the latest versions name (a fixed one moves to the folded older versions on the next release).
+  const part = page.locator('main a[href*="/components/"]:visible').first();
+  const name = (await part.textContent())!.trim();
+  await part.click();
   await expect(
-    page.getByRole("heading", { level: 1, name: "DataTable" }),
+    page.getByRole("heading", { level: 1, name, exact: true }),
   ).toBeVisible();
 });
 
@@ -271,6 +274,11 @@ test("every page comes drawn in the HTML, ready for search", async ({
     '<link rel="canonical" href="https://frog-ui.niloo.dev/components/button/"',
   );
   expect(html).toContain('"@type":"BreadcrumbList"');
+
+  const home = await (await request.get(SHOWCASE)).text();
+  expect(home).toContain(
+    '"author":{"@type":"Person","@id":"https://www.niloo.dev/#person","name":"Ezequiel Nilo"',
+  );
 
   const sitemap = await (await request.get(`${SHOWCASE}sitemap.xml`)).text();
   expect(sitemap).toContain(

@@ -41,7 +41,15 @@ const template = readFileSync(join(OUT, "index.html"), "utf8").replace(
 const latest = RELEASES.find(({ version }) => version !== "Unreleased");
 const pkg = JSON.parse(readFileSync("package.json", "utf8"));
 const [, authorName, authorUrl] = /^(.+?) \((.+)\)$/.exec(pkg.author) ?? [];
-const author = { name: authorName ?? pkg.author, url: authorUrl };
+// The author is the same person the portfolio describes in full: the same @id ties the two sites to one entity.
+const author = {
+  "@type": "Person",
+  "@id": `${authorUrl}/#person`,
+  name: authorName ?? pkg.author,
+  alternateName: "niloodev",
+  url: authorUrl,
+  sameAs: ["https://github.com/niloodev", "https://www.npmjs.com/~niloodev"],
+};
 
 const escape = (text) =>
   text
@@ -67,7 +75,7 @@ function structuredData(path, head) {
         runtimePlatform: "React 19",
         license: "https://opensource.org/licenses/MIT",
         version: pkg.version,
-        author: { "@type": "Person", name: author.name, url: author.url },
+        author,
       },
     );
   }
