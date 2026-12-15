@@ -4,6 +4,10 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Changed
+
+- The package's author is Ezequiel Nilo, with the address of his site (`https://www.niloo.dev`), instead of the `niloodev` handle alone. The showcase names him the same way the site does, as one person.
+
 ## [0.4.0] - 2026-12-14
 
 ### Added
