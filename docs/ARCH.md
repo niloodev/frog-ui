@@ -1,6 +1,6 @@
 # Arquitetura
 
-Adaptação do guia do [bootstrap-architecture-atomic](https://github.com/niloodev/bootstrap-architecture-atomic/blob/main/handbook/03-architecture.md) para uma biblioteca de componentes.
+Adaptação do guia do [tadpole-kit](https://github.com/niloodev/tadpole-kit/blob/main/handbook/03-architecture.md) para uma biblioteca de componentes.
 
 ## Camadas e regra de dependência
 
