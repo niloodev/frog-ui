@@ -85,6 +85,15 @@ function ReleaseBody({ release, level }: { release: Release; level: 3 | 4 }) {
     groups.find((group) => group.kind === kind)?.items.length ?? 0;
   const breaks = count("Removed") + count("Security");
   const older = RELEASES[RELEASES.indexOf(release) + 1];
+  const stats: { label: string; value: number; tone?: Tone }[] = [
+    { label: "New components", value: partCount },
+    { label: "New options", value: count("Added"), tone: "info" },
+    {
+      label: "Changes and fixes",
+      value: count("Changed") + count("Fixed") + breaks,
+      tone: "highlight",
+    },
+  ];
 
   return (
     <div className="show-release__body">
@@ -94,13 +103,11 @@ function ReleaseBody({ release, level }: { release: Release; level: 3 | 4 }) {
         </Alert>
       )}
       <div className="show-release__stats">
-        <StatTile label="New components" value={partCount} />
-        <StatTile label="New options" value={count("Added")} tone="info" />
-        <StatTile
-          label="Changes and fixes"
-          value={count("Changed") + count("Fixed") + breaks}
-          tone="highlight"
-        />
+        {stats
+          .filter(({ value }) => value > 0)
+          .map((stat) => (
+            <StatTile key={stat.label} {...stat} />
+          ))}
       </div>
       {parts.length > 0 && (
         <section className="show-release__group">

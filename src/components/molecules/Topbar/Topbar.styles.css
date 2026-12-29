@@ -87,40 +87,51 @@
   align-self: stretch;
 }
 
-.frog-topbar[data-flush] .frog-topbar__end > :last-child {
+.frog-topbar[data-flush]
+  .frog-topbar__end
+  > :nth-last-child(1 of :not([popover])) {
   --frog-key-depth: 0px;
 
   display: flex;
   align-self: stretch;
 }
 
-.frog-topbar[data-flush] .frog-topbar__end > :last-child > * {
+.frog-topbar[data-flush]
+  .frog-topbar__end
+  > :nth-last-child(1 of :not([popover]))
+  > :not([popover]) {
   min-inline-size: var(--frog-control-md);
   height: auto;
   border-radius: 0;
 }
 
 @media (width >= 40rem) {
-  .frog-topbar[data-flush] .frog-topbar__end > :last-child > * {
+  .frog-topbar[data-flush]
+    .frog-topbar__end
+    > :nth-last-child(1 of :not([popover]))
+    > :not([popover]) {
     min-inline-size: var(--frog-control-lg);
   }
 }
 
 .frog-topbar[data-flush]
   .frog-topbar__end
-  > :last-child
-  > :not(:disabled):hover {
+  > :nth-last-child(1 of :not([popover]))
+  > :not(:disabled, [popover]):hover {
   background: var(--frog-border-strong);
 }
 
 .frog-topbar[data-flush]
   .frog-topbar__end
-  > :last-child
-  > :last-child:not(:disabled):hover {
+  > :nth-last-child(1 of :not([popover]))
+  > :nth-last-child(1 of :not([popover])):not(:disabled):hover {
   background: var(--frog-danger-glow);
   color: var(--frog-danger);
 }
 
-.frog-topbar[data-flush] .frog-topbar__end > :last-child :focus-visible {
+.frog-topbar[data-flush]
+  .frog-topbar__end
+  > :nth-last-child(1 of :not([popover]))
+  :focus-visible {
   outline-offset: -2px;
 }

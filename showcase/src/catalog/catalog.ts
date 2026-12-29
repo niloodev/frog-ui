@@ -19,6 +19,8 @@ type Group = (typeof GROUPS)[number];
 export interface CatalogExample {
   title: string;
   Component: ComponentType;
+  /** Drawing of what a press opens. */
+  Still?: ComponentType;
   code: string;
 }
 
@@ -133,12 +135,13 @@ function readExamples(name: string): CatalogExample[] {
   const path = `./examples/${name}.tsx`;
   const source = sources[path]!;
   return [...source.matchAll(/export function (\w+)\(\) \{\n([^]*?)\n\}/g)]
-    .filter(([, title]) => title !== "Preview")
+    .filter(([, title]) => !title!.endsWith("Preview"))
     .map(([, title, body]) => ({
       title: title!
         .replaceAll(/(?<=[a-z])(?=[A-Z])|(?<=[A-Z])(?=[A-Z][a-z])/g, " ")
         .toLowerCase(),
       Component: modules[path]![title!]!,
+      Still: modules[path]![`${title}Preview`],
       code: readCode(body!),
     }));
 }

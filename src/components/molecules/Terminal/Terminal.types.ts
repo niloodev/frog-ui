@@ -20,6 +20,8 @@ export interface TerminalProps extends Omit<
   onCommand?: (command: string) => void;
   /** Accessible name of the output, and of the field with "command" after it. */
   label?: string;
+  /** Accessible name of the field, for other languages. Defaults to `label` with "command" after it. */
+  commandLabel?: string;
   /** Tallest the terminal grows, such as `"22rem"`. The lines scroll inside it and follow the last one. From a source you trust. */
   maxHeight?: string;
   ref?: Ref<HTMLDivElement>;

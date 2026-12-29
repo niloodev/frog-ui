@@ -1,6 +1,13 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Badge, PlayIcon, ProgressBar, Rating } from "@/components/atoms";
+import {
+  Badge,
+  EllipsisIcon,
+  IconButton,
+  PlayIcon,
+  ProgressBar,
+  Rating,
+} from "@/components/atoms";
 
 import { PosterCard } from "./PosterCard";
 
@@ -36,6 +43,15 @@ export const Complete: Story = {
         segments={12}
       />
     ),
+    onSelect: () => undefined,
+  },
+};
+export const WithAction: Story = {
+  decorators: narrow,
+  args: {
+    title: "The Extraordinarily Long Title of a Podcast",
+    corner: <PlayIcon />,
+    action: <IconButton size="sm" label="More" icon={<EllipsisIcon />} />,
     onSelect: () => undefined,
   },
 };

@@ -41,10 +41,19 @@ export function useImageCropper({
   outputType,
   quality,
   onFileChange,
+  disabled,
+  controlRef,
   ref,
 }: Pick<
   ImageCropperProps,
-  "src" | "accept" | "maxSize" | "outputType" | "onFileChange" | "ref"
+  | "src"
+  | "accept"
+  | "maxSize"
+  | "outputType"
+  | "onFileChange"
+  | "disabled"
+  | "controlRef"
+  | "ref"
 > &
   Required<Pick<ImageCropperProps, "aspect" | "outputWidth" | "quality">>) {
   const rootRef = useRef<HTMLDivElement>(null);
@@ -107,6 +116,52 @@ export function useImageCropper({
     setFailed(undefined);
   });
 
+  const adjust = async () => {
+    if (cut) {
+      movesFocus.current = true;
+      setDraft({
+        file: cut.source,
+        url: URL.createObjectURL(cut.source),
+        crop: cut.crop,
+      });
+      return;
+    }
+    if (!current || isFetching) return;
+    stop();
+    const mine = round.current;
+    const controller = new AbortController();
+    download.current = controller;
+    setIsFetching(true);
+    setFailed(undefined);
+    try {
+      const response = await fetch(current, { signal: controller.signal });
+      const type = response.headers.get("content-type") ?? "";
+      const length = Number(response.headers.get("content-length") ?? 0);
+      if (!response.ok || !type.startsWith("image/") || length > maxSize) {
+        throw new Error("Not a picture to cut");
+      }
+      const blob = await response.blob();
+      if (blob.size > maxSize) throw new Error("Too large");
+      if (mine !== round.current) return;
+      const file = new File([blob], nameOf(current), { type: blob.type });
+      movesFocus.current = true;
+      setRefused(undefined);
+      setDraft({ file, url: URL.createObjectURL(file), crop: WHOLE });
+    } catch {
+      if (mine === round.current) setFailed(current);
+    } finally {
+      if (mine === round.current) {
+        download.current = null;
+        setIsFetching(false);
+      }
+    }
+  };
+  useImperativeHandle(controlRef, () => ({
+    adjust: () => {
+      if (!draft && !disabled) void adjust();
+    },
+  }));
+
   return {
     rootRef,
     inputRef,
@@ -142,46 +197,7 @@ export function useImageCropper({
       setDraft(undefined);
       setRefused("broken");
     },
-    adjust: async () => {
-      if (cut) {
-        movesFocus.current = true;
-        setDraft({
-          file: cut.source,
-          url: URL.createObjectURL(cut.source),
-          crop: cut.crop,
-        });
-        return;
-      }
-      if (!current || isFetching) return;
-      stop();
-      const mine = round.current;
-      const controller = new AbortController();
-      download.current = controller;
-      setIsFetching(true);
-      setFailed(undefined);
-      try {
-        const response = await fetch(current, { signal: controller.signal });
-        const type = response.headers.get("content-type") ?? "";
-        const length = Number(response.headers.get("content-length") ?? 0);
-        if (!response.ok || !type.startsWith("image/") || length > maxSize) {
-          throw new Error("Not a picture to cut");
-        }
-        const blob = await response.blob();
-        if (blob.size > maxSize) throw new Error("Too large");
-        if (mine !== round.current) return;
-        const file = new File([blob], nameOf(current), { type: blob.type });
-        movesFocus.current = true;
-        setRefused(undefined);
-        setDraft({ file, url: URL.createObjectURL(file), crop: WHOLE });
-      } catch {
-        if (mine === round.current) setFailed(current);
-      } finally {
-        if (mine === round.current) {
-          download.current = null;
-          setIsFetching(false);
-        }
-      }
-    },
+    adjust,
     cancel: () => {
       stop();
       setIsCutting(false);

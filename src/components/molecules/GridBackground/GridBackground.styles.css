@@ -33,7 +33,7 @@
   overflow: hidden;
 }
 
-.frog-grid--fade .frog-grid__mask {
+.frog-grid--fade {
   mask-image: radial-gradient(
     ellipse 78% 72% at 50% 36%,
     var(--frog-black) 50%,
@@ -51,7 +51,7 @@
   background-size: var(--frog-grid-cell) var(--frog-grid-cell);
 }
 
-.frog-grid:not(.frog-grid--fixed) > .frog-grid__light {
+.frog-grid:not(.frog-grid--fixed, .frog-grid--fade) > .frog-grid__light {
   mask-image:
     linear-gradient(
       transparent,
@@ -85,11 +85,11 @@
   position: absolute;
   top: 34%;
   left: 50%;
-  width: 45rem;
-  height: 45rem;
-  margin: -22.5rem 0 0 -22.5rem;
+  width: min(45rem, 100%);
+  height: min(45rem, 100%);
+  translate: -50% -50%;
   background: radial-gradient(
-    circle closest-side,
+    closest-side,
     color-mix(in srgb, var(--frog-accent) 16%, transparent),
     color-mix(in srgb, var(--frog-accent) 5%, transparent) 45%,
     transparent 70%
@@ -106,35 +106,67 @@
   }
 
   .frog-grid--drift .frog-grid__sway-x {
-    animation: frog-grid-sway-x 8.5s ease-in-out infinite alternate;
+    animation: frog-grid-sway-x 16.384s infinite alternate;
   }
 
   .frog-grid--drift .frog-grid__sway-y {
-    animation: frog-grid-sway-y 10.8s ease-in-out infinite alternate;
+    animation: frog-grid-sway-y 20.48s infinite alternate;
   }
 
   .frog-grid--drift .frog-grid__lines {
-    animation: frog-grid-drift 2.74s linear infinite;
+    animation: frog-grid-drift 2.56s steps(40) infinite;
   }
 }
 
 @keyframes frog-grid-sway-x {
   from {
-    transform: translateX(-52px);
+    transform: translateX(-48px);
+    animation-timing-function: steps(16);
+  }
+
+  25% {
+    transform: translateX(-32px);
+    animation-timing-function: steps(32);
+  }
+
+  50% {
+    transform: translateX(0);
+    animation-timing-function: steps(32);
+  }
+
+  75% {
+    transform: translateX(32px);
+    animation-timing-function: steps(16);
   }
 
   to {
-    transform: translateX(52px);
+    transform: translateX(48px);
   }
 }
 
 @keyframes frog-grid-sway-y {
   from {
-    transform: translateY(-52px);
+    transform: translateY(-60px);
+    animation-timing-function: steps(20);
+  }
+
+  25% {
+    transform: translateY(-40px);
+    animation-timing-function: steps(40);
+  }
+
+  50% {
+    transform: translateY(0);
+    animation-timing-function: steps(40);
+  }
+
+  75% {
+    transform: translateY(40px);
+    animation-timing-function: steps(20);
   }
 
   to {
-    transform: translateY(52px);
+    transform: translateY(60px);
   }
 }
 

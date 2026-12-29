@@ -17,8 +17,8 @@ export const ORDER: readonly Kind[] = [
   "Removed",
   "Security",
   "Deprecated",
-  "Changed",
   "Added",
+  "Changed",
   "Fixed",
 ];
 

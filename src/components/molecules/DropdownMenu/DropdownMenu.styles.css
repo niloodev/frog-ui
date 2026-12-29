@@ -1,7 +1,17 @@
 .frog-menu {
+  --frog-menu-turn: 0deg;
+
   min-width: 11rem;
   max-width: min(20rem, 100vw - 1rem);
   padding: var(--frog-space-1);
+}
+
+.frog-menu[data-side="left"] {
+  --frog-menu-turn: 180deg;
+}
+
+.frog-menu__list {
+  outline: 0;
 }
 
 .frog-menu__item {
@@ -33,10 +43,19 @@
   outline: var(--frog-focus-ring);
 }
 
+.frog-menu__list:has([aria-expanded="true"]) .frog-menu__item:hover {
+  background: var(--frog-surface-well);
+}
+
+.frog-menu__list[data-pointed] .frog-menu__item:focus-visible {
+  outline: 2px solid transparent;
+}
+
 .frog-menu__item--danger {
   color: var(--frog-danger);
 }
 
+.frog-menu__list:has([aria-expanded="true"]) .frog-menu__item--danger:hover,
 .frog-menu__item--danger:focus {
   background: color-mix(in srgb, var(--frog-danger) 14%, transparent);
 }
@@ -79,6 +98,52 @@
   font-size: var(--frog-text-xs);
 }
 
+.frog-menu__more {
+  flex: none;
+  margin-inline-end: calc(-1 * var(--frog-space-1));
+  color: var(--frog-text-dim);
+  rotate: var(--frog-menu-turn);
+}
+
+.frog-menu__item[aria-expanded="true"] {
+  background: var(--frog-surface-well);
+  color: var(--frog-accent-text);
+}
+
+.frog-menu__item:has(+ .frog-menu[data-side="right"]),
+.frog-menu__item:has(+ .frog-menu[data-side="sheet"]) {
+  --frog-menu-turn: 0deg;
+}
+
+.frog-menu__item:has(+ .frog-menu[data-side="left"]) {
+  --frog-menu-turn: 180deg;
+}
+
+.frog-menu__back {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: none;
+  background: var(--frog-surface-raised);
+}
+
+.frog-menu__back:hover {
+  background: var(--frog-surface-well);
+}
+
+.frog-menu[data-side="sheet"] > .frog-menu__list > .frog-menu__back {
+  display: flex;
+  min-height: var(--frog-control-lg);
+  margin-bottom: var(--frog-space-1);
+  border-bottom: 1px solid var(--frog-border);
+  border-radius: 0;
+  color: var(--frog-text-body);
+}
+
+.frog-menu__item[aria-expanded="true"] > .frog-menu__more {
+  color: var(--frog-accent-text);
+}
+
 .frog-menu__heading {
   padding: var(--frog-space-2) var(--frog-space-3) var(--frog-space-1);
   color: var(--frog-text-dim);
@@ -97,5 +162,12 @@
 @media (pointer: coarse) {
   .frog-menu__item {
     min-height: var(--frog-control-lg);
+  }
+}
+
+@media (forced-colors: active) {
+  .frog-menu__item[aria-expanded="true"]:not(:focus-visible) {
+    outline: 2px dashed;
+    outline-offset: -2px;
   }
 }

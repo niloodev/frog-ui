@@ -178,6 +178,31 @@ describe("DataTable", () => {
     expect(names()).toEqual(["Bea", "Ínes"]);
   });
 
+  it("names its page buttons in other languages", async () => {
+    show({
+      pageSize: 2,
+      labels: {
+        previousPage: "Página anterior",
+        nextPage: "Próxima página",
+        page: (page) => `Página ${page}`,
+        pagePlace: (page, count) => `Página ${page} de ${count}`,
+      },
+    });
+    expect(
+      screen.getByRole("button", { name: "Página anterior" }),
+    ).toBeVisible();
+
+    await userEvent.click(
+      screen.getByRole("button", { name: "Próxima página" }),
+    );
+
+    expect(screen.getByRole("button", { name: "Página 2" })).toHaveAttribute(
+      "aria-current",
+      "page",
+    );
+    expect(screen.getByText("Página 2 de 2")).toBeInTheDocument();
+  });
+
   it("says when it is empty and when it waits", () => {
     const { rerender } = show({ rows: [], empty: "No frogs" });
     expect(screen.getByText("No frogs")).toBeVisible();

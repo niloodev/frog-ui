@@ -279,3 +279,80 @@ for (const { id, text } of [
     await expect(page.getByRole("option")).not.toHaveCount(1);
   });
 }
+
+test("each half of a star is a choice, previewed before the press", async ({
+  page,
+}) => {
+  await page.goto(story("atoms-rating--half-stars"));
+  const second = page.locator(".frog-rating__option").nth(1);
+  const box = (await second.boundingBox())!;
+  const lit = second.locator(".frog-rating__full");
+
+  await page.mouse.move(box.x + box.width * 0.25, box.y + box.height / 2);
+  await expect(lit).toHaveCSS("clip-path", "inset(0px 50% 0px 0px)");
+  await page.mouse.down();
+  await page.mouse.up();
+  await expect(page.getByRole("radio", { name: "1.5 stars" })).toBeChecked();
+  const value = page.locator(".frog-rating__value");
+  await expect(value).toHaveText("1.5/5");
+  await page.mouse.move(box.x + box.width * 0.75, box.y + box.height / 2);
+  await expect(value).toHaveText("2/5");
+  await page.mouse.move(box.x + box.width * 0.25, box.y + box.height / 2);
+  await expect(value).toHaveText("Clear rating");
+  await page.mouse.down();
+  await page.mouse.up();
+  await expect(value).toHaveText("No rating");
+  await expect(lit).toHaveCSS("clip-path", "inset(0px 100% 0px 0px)");
+
+  await page.mouse.click(box.x + box.width * 0.75, box.y + box.height / 2);
+  await expect(page.getByRole("radio", { name: "2 stars" })).toBeChecked();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("radio", { name: "2.5 stars" })).toBeChecked();
+  await expectAccessible(page);
+});
+
+test.describe("half stars with a finger", () => {
+  test.use({ hasTouch: true, isMobile: true });
+
+  test("give each half room enough, also on a narrow screen", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 320, height: 640 });
+    await page.goto(story("atoms-rating--half-sizes"));
+    await expect(page.locator(".frog-rating")).toHaveCount(4);
+
+    const widths = await page
+      .locator(".frog-rating__half")
+      .evaluateAll((halves) =>
+        halves.map((half) => half.getBoundingClientRect().width),
+      );
+    expect(Math.min(...widths)).toBeGreaterThanOrEqual(24);
+    await page
+      .getByRole("group", { name: "Small" })
+      .getByRole("radio", { name: "3.5 stars" })
+      .tap();
+    await expect(
+      page
+        .getByRole("group", { name: "Small" })
+        .getByRole("radio", { name: "3.5 stars" }),
+    ).toBeChecked();
+  });
+});
+
+test("centered stars stay still while the pointer walks over them", async ({
+  page,
+}) => {
+  await page.goto(story("atoms-rating--half-stars"));
+  await page.addStyleTag({ content: ".frog-story { text-align: center }" });
+  const stars = page.locator(".frog-rating__option");
+  const lefts = async () => (await stars.first().boundingBox())!.x;
+  const before = await lefts();
+
+  for (const index of [0, 1, 2, 3, 4]) {
+    const box = (await stars.nth(index).boundingBox())!;
+    for (const part of [0.25, 0.75]) {
+      await page.mouse.move(box.x + box.width * part, box.y + 10);
+      expect(await lefts()).toBe(before);
+    }
+  }
+});

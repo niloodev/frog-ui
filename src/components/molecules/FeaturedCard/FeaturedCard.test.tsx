@@ -61,7 +61,8 @@ describe("FeaturedCard, opened and colored", () => {
     const { rerender } = render(
       <FeaturedCard title="Kelp" color="#2a0a4a" kind="Native" />,
     );
-    const head = () => screen.getByText("Native").parentElement;
+    const head = () =>
+      screen.getByText("Native").closest(".frog-featured__head");
     expect(head()).toHaveClass("frog-featured__head--plain");
 
     rerender(
@@ -70,4 +71,15 @@ describe("FeaturedCard, opened and colored", () => {
     expect(head()).toHaveClass("frog-tone-info");
     expect(head()).not.toHaveClass("frog-featured__head--plain");
   });
+});
+
+it("keeps the whole words of a cut line on hover, when they are text", () => {
+  render(
+    <FeaturedCard title="Kelp" kind="Film" caption={<b>PlayStation 2</b>} />,
+  );
+
+  expect(screen.getByText("Film")).toHaveAttribute("title", "Film");
+  expect(screen.getByText("PlayStation 2").parentElement).not.toHaveAttribute(
+    "title",
+  );
 });

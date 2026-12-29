@@ -117,6 +117,27 @@ describe("useVirtualRows", () => {
     expect(screen.getByTestId("sight")).toHaveTextContent("101 to 103");
   });
 
+  it("counts the last row at the end, even when it is a little short", () => {
+    vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockReturnValue(
+      100 * ROW + ROW - 1,
+    );
+    const { rerender } = render(<Table count={100} />);
+    const box = screen.getByTestId("box");
+
+    act(() => {
+      box.scrollTop = 100 * ROW + ROW - 1 - 100;
+      fireEvent.scroll(box);
+    });
+
+    expect(screen.getByTestId("sight")).toHaveTextContent("96 to 99");
+
+    vi.spyOn(HTMLElement.prototype, "scrollHeight", "get").mockReturnValue(
+      1000 * ROW,
+    );
+    rerender(<Table count={1000} />);
+    expect(screen.getByTestId("sight")).toHaveTextContent(/^96 to 9\d$/);
+  });
+
   it("measures the rows again when the key changes", () => {
     const { rerender } = render(<Table count={1_000} measureKey="md" />);
     const gap = () => Number(screen.getByTestId("sight").dataset.gap);

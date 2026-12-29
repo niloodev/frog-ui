@@ -21,6 +21,8 @@ export interface PosterCardProps extends Omit<
   badge?: ReactNode;
   /** Opposite corner, usually an icon of the type. */
   corner?: ReactNode;
+  /** Small button beside the title, such as an `IconButton` that opens a menu. Stays pressable when the whole card opens. */
+  action?: ReactNode;
   /** Under the title: progress, rating or any detail. */
   footer?: ReactNode;
   /** Makes the whole card a link. Needs to come from a source you trust. */

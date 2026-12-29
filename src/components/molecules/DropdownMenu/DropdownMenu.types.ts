@@ -18,8 +18,21 @@ export interface MenuItem {
   onSelect?: () => void;
 }
 
+/** More entries, in a menu that opens beside this one. */
+export interface MenuSubmenu {
+  type: "submenu";
+  /** Names the item and the menu it opens. */
+  label: string;
+  icon?: ReactNode;
+  disabled?: boolean;
+  /** Word for the way back, where the menu covers this one. Defaults to "Back". */
+  backLabel?: string;
+  items: readonly MenuEntry[];
+}
+
 export type MenuEntry =
   | MenuItem
+  | MenuSubmenu
   | { type: "separator" }
   | {
       type: "heading";
@@ -34,6 +47,7 @@ export interface DropdownMenuProps extends Omit<
 > {
   /** Element that opens it, such as an `IconButton`. */
   trigger: SlotElement;
+  /** Items, lines and headings, or `{ type: "submenu", label, items }` for a menu beside this one. */
   items: readonly MenuEntry[];
   /** Accessible name of the menu, such as "Save file". */
   label: string;

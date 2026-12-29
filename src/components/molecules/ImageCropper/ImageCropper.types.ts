@@ -36,7 +36,14 @@ export interface ImageCropperProps
   prompt?: ReactNode;
   details?: ReactNode;
   labels?: ImageCropperLabels;
+  /** Handle to open it from outside, such as from a menu. `ref` is the native input. */
+  controlRef?: Ref<ImageCropperControl>;
   ref?: Ref<HTMLInputElement>;
+}
+
+export interface ImageCropperControl {
+  /** Cuts the current picture again, like the button of the bar. Does nothing without a picture, while one is being cut or when disabled. */
+  adjust: () => void;
 }
 
 export interface ImageCropperLabels {

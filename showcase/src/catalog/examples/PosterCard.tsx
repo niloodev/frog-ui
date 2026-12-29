@@ -1,4 +1,11 @@
-import { Badge, PlayIcon, PosterCard, ProgressBar } from "@niloodev/frog-ui";
+import {
+  Badge,
+  EllipsisIcon,
+  IconButton,
+  PlayIcon,
+  PosterCard,
+  ProgressBar,
+} from "@niloodev/frog-ui";
 
 import { Sprite } from "../../components/Sprite";
 
@@ -59,6 +66,20 @@ export function GameColor() {
         subtitle="Game, 2023"
         color="#c8642d"
         corner={<PlayIcon />}
+        onSelect={() => undefined}
+      />
+    </div>
+  );
+}
+
+export function WithAction() {
+  return (
+    <div style={{ width: 152 }}>
+      <PosterCard
+        title="Low Tide"
+        subtitle="Radio, 2021"
+        tone="highlight"
+        action={<IconButton size="sm" label="More" icon={<EllipsisIcon />} />}
         onSelect={() => undefined}
       />
     </div>

@@ -39,10 +39,10 @@ export function useVirtualRows({
     rowHeight: GUESS,
     offset: 0,
     headTop: 0,
+    atEnd: false,
   });
   const [pinned, setPinned] = useState<number>();
   const frame = useRef(0);
-  const hasRows = count > 0;
 
   useLayoutEffect(() => {
     const box = scrollRef.current;
@@ -56,11 +56,14 @@ export function useVirtualRows({
         rowHeight: first?.offsetHeight ?? 0,
         offset: (head?.offsetHeight ?? 0) + (head?.offsetTop ?? 0),
         headTop: head?.offsetTop ?? 0,
+        atEnd:
+          box.scrollHeight > 0 &&
+          box.scrollTop + box.clientHeight >= box.scrollHeight - 1,
       };
       setView((last) => {
         const next = { ...read, rowHeight: read.rowHeight || last.rowHeight };
         const isSame = (Object.keys(next) as (keyof typeof next)[]).every(
-          (key) => Math.abs(next[key] - last[key]) < 1,
+          (key) => Math.abs(Number(next[key]) - Number(last[key])) < 1,
         );
         return isSame ? last : next;
       });
@@ -78,7 +81,7 @@ export function useVirtualRows({
       sizes.disconnect();
       box.removeEventListener("scroll", measure);
     };
-  }, [enabled, scrollRef, measureKey, hasRows]);
+  }, [enabled, scrollRef, measureKey, count]);
 
   if (!enabled) {
     return {
@@ -92,15 +95,20 @@ export function useVirtualRows({
     };
   }
 
-  const { top, height, rowHeight, offset, headTop } = view;
+  const { top, height, rowHeight, offset, headTop, atEnd } = view;
   const firstSeen = Math.min(
     count - 1,
     Math.max(0, Math.ceil((top - headTop) / rowHeight)),
   );
-  const lastSeen = Math.min(
-    count - 1,
-    Math.max(firstSeen, Math.floor((top - offset + height) / rowHeight) - 1),
-  );
+  const lastSeen = atEnd
+    ? count - 1
+    : Math.min(
+        count - 1,
+        Math.max(
+          firstSeen,
+          Math.floor((top - offset + height) / rowHeight) - 1,
+        ),
+      );
   const first = Math.max(0, Math.floor((top - offset) / rowHeight) - SPARE);
   const last = Math.min(
     count - 1,
@@ -137,10 +145,10 @@ export function useVirtualRows({
         );
         if (row) setPinned(Number(row.dataset.rowIndex));
       },
-      /** Tab from a row scrolled out of sight lands on the rows in sight, not beside the old one. */
+      /** Tab from a row scrolled wholly out of sight lands on the rows in sight, not beside the old one. */
       onKeyDown: (event: KeyboardEvent<HTMLElement>) => {
         if (event.key !== "Tab" || pin === undefined) return;
-        if (pin >= firstSeen && pin <= lastSeen) return;
+        if (pin >= firstSeen - 1 && pin <= lastSeen + 1) return;
         const row = scrollRef.current?.querySelector<HTMLElement>(
           `[data-row-index="${event.shiftKey ? lastSeen : firstSeen}"]`,
         );

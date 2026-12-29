@@ -13,6 +13,7 @@ export function Terminal({
   prompt = "$",
   onCommand,
   label = "Terminal",
+  commandLabel = `${label} command`,
   maxHeight,
   className,
   style,
@@ -43,7 +44,7 @@ export function Terminal({
         <TerminalPrompt
           ref={inputRef}
           prompt={prompt}
-          label={`${label} command`}
+          label={commandLabel}
           onCommand={onCommand}
         />
       )}

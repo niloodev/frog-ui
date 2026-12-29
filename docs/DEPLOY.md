@@ -5,7 +5,7 @@
 | Pacote | npmjs, `@niloodev/frog-ui` | A tag `vX.Y.Z` dispara `.github/workflows/release.yml` |
 | Showcase e Storybook | Vercel, `https://frog-ui.niloo.dev/` e `/storybook/` (`vercel.json`, `npm run build:site`) | Etapa 7 |
 
-Nada foi publicado ainda. Sem variável de ambiente.
+Sem variável de ambiente.
 
 ## Showcase para busca
 

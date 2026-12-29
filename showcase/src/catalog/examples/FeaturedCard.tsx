@@ -1,4 +1,11 @@
-import { Button, FeaturedCard, PlayIcon, ProgressBar } from "@niloodev/frog-ui";
+import {
+  Button,
+  EllipsisIcon,
+  FeaturedCard,
+  IconButton,
+  PlayIcon,
+  ProgressBar,
+} from "@niloodev/frog-ui";
 
 export function Example() {
   return (
@@ -17,6 +24,19 @@ export function WithAction() {
       tone="info"
       icon={<PlayIcon />}
       action={<Button size="sm">Watch</Button>}
+    />
+  );
+}
+
+export function WithSmallAction() {
+  return (
+    <FeaturedCard
+      title="Low Tide"
+      kind="Radio"
+      caption="Every Sunday"
+      tone="highlight"
+      href="#low-tide"
+      action={<IconButton size="sm" label="More" icon={<EllipsisIcon />} />}
     />
   );
 }

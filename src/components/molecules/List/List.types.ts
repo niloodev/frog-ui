@@ -11,6 +11,7 @@ export interface ListProps extends Omit<
 > {
   /** Plain text, or an object with an `id` for anything else. */
   items: readonly (ListItem | string)[];
-  marker?: "caret" | "dot" | "none";
-  ref?: Ref<HTMLUListElement>;
+  /** `number` counts the items, for steps in order, and makes it an `<ol>`. */
+  marker?: "caret" | "dot" | "number" | "none";
+  ref?: Ref<HTMLUListElement | HTMLOListElement>;
 }

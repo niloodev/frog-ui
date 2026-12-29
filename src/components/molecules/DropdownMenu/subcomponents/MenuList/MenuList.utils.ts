@@ -1,11 +1,15 @@
-import type { MenuEntry, MenuItem } from "../../DropdownMenu.types";
+import type {
+  MenuEntry,
+  MenuItem,
+  MenuSubmenu,
+} from "../../DropdownMenu.types";
 
 interface MenuGroup {
   /** A line comes before it. */
   line: boolean;
   heading?: string;
   single?: boolean;
-  items: { item: MenuItem; index: number }[];
+  items: { item: MenuItem | MenuSubmenu; index: number }[];
 }
 
 /** Splits the entries at each line and heading, so a heading names what is under it. */

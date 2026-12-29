@@ -58,7 +58,9 @@ Camadas: paleta > semântico > destaque e tons > componente. Componente nunca us
 | Capa | `Cover`: tela com scanlines no tom, iniciais em pixel com fósforo. Sozinha na página, `glow` acende por fora com sombra que desce, nunca halo parado. Como o hover do `PosterCard`, o brilho fica no material plano |
 | Gráfico | Grade de 1px, linha de 2px com brilho, barras em células acesas de 4px. Uma série usa o destaque; várias, a ordem `series-1` a `-5`. Texto nunca na cor da série, e tabela sempre junto |
 | Recorte de imagem | Janela com cantos de visor no destaque, o resto da foto escurecido atrás, terços só enquanto se move |
-| Menu | Item com uma coluna só à esquerda (ícone ou visto). Perigo em vermelho, no fim, depois de uma linha |
+| Menu | Item com uma coluna só à esquerda (ícone ou visto). Perigo em vermelho, no fim, depois de uma linha. Sem espaço acima nem abaixo, desliza até caber |
+| Submenu | Ao lado do item, com a mesma folha do menu e a seta à direita. O item aberto fica em `surface-well`, com o nome e a seta no destaque. Abre com o ponteiro parado e espera enquanto ele segue na direção do submenu. Vira para a esquerda sem espaço, e os de dentro seguem o mesmo lado. Sem espaço em nenhum, cobre o menu como uma folha nova, com a linha de volta no topo |
+| Grade que anda | `GridBackground drift`: passos de 1px, 15 por segundo, e a máscara parada. Nada de máscara que se move: cada quadro refaz a tela |
 | Aviso | Curto, um por assunto. Com `action` para desfazer, em vez de pergunta, quando dá para voltar atrás |
 | Desenho em pixel | Mapas de caracteres com `tracePixels`: luz em cima à esquerda, sombra embaixo à direita |
 

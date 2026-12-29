@@ -103,7 +103,6 @@ function Detail({ entry }: { entry: CatalogEntry }) {
   const previous = CATALOG.at(index - 1)!;
 
   const Drawing = entry.name in CAPTIONS ? entry.Preview : undefined;
-  const Still = entry.opens ? entry.Preview : undefined;
 
   return (
     <article className="show-detail">
@@ -129,45 +128,52 @@ function Detail({ entry }: { entry: CatalogEntry }) {
         </div>
         <Text size="lg">{entry.summary}</Text>
       </header>
-      {entry.examples.map(({ title, Component, code }, position) => (
-        <section key={title} className="show-example">
-          <h2
-            className={
-              position === 0 ? "frog-sr-only" : "show-title show-example__title"
-            }
-          >
-            {title}
-          </h2>
-          <div className="show-stage">
-            {position === 0 && Still && (
-              <>
-                <div className="show-stage__still" inert>
-                  <Still />
-                </div>
-                <Text size="sm">That is how it looks. Now try it:</Text>
-              </>
-            )}
-            {Drawing ? (
-              <>
-                <Drawing />
-                <Text size="sm">{CAPTIONS[entry.name]}</Text>
-              </>
-            ) : (
-              <Component />
-            )}
-          </div>
-          <CodeBlock
-            title="Code"
-            copyLabel={`Copy the ${title} code`}
-            code={code}
-          />
-          {position === 0 && (
-            <div className="show-example__import">
-              <CodeBlock title="Import" code={entry.imports} />
+      {entry.examples.map((example, position) => {
+        const { title, Component, code } = example;
+        const Still =
+          position === 0 && entry.opens ? entry.Preview : example.Still;
+        return (
+          <section key={title} className="show-example">
+            <h2
+              className={
+                position === 0
+                  ? "frog-sr-only"
+                  : "show-title show-example__title"
+              }
+            >
+              {title}
+            </h2>
+            <div className="show-stage">
+              {Still && (
+                <>
+                  <div className="show-stage__still" inert>
+                    <Still />
+                  </div>
+                  <Text size="sm">That is how it looks. Now try it:</Text>
+                </>
+              )}
+              {Drawing ? (
+                <>
+                  <Drawing />
+                  <Text size="sm">{CAPTIONS[entry.name]}</Text>
+                </>
+              ) : (
+                <Component />
+              )}
             </div>
-          )}
-        </section>
-      ))}
+            <CodeBlock
+              title="Code"
+              copyLabel={`Copy the ${title} code`}
+              code={code}
+            />
+            {position === 0 && (
+              <div className="show-example__import">
+                <CodeBlock title="Import" code={entry.imports} />
+              </div>
+            )}
+          </section>
+        );
+      })}
       <PropsTable name={entry.name} />
       <Button
         variant="secondary"

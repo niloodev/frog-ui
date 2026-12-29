@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useImperativeHandle, useRef, useState } from "react";
-import type { KeyboardEvent } from "react";
+import type { KeyboardEvent, PointerEvent } from "react";
 
 import { useControllableState, useFormReset } from "@/hooks";
 
@@ -13,9 +13,12 @@ type RatingHookProps = Pick<
   | "defaultValue"
   | "onValueChange"
   | "max"
+  | "step"
   | "name"
   | "ref"
   | "clearable"
+  | "readOnly"
+  | "disabled"
 >;
 
 export function useRating({
@@ -23,9 +26,12 @@ export function useRating({
   defaultValue = 0,
   onValueChange,
   max = 5,
+  step = 1,
   name,
   ref,
   clearable = false,
+  readOnly = false,
+  disabled = false,
 }: RatingHookProps) {
   const id = useId();
   const [current, setCurrent, resetValue] = useControllableState({
@@ -37,6 +43,8 @@ export function useRating({
   const elementRef = useRef<HTMLElement>(null);
   useImperativeHandle(ref, () => elementRef.current!);
 
+  const [under, setPointed] = useState<number>();
+  const pointed = readOnly || disabled ? undefined : under;
   const [resets, setResets] = useState(0);
   useFormReset(elementRef, () => {
     resetValue();
@@ -56,13 +64,16 @@ export function useRating({
 
   const clear = () => {
     focusesFirst.current = true;
+    setPointed(undefined);
     setCurrent(0);
   };
 
+  const clears = clearable && pointed === current;
+  const shown = clears ? 0 : (pointed ?? current);
   const stars = Array.from({ length: max }, (_, index) => ({
     score: index + 1,
-    fill: Math.min(1, Math.max(0, current - index)),
-    checked: current === index + 1,
+    fill: Math.min(1, Math.max(0, shown - index)),
+    scores: step === 0.5 ? [index + 0.5, index + 1] : [index + 1],
   }));
 
   return {
@@ -70,12 +81,23 @@ export function useRating({
     stars,
     resets,
     current,
+    shown,
+    /** The pointer is on the chosen score, and a press would clear it. */
+    clears,
     max,
+    first: step,
     groupName: name ?? id,
     select: (score: number) => {
       focusesFirst.current = false;
+      setPointed(undefined);
       setCurrent(score);
     },
+    /** Shows the score under the pointer, until a press or until it leaves. */
+    point: (event: PointerEvent, score: number) => {
+      const isOff = elementRef.current?.matches(":disabled");
+      if (event.pointerType !== "touch" && !isOff) setPointed(score);
+    },
+    stopPointing: () => setPointed(undefined),
     /** A press on the score already chosen takes it back to zero, when clearable. */
     pressAgain: (isChosen: boolean) => {
       if (clearable && isChosen) clear();
@@ -89,5 +111,6 @@ export function useRating({
       clear();
     },
     statusId: `${id}-status`,
+    hintId: `${id}-hint`,
   };
 }

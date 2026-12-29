@@ -247,7 +247,9 @@ describe("Rating", () => {
   it("says when there is no score, and announces the clearing", async () => {
     render(<Rating label="Your rating" defaultValue={1} clearable />);
     const group = screen.getByRole("group", { name: "Your rating" });
-    expect(group).not.toHaveAccessibleDescription();
+    expect(group).toHaveAccessibleDescription(
+      "Pick it again or press Delete to clear",
+    );
     expect(screen.getByRole("status")).toHaveTextContent("");
 
     await userEvent.click(screen.getByRole("radio", { name: "1 star" }));
@@ -272,6 +274,72 @@ describe("Rating", () => {
     ).toBeVisible();
   });
 
+  it("gives half a star with the pointer and the arrows, when asked", async () => {
+    const onValueChange = vi.fn();
+    render(
+      <Rating label="Your rating" step={0.5} onValueChange={onValueChange} />,
+    );
+    expect(screen.getAllByRole("radio")).toHaveLength(10);
+
+    await userEvent.click(screen.getByRole("radio", { name: "3.5 stars" }));
+    expect(onValueChange).toHaveBeenLastCalledWith(3.5);
+    await userEvent.keyboard("{ArrowRight}");
+
+    expect(onValueChange).toHaveBeenLastCalledWith(4);
+    expect(screen.getByRole("radio", { name: "4 stars" })).toBeChecked();
+  });
+
+  it("clears, resets and sends a half like any other score", async () => {
+    render(
+      <form aria-label="Review">
+        <Rating
+          label="Score"
+          name="score"
+          step={0.5}
+          defaultValue={2.5}
+          clearable
+        />
+        <button type="reset">Reset</button>
+      </form>,
+    );
+    const form = screen.getByRole<HTMLFormElement>("form");
+    expect(new FormData(form).get("score")).toBe("2.5");
+
+    await userEvent.click(screen.getByRole("radio", { name: "2.5 stars" }));
+    expect(new FormData(form).get("score")).toBeNull();
+    const first = screen.getByRole("radio", { name: "0.5 stars" });
+    expect(first).toHaveFocus();
+    expect(first).not.toHaveAttribute("tabindex");
+    expect(screen.getByRole("radio", { name: "1 star" })).toHaveAttribute(
+      "tabindex",
+      "-1",
+    );
+
+    await userEvent.click(screen.getByRole("button", { name: "Reset" }));
+    expect(screen.getByRole("radio", { name: "2.5 stars" })).toBeChecked();
+  });
+
+  it("says how to clear, on hover and to screen readers, in any language", () => {
+    render(
+      <Rating
+        label="Sua nota"
+        defaultValue={3}
+        clearable
+        showValue
+        clearLabel="Zerar"
+        clearHint="Delete zera a nota"
+      />,
+    );
+
+    expect(
+      screen.getByRole("group", { name: "Sua nota" }),
+    ).toHaveAccessibleDescription("Delete zera a nota");
+    fireEvent.pointerEnter(screen.getByRole("radio", { checked: true }), {
+      pointerType: "mouse",
+    });
+    expect(screen.getByText("Zerar")).toBeVisible();
+  });
+
   it("lets the empty rating be passed with one Tab, and comes back to the first star", async () => {
     render(
       <>
@@ -291,4 +359,16 @@ describe("Rating", () => {
     await userEvent.tab();
     expect(screen.getByRole("button", { name: "After" })).toHaveFocus();
   });
+});
+
+it("goes back to its own score when it locks under the pointer", () => {
+  const { rerender } = render(<Rating label="Tape" value={3} showValue />);
+  fireEvent.pointerEnter(screen.getByRole("radio", { name: "5 stars" }), {
+    pointerType: "mouse",
+  });
+  expect(screen.getByText("5").parentElement).toHaveTextContent("5/5");
+
+  rerender(<Rating label="Tape" value={3} showValue readOnly />);
+
+  expect(screen.getByText("3").parentElement).toHaveTextContent("3/5");
 });

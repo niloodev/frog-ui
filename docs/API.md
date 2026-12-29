@@ -142,6 +142,7 @@ O pacote não limpa o que recebe.
 |---|---|---|
 | `--frog-accent`, `--frog-tone`, `width` e `height` do `Skeleton`, `min` do `Grid`, `width` das colunas, `maxHeight` e `rowColor` da `DataTable`, `maxHeight` do `Terminal`, `color` do `Cover`, do `PosterCard` e do `FeaturedCard`, `height` dos gráficos, qualquer `style` | No servidor, o React escreve o texto como veio: `red;position:fixed;...` vira CSS na página de todos | Aceite só o formato esperado, como `/^#[0-9a-f]{6}$/i` |
 | `src`, `href` e `rowHref` | A imagem avisa o servidor do dono; o link leva para onde ele quiser | Aceite só endereços seus ou `https:` de origens conhecidas |
+| `data-*` lido do alvo do `ContextMenu` | HTML de estranhos dentro da área pode trazer o id de outro item | Procure o id nos seus dados, confira a permissão no servidor e tire `data-*` do HTML que não é seu |
 
 ## O que quebra quem usa
 

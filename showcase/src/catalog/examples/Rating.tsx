@@ -40,3 +40,15 @@ export function BesideAField() {
     </Stack>
   );
 }
+
+export function HalfStars() {
+  return (
+    <Rating
+      label="Your rating"
+      step={0.5}
+      defaultValue={3.5}
+      showValue
+      clearable
+    />
+  );
+}

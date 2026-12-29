@@ -34,6 +34,21 @@ describe("Terminal", () => {
     expect(input).toHaveValue("");
   });
 
+  it("names its field in other languages", () => {
+    render(
+      <Terminal
+        lines={lines}
+        label="Sessão"
+        commandLabel="Comando da sessão"
+        onCommand={vi.fn()}
+      />,
+    );
+
+    expect(
+      screen.getByRole("textbox", { name: "Comando da sessão" }),
+    ).toBeVisible();
+  });
+
   it("does not send a word that is still being composed", () => {
     const onCommand = vi.fn();
     render(<Terminal lines={lines} onCommand={onCommand} />);

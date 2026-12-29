@@ -19,6 +19,13 @@ type Story = StoryObj<typeof meta>;
 
 export const Caret: Story = {};
 export const Dot: Story = { args: { marker: "dot" } };
+export const Numbers: Story = { args: { marker: "number" } };
+export const TwelveSteps: Story = {
+  args: {
+    marker: "number",
+    items: Array.from({ length: 12 }, (_, index) => `Step ${index + 1}`),
+  },
+};
 export const LongText: Story = {
   args: {
     items: [

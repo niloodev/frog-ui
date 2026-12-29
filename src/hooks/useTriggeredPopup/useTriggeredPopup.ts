@@ -7,7 +7,10 @@ import { useAnchoredPopup } from "@/hooks/useAnchoredPopup";
 import { useControllableState } from "@/hooks/useControllableState";
 import type { PopupOptions } from "@/hooks/usePopup";
 
-interface TriggeredPopupOptions extends Pick<PopupOptions, "side" | "align"> {
+interface TriggeredPopupOptions extends Pick<
+  PopupOptions,
+  "side" | "align" | "slides"
+> {
   open?: boolean;
   defaultOpen?: boolean;
   onOpenChange?: (open: boolean) => void;

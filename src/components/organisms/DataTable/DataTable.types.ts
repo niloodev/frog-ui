@@ -43,7 +43,14 @@ export interface DataTableLabels {
   /** Which rows are in sight, while nothing is chosen. */
   range?: (first: number, last: number, total: number) => string;
   loading?: string;
+  /** Names the group of page buttons. */
   pagination?: string;
+  previousPage?: string;
+  nextPage?: string;
+  /** Names the button of one page. */
+  page?: (page: number) => string;
+  /** Read aloud when the page changes. */
+  pagePlace?: (page: number, count: number) => string;
 }
 
 export interface DataTableProps<TRow> extends Omit<

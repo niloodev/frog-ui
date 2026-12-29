@@ -109,6 +109,8 @@ Every field (`Input`, `Select`, `Combobox`, `DatePicker`, `ColorPicker`, `ImageC
 - `Dialog`, `AlertDialog` and `Drawer` use the native `<dialog>`: the browser traps focus and gives it back. Content can be a function that receives `close`. Put `data-autofocus` on the control that should get the focus first.
 - The `trigger` prop (and the child of `Tooltip`) must be **one element that accepts a ref and button props**: a frog-ui `Button`, `IconButton`, `Link`, or a native element. Not a fragment, not text, not a component that drops its props.
 - Layers compose: `trigger={<Tooltip content="More"><IconButton label="More" icon={<EllipsisIcon />} /></Tooltip>}`.
+- A menu entry can open more entries beside it: `{ type: "submenu", label: "Sort by", items: [...] }`, in `DropdownMenu` and `ContextMenu`. On a narrow screen it covers the first menu and starts with a way back (`backLabel` for other languages). One level is plenty, and what people do most stays in the first menu.
+- One `ContextMenu` can serve a whole area: `items` and `label` take a function of the element pressed, `items={(target) => menuOf(target.closest("[data-id]"))}`. Return `null` to leave that spot to the browser, such as a text field or a dialog inside the area. The function runs while drawing: only read from `target` in it. Of one area inside another, only the innermost opens. Look the id up in your own data and check the permission on the server: a `data-*` can come from HTML that a stranger wrote.
 - `Tooltip` holds a few words, never the only place where something is said, and nothing to press (use `Popover`). It does not show on touch.
 - `toast("Saved")` or `toast({ title, description, tone, action, duration })` from anywhere in the browser. A toast with an `action` (such as Undo) or with `tone: "danger"` stays until closed. On the server `toast` does nothing.
 - An Undo must restore **only what that action took**. Do not keep a snapshot of the whole list: two quick removals and the first Undo would bring back the second one too.
@@ -132,7 +134,7 @@ Every field (`Input`, `Select`, `Combobox`, `DatePicker`, `ColorPicker`, `ImageC
 - The same `sidebar` element is drawn beside the page from 60rem and inside a drawer below that. Keep state that must survive (a filter text, a selection) **outside** of the sidebar, in the parent.
 - Put `CommandPalette` in `actions` (or anywhere outside the sidebar), never inside it: on narrow screens the sidebar is hidden.
 - The bar is sticky. Add `scroll-padding-top: 3.5rem` to `html` so it never covers the focused element.
-- For a window without a frame (such as Tauri), pass `topbarProps={{ flush: true, "data-tauri-drag-region": true }}` and put the window buttons last in `actions`, **grouped in one element** (`<div>{minimize}{maximize}{close}</div>`): that group reaches the right edge and fills the height, square, while the other actions keep their look. Presses on the empty bar and on the title reach the `<header>`, where the drag attribute is. Use ghost `IconButton`s (the default) there. `Titlebar flush` does the same with the last element of `aside`, and `Window titlebarProps={{ flush: true, dots: false }}` gives it to a whole window. The last button of the group (close) turns red on hover.
+- For a window without a frame (such as Tauri), pass `topbarProps={{ flush: true, "data-tauri-drag-region": true }}` and put the window buttons last in `actions`, **grouped in one element** (`<div>{minimize}{maximize}{close}</div>`): that group reaches the right edge and fills the height, square, while the other actions keep their look. Presses on the empty bar and on the title reach the `<header>`, where the drag attribute is. Use ghost `IconButton`s (the default) there. `Titlebar flush` does the same with the last element of `aside`, and `Window titlebarProps={{ flush: true, dots: false }}` gives it to a whole window. The last button of the group (close) turns red on hover, also when each button sits in a `Tooltip`. `SquareIcon` maximizes and `RestoreIcon` goes back.
 - `NavList iconsOnly` and a collapsed `Sidebar` need an `icon` on every item.
 - `CommandPalette` items: `group`, `icon`, `note`, `keywords` (synonyms people will type), `href` or `onSelect`, and `searchOnly` for things that should only appear when searched. `shortcut` only draws keys: listening to them is your job.
 
@@ -142,17 +144,18 @@ Every field (`Input`, `Select`, `Combobox`, `DatePicker`, `ColorPicker`, `ImageC
 - `Window` already draws a `Titlebar`. Use `Titlebar` alone only on top of a panel of your own.
 - To follow a `BootLog` from outside (a progress bar), use `onLine`, which gets how many lines are shown, and keep its `interval` and `reserve`.
 - `Terminal` already has a `TerminalPrompt` when `onCommand` is set. Use `TerminalPrompt` alone for a single command line; Enter never sends the form around it.
-- Give a `Terminal` that keeps growing a `maxHeight` (`"22rem"`): the lines scroll inside and follow the last one.
+- Give a `Terminal` that keeps growing a `maxHeight` (`"22rem"`): the lines scroll inside and follow the last one. In other languages, name its field with `commandLabel`.
 
 ## 7. Forms
 
 - Dates are strings `YYYY-MM-DD`, without time or time zone (`DatePicker`, `Calendar`).
 - Colors from `ColorPicker` are always `#rrggbb` in lower case, or `""`. Half typed text is never reported. Give `swatches` a `label` (`{ value: "#a06bff", label: "Purple" }`) so screen readers say a name, not a code.
-- `TagInput suggestions` adds a tag with one press; `Rating showLabel` shows the label like a field. `Rating clearable` clears with a press or Space on the chosen score, Delete or Backspace (Enter still sends the form); translate `emptyLabel` with the rest.
+- `TagInput suggestions` adds a tag with one press; `Rating showLabel` shows the label like a field. `Rating clearable` clears with a press or Space on the chosen score, Delete or Backspace (Enter still sends the form); translate `emptyLabel`, `clearLabel` and `clearHint` with the rest.
+- `Rating step={0.5}` lets people give half stars. The value then comes in halves (`3.5`), so check that your schema and your database column take decimals first.
 - `ColorPicker suffix` holds one action at the end of the field, such as going back to the default color (`UndoIcon`). Use a ghost `IconButton` (the default), and do not disable it when its work is done: the focus would fall to the page.
 - `ProgressBar`: leave `value` out while loading (it runs); use `ongoing` when the total is not known yet (it stays still).
 - `FileUpload` and `AvatarUpload` only collect files. Sending them, and the progress bar (`renderStatus`), are yours. `accept` and `maxSize` are a comfort: check again on the server.
-- `ImageCropper` lets the person choose a picture and cut it in place. `onFileChange` gets a new `File` (`outputWidth`, `outputType`, `quality`), and the native input holds it, so a plain form submit sends the cut picture. The new file carries no location or camera data, and an SVG becomes pixels. `Adjust` also cuts again a picture that came ready in `src`: `data:` and `blob:` always work, another origin only with CORS (otherwise it says so). `aspect` shapes the empty area too, `size="sm"` fits an avatar or an icon, and `actions` holds one more button, such as "Search covers", in the bar and right under the empty area. While a file is dragged over the empty area it lights up and says `labels.release`.
+- `ImageCropper` lets the person choose a picture and cut it in place. `onFileChange` gets a new `File` (`outputWidth`, `outputType`, `quality`), and the native input holds it, so a plain form submit sends the cut picture. The new file carries no location or camera data, and an SVG becomes pixels. `Adjust` also cuts again a picture that came ready in `src`: `data:` and `blob:` always work, another origin only with CORS (otherwise it says so). `aspect` shapes the empty area too, `size="sm"` fits an avatar or an icon, and `actions` holds one more button, such as "Search covers", in the bar and right under the empty area. While a file is dragged over the empty area it lights up and says `labels.release`. To open the cut from outside, such as from a menu, give it a `controlRef` and call `controlRef.current?.adjust()`; `ref` is the native input.
 - Validate on blur or on submit, and say what to do in `error`: "Use at least 12 characters", not "Invalid".
 
 ## 8. Data
@@ -182,6 +185,7 @@ const columns = useMemo<DataColumn<Save>[]>(() => [
 ### Covers
 
 - `PosterCard` is the cover in a collection. For the cover alone, such as the poster of an item page, use `Cover`: the picture (`src`, with `alt` when the cover says something the title next to it does not), or initials over a screen in its `tone` or `color`. `glow` lights it from outside; `aspect` defaults to `3 / 4`. Its picture loads lazily: pass `loading="eager"` to the poster in sight when the page opens.
+- `action` on `PosterCard` holds one small button beside the title, such as a ghost `IconButton size="sm"` that opens a menu, and stays pressable when the whole card opens. `FeaturedCard action` sits in its first line.
 - `color` on `PosterCard` and `FeaturedCard` (the color of a game) lights only the border, the glow and the background. The kind, its icon and the corner follow `tone` when you give one, and stay neutral otherwise.
 - `Logo mark` takes any `svg` or `img` and fills the tile with it. Draw it in `currentColor` to take the accent.
 
@@ -210,6 +214,7 @@ The package does not clean what it receives, on purpose. You validate at the edg
 |---|---|---|
 | `--frog-accent`, `--frog-tone`, `style`, `width`/`height` of `Skeleton`, `min` of `Grid`, `maxHeight` of `Terminal`, `color` of `Cover`, `PosterCard` and `FeaturedCard`, `rowColor` of `DataTable` | On the server React writes the text as it is: `red;position:fixed;...` becomes CSS | Accept only the expected shape, such as `/^#[0-9a-f]{6}$/i` |
 | `href` and `src` everywhere (links, `Breadcrumb`, `CommandPalette`, `Avatar`, `rowHref` of `DataTable`) | A link goes where its author wants; an image calls its owner's server | Accept only your own addresses or `https:` from known origins |
+| `data-*` read from the `target` of a `ContextMenu` | HTML of a stranger inside the area can carry the id of another item | Look the id up in your own data, check the permission on the server, and strip `data-*` from HTML you did not write |
 | Files (`FileUpload`, `ImageCropper`) | `accept` can be bypassed | Check type and size again on the server |
 
 ## 11. Writing the interface

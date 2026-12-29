@@ -1,4 +1,5 @@
 import {
+  act,
   cleanup,
   fireEvent,
   render,
@@ -6,9 +7,11 @@ import {
   waitFor,
 } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
+import { createRef } from "react";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { ImageCropper } from "./ImageCropper";
+import type { ImageCropperControl } from "./ImageCropper.types";
 import {
   cutSize,
   hold,
@@ -207,6 +210,26 @@ describe("ImageCropper", () => {
     await Promise.resolve();
     expect(screen.queryByRole("application")).toBeNull();
     expect(screen.queryByRole("img")).toBeNull();
+  });
+
+  it("opens the adjust from outside, only when there is a picture", async () => {
+    const control = createRef<ImageCropperControl>();
+    const { rerender } = render(
+      <ImageCropper label="Cover" controlRef={control} />,
+    );
+    act(() => control.current!.adjust());
+    expect(screen.queryByRole("application")).toBeNull();
+    choose();
+    await press("Use it");
+    await screen.findByText(/400 x 400/);
+
+    act(() => control.current!.adjust());
+
+    expect(screen.getByRole("application")).toHaveFocus();
+    await press("Cancel");
+    rerender(<ImageCropper label="Cover" controlRef={control} disabled />);
+    act(() => control.current!.adjust());
+    expect(screen.queryByRole("application")).toBeNull();
   });
 
   it("keeps one more action beside the picture, but not while cutting", async () => {

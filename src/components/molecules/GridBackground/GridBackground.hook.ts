@@ -7,6 +7,11 @@ import type { GridBackgroundProps } from "./GridBackground.types";
 const LIGHT_PACE = 0.12;
 const LEAN_PACE = 0.06;
 const SETTLED = 0.0005;
+const LEANS = 80;
+
+/** Whole pixels, so the lines stay sharp. */
+const leanOf = (place: number) =>
+  String(Math.round((0.5 - place) * LEANS) / LEANS);
 
 export function useGridBackground({
   interactive,
@@ -43,8 +48,8 @@ export function useGridBackground({
         grid.style.setProperty("--frog-grid-y", `${light.y * 100}%`);
       }
       if (drift) {
-        grid.style.setProperty("--frog-grid-lean-x", String(0.5 - lean.x));
-        grid.style.setProperty("--frog-grid-lean-y", String(0.5 - lean.y));
+        grid.style.setProperty("--frog-grid-lean-x", leanOf(lean.x));
+        grid.style.setProperty("--frog-grid-lean-y", leanOf(lean.y));
       }
 
       const distance =

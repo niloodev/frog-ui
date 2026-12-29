@@ -105,7 +105,7 @@
 
 .frog-boot-screen[data-ready]:not([data-skipped]) .frog-boot-screen__enter {
   animation: frog-popup var(--frog-dur-med) var(--frog-ease-out);
-  --frog-popup-from: 0.5rem;
+  --frog-popup-from: 0 0.5rem;
 }
 
 .frog-boot-screen__hint {

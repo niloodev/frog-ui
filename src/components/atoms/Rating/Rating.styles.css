@@ -18,6 +18,7 @@
 
 .frog-rating--sm .frog-rating__stars {
   gap: 0.125rem;
+  margin-inline-start: -0.1875rem;
 }
 
 .frog-rating--lg {
@@ -60,6 +61,19 @@
   margin: 0;
   opacity: 0;
   cursor: inherit;
+}
+
+.frog-rating__half {
+  position: absolute;
+  inset-block: 0;
+  left: 0;
+  z-index: 1;
+  width: 50%;
+  cursor: inherit;
+}
+
+.frog-rating__half + .frog-rating__half {
+  left: 50%;
 }
 
 .frog-rating__option:has(:focus-visible) {
@@ -105,57 +119,50 @@
 }
 
 .frog-rating__value {
+  white-space: nowrap;
   color: var(--frog-text-body);
   font-size: var(--frog-text-sm);
+}
+
+@media (hover: hover) {
+  .frog-rating__value {
+    min-width: var(--frog-rating-room, 0);
+  }
 }
 
 .frog-rating__value--empty {
   color: var(--frog-text-dim);
 }
 
-.frog-rating__preview {
-  display: none;
-}
-
-@media (hover: hover) {
-  .frog-rating:not(:disabled)
-    :where(
-      .frog-rating__stars:has(.frog-rating__option:hover)
-        .frog-rating__option:not(:hover ~ .frog-rating__option)
-    )
-    .frog-rating__full {
-    clip-path: none;
-  }
-
-  .frog-rating:not(:disabled)
-    :where(.frog-rating__option:hover ~ .frog-rating__option)
-    .frog-rating__full {
-    clip-path: inset(0 100% 0 0);
-  }
-
-  .frog-rating--clearable:not(:disabled)
-    .frog-rating__stars:has(.frog-rating__option:hover > :checked)
-    .frog-rating__full {
-    clip-path: inset(0 100% 0 0);
-  }
-
-  .frog-rating--clearable:not(:disabled):has(
-      .frog-rating__option:hover > :checked
-    )
-    > .frog-rating__value:not(.frog-rating__preview) {
-    display: none;
-  }
-
-  .frog-rating--clearable:not(:disabled):has(
-      .frog-rating__option:hover > :checked
-    )
-    > .frog-rating__preview {
-    display: inline;
-  }
-}
-
 .frog-rating__value b {
   color: var(--frog-rating-color);
+}
+
+@media (any-pointer: coarse) {
+  .frog-rating--halves {
+    --frog-rating-size: 1.75rem;
+
+    flex-wrap: wrap;
+  }
+
+  .frog-rating--halves.frog-rating--sm {
+    --frog-rating-size: 1.3125rem;
+  }
+
+  .frog-rating--halves.frog-rating--lg {
+    --frog-rating-size: 2.625rem;
+  }
+
+  .frog-rating--halves .frog-rating__stars {
+    flex-wrap: wrap;
+    row-gap: 1rem;
+    max-width: 15.25rem;
+    margin-inline-start: calc((var(--frog-rating-size) - 3rem) / 2 + 0.0625rem);
+  }
+
+  .frog-rating--halves .frog-rating__option {
+    min-width: 3rem;
+  }
 }
 
 @media (pointer: coarse) {

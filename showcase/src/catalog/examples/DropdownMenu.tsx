@@ -1,5 +1,6 @@
 import {
   CheckIcon,
+  ChevronRightIcon,
   CopyIcon,
   DropdownMenu,
   EllipsisIcon,
@@ -38,6 +39,64 @@ export function WithChoices() {
         { label: "Not started", checked: false },
       ]}
     />
+  );
+}
+
+export function WithSubmenu() {
+  return (
+    <DropdownMenu
+      label="Kelp"
+      trigger={
+        <IconButton variant="outline" label="Kelp" icon={<EllipsisIcon />} />
+      }
+      items={[
+        { label: "Duplicate" },
+        {
+          type: "submenu",
+          label: "Rate it",
+          items: [
+            { type: "heading", label: "How was it?", single: true },
+            { label: "Loved it", checked: true },
+            { label: "It was fine", checked: false },
+          ],
+        },
+        { type: "separator" },
+        { label: "Delete", danger: true },
+      ]}
+    />
+  );
+}
+
+export function WithSubmenuPreview() {
+  return (
+    <div className="show-still__beside">
+      <div className="frog-menu frog-popup-panel">
+        <div className="frog-menu__item">
+          <span className="frog-menu__label">Duplicate</span>
+        </div>
+        <div className="frog-menu__item" aria-expanded="true">
+          <span className="frog-menu__label">Rate it</span>
+          <ChevronRightIcon className="frog-menu__more" />
+        </div>
+        <div className="frog-menu__line" />
+        <div className="frog-menu__item frog-menu__item--danger">
+          <span className="frog-menu__label">Delete</span>
+        </div>
+      </div>
+      <div className="frog-menu frog-popup-panel">
+        <div className="frog-menu__heading">How was it?</div>
+        <div className="frog-menu__item" aria-checked="true">
+          <span className="frog-menu__lead">
+            <CheckIcon />
+          </span>
+          <span className="frog-menu__label">Loved it</span>
+        </div>
+        <div className="frog-menu__item">
+          <span className="frog-menu__lead" />
+          <span className="frog-menu__label">It was fine</span>
+        </div>
+      </div>
+    </div>
   );
 }
 

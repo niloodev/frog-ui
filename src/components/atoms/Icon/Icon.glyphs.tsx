@@ -402,6 +402,15 @@ export function SquareIcon(props: GlyphProps) {
   );
 }
 
+export function RestoreIcon(props: GlyphProps) {
+  return (
+    <Icon {...props}>
+      <rect width="12" height="12" x="4" y="8" rx="1" />
+      <path d="M8 4h11a1 1 0 0 1 1 1v11" />
+    </Icon>
+  );
+}
+
 export function CropIcon(props: GlyphProps) {
   return (
     <Icon {...props}>

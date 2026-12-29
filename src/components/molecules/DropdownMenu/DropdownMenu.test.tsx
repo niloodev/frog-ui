@@ -1,6 +1,13 @@
-import { render, screen, within } from "@testing-library/react";
+import {
+  createEvent,
+  fireEvent,
+  render,
+  screen,
+  waitFor,
+  within,
+} from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 
 import { Button } from "@/components/atoms";
 import { Tooltip } from "@/components/molecules/Tooltip";
@@ -152,4 +159,146 @@ describe("DropdownMenu", () => {
       expect(button).toHaveFocus();
     }
   });
+});
+
+beforeEach(() => {
+  vi.spyOn(document.documentElement, "clientWidth", "get").mockReturnValue(
+    1280,
+  );
+});
+afterEach(() => void vi.restoreAllMocks());
+
+describe("a menu beside another", () => {
+  const show = () => {
+    const onSelect = vi.fn();
+    const onOff = vi.fn();
+    render(
+      <DropdownMenu
+        label="Tape"
+        trigger={<Button>More</Button>}
+        items={[
+          { label: "Details" },
+          {
+            type: "submenu",
+            label: "Sort by",
+            items: [
+              { type: "heading", label: "Order", single: true },
+              { label: "Name", checked: true, onSelect },
+              { label: "Date", checked: false, onSelect },
+            ],
+          },
+          {
+            type: "submenu",
+            label: "Share",
+            disabled: true,
+            items: [{ label: "Link", onSelect: onOff }],
+          },
+          { label: "Delete" },
+        ]}
+      />,
+    );
+    return { onSelect, trigger: screen.getByRole("button", { name: "More" }) };
+  };
+
+  it("opens with the right arrow, goes back with the left one or Escape", async () => {
+    const { trigger } = show();
+    trigger.focus();
+    await userEvent.keyboard("{ArrowDown}{ArrowDown}");
+    const branch = screen.getByRole("menuitem", { name: "Sort by" });
+    expect(branch).toHaveFocus();
+    expect(branch).toHaveAttribute("aria-haspopup", "menu");
+    expect(branch).toHaveAttribute("aria-expanded", "false");
+
+    for (const back of ["{ArrowLeft}", "{Escape}"]) {
+      await userEvent.keyboard("{ArrowRight}");
+      expect(branch).toHaveAttribute("aria-expanded", "true");
+      expect(screen.getByRole("menu", { name: "Sort by" })).toBeVisible();
+      expect(screen.getByRole("menuitemradio", { name: "Name" })).toHaveFocus();
+
+      await userEvent.keyboard(back);
+      expect(screen.queryByRole("menu", { name: "Sort by" })).toBeNull();
+      expect(branch).toHaveFocus();
+    }
+    expect(screen.getByRole("menu", { name: "Tape" })).toBeVisible();
+  });
+
+  it("walks only its own items, and closes everything once one is chosen", async () => {
+    const { onSelect, trigger } = show();
+    trigger.focus();
+    await userEvent.keyboard("{ArrowDown}{ArrowDown}{Enter}{ArrowUp}");
+    expect(screen.getByRole("menuitemradio", { name: "Date" })).toHaveFocus();
+
+    await userEvent.keyboard("{Enter}");
+
+    expect(onSelect).toHaveBeenCalledOnce();
+    expect(screen.queryByRole("menu")).toBeNull();
+    expect(trigger).toHaveFocus();
+  });
+
+  it("opens under a resting pointer, without taking the focus", async () => {
+    const { trigger } = show();
+    await userEvent.click(trigger);
+    const branch = screen.getByRole("menuitem", { name: "Sort by" });
+
+    await userEvent.hover(branch);
+    expect(await screen.findByRole("menu", { name: "Sort by" })).toBeVisible();
+    expect(branch).toHaveFocus();
+
+    await userEvent.keyboard("{ArrowRight}");
+    expect(screen.getByRole("menuitemradio", { name: "Name" })).toHaveFocus();
+  });
+
+  it("forgives the pointer that crosses another item on its way", async () => {
+    const { trigger } = show();
+    await userEvent.click(trigger);
+    await userEvent.hover(screen.getByRole("menuitem", { name: "Sort by" }));
+    const beside = await screen.findByRole("menu", { name: "Sort by" });
+
+    await userEvent.hover(screen.getByRole("menuitem", { name: "Delete" }));
+    await userEvent.hover(screen.getByRole("menuitemradio", { name: "Date" }));
+    await new Promise((done) => setTimeout(done, 300));
+    expect(beside).toBeVisible();
+
+    await userEvent.hover(screen.getByRole("menuitem", { name: "Delete" }));
+    await waitFor(() =>
+      expect(screen.queryByRole("menu", { name: "Sort by" })).toBeNull(),
+    );
+    expect(screen.getByRole("menuitem", { name: "Delete" })).toHaveFocus();
+  });
+
+  it("stays closed while it is off", async () => {
+    const { trigger } = show();
+    await userEvent.click(trigger);
+
+    await userEvent.click(screen.getByRole("menuitem", { name: "Share" }));
+
+    expect(screen.queryByRole("menu", { name: "Share" })).toBeNull();
+    expect(screen.getByRole("menu", { name: "Tape" })).toBeVisible();
+  });
+});
+
+it("closes the menu beside with a second tap on its item", async () => {
+  render(
+    <DropdownMenu
+      label="Tape"
+      trigger={<Button>More</Button>}
+      items={[
+        { type: "submenu", label: "Sort by", items: [{ label: "Name" }] },
+      ]}
+    />,
+  );
+  await userEvent.click(screen.getByRole("button", { name: "More" }));
+  const branch = screen.getByRole("menuitem", { name: "Sort by" });
+  const tap = () =>
+    fireEvent(
+      branch,
+      Object.assign(createEvent.click(branch), { pointerType: "touch" }),
+    );
+
+  tap();
+  expect(screen.getByRole("menu", { name: "Sort by" })).toBeVisible();
+
+  tap();
+  expect(screen.queryByRole("menu", { name: "Sort by" })).toBeNull();
+  expect(screen.getByRole("menu", { name: "Tape" })).toBeVisible();
 });

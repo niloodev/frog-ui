@@ -54,3 +54,39 @@ export const WithChoices: Story = {
     ],
   },
 };
+export const WithSubmenu: Story = {
+  args: {
+    items: [
+      { label: "Duplicate", icon: <CopyIcon />, shortcut: "Ctrl D" },
+      {
+        type: "submenu",
+        label: "Move to folder",
+        icon: <FolderIcon />,
+        items: [
+          { type: "heading", label: "Folders", single: true },
+          { label: "Main story", checked: true },
+          { label: "Speedruns", checked: false },
+          {
+            type: "submenu",
+            label: "Older",
+            items: [{ label: "2024" }, { label: "2025" }],
+          },
+        ],
+      },
+      { type: "submenu", label: "Share", disabled: true, items: [] },
+      { type: "separator" },
+      { label: "Delete", icon: <TrashIcon />, danger: true },
+    ],
+  },
+};
+export const AlignsItsOwnText: Story = {
+  args: WithChoices.args,
+  tags: ["!autodocs"],
+  decorators: [
+    (Story) => (
+      <div style={{ textAlign: "right" }}>
+        <Story />
+      </div>
+    ),
+  ],
+};

@@ -350,6 +350,10 @@ export function DataTable<TRow>({
           {table.pages > 1 && (
             <Pagination
               label={pagesLabel}
+              previousLabel={labels.previousPage}
+              nextLabel={labels.nextPage}
+              pageLabel={labels.page}
+              placeLabel={labels.pagePlace}
               count={table.pages}
               page={table.page}
               onPageChange={table.setPage}

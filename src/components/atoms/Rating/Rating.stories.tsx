@@ -29,7 +29,7 @@ export const Clearable: Story = {
     docs: {
       description: {
         story:
-          "Click the chosen star, or press Space, Delete or Backspace on it, to clear the score. Hovering it previews No rating. Enter still sends the form.",
+          "Click the chosen star, or press Space, Delete or Backspace on it, to clear the score. Hovering it says Clear rating. Enter still sends the form.",
       },
     },
   },
@@ -62,6 +62,31 @@ export const Sizes: Story = {
       <Rating label="Small" size="sm" defaultValue={3} />
       <Rating label="Medium" size="md" defaultValue={3} />
       <Rating label="Large" size="lg" defaultValue={3} />
+    </div>
+  ),
+};
+
+export const HalfStars: Story = {
+  args: { defaultValue: 3.5, step: 0.5, clearable: true, showValue: true },
+  parameters: {
+    docs: {
+      description: {
+        story:
+          "Each half of a star is its own choice: press it, or walk by halves with the arrow keys.",
+      },
+    },
+  },
+};
+export const HalfHearts: Story = {
+  args: { label: "Health", shape: "heart", step: 0.5, defaultValue: 2.5 },
+};
+export const HalfSizes: Story = {
+  render: () => (
+    <div className="sb-stack">
+      <Rating label="Small" size="sm" step={0.5} defaultValue={2.5} />
+      <Rating label="Medium" size="md" step={0.5} defaultValue={2.5} />
+      <Rating label="Large" size="lg" step={0.5} defaultValue={2.5} />
+      <Rating label="Out of ten" step={0.5} max={10} defaultValue={7.5} />
     </div>
   ),
 };

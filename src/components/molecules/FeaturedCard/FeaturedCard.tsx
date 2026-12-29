@@ -1,6 +1,11 @@
+import type { ReactNode } from "react";
+
 import { cx, initialsOf, toneClass, toneStyle } from "@/tools";
 
 import type { FeaturedCardProps } from "./FeaturedCard.types";
+
+const wordsOf = (content: ReactNode) =>
+  typeof content === "string" ? content : undefined;
 
 /** Wide card for what comes next, with giant initials behind it. */
 export function FeaturedCard({
@@ -35,7 +40,7 @@ export function FeaturedCard({
       style={toneStyle(color, style)}
       {...props}
     >
-      {(art || (!src && !action)) && (
+      {(art || !src) && (
         <span
           className={art ? "frog-featured__art" : "frog-featured__initials"}
           aria-hidden="true"
@@ -56,8 +61,18 @@ export function FeaturedCard({
             {icon}
           </span>
         )}
-        {kind && <span className="frog-featured__kind">{kind}</span>}
-        {caption && <span className="frog-featured__caption">{caption}</span>}
+        <div className="frog-featured__facts">
+          {kind && (
+            <span className="frog-featured__kind" title={wordsOf(kind)}>
+              {kind}
+            </span>
+          )}
+          {caption && (
+            <span className="frog-featured__caption" title={wordsOf(caption)}>
+              {caption}
+            </span>
+          )}
+        </div>
         {action && <div className="frog-featured__action">{action}</div>}
       </div>
       <div className="frog-featured__body">

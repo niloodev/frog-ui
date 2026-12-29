@@ -1,3 +1,5 @@
+import type { Ref } from "react";
+
 import { cx } from "@/tools";
 
 import type { ListProps } from "./List.types";
@@ -7,10 +9,14 @@ export function List({
   items,
   marker = "caret",
   className,
+  ref,
   ...props
 }: ListProps) {
+  const Tag = marker === "number" ? "ol" : "ul";
+
   return (
-    <ul
+    <Tag
+      ref={ref as Ref<HTMLUListElement & HTMLOListElement>}
       role="list"
       className={cx("frog-list", `frog-list--${marker}`, className)}
       {...props}
@@ -24,6 +30,6 @@ export function List({
           </li>
         );
       })}
-    </ul>
+    </Tag>
   );
 }

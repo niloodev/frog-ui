@@ -12,11 +12,17 @@ export interface RatingProps extends Omit<
   defaultValue?: number;
   onValueChange?: (value: number) => void;
   max?: number;
+  /** Smallest change a person can make: `0.5` splits each star in two halves. */
+  step?: 1 | 0.5;
   /** Shows the value, decimals included, without letting anyone change it. */
   readOnly?: boolean;
   disabled?: boolean;
   /** Picking the chosen score again (a press, or Space), Delete or Backspace take it back to zero, as when nothing was rated. */
   clearable?: boolean;
+  /** Shown with `showValue` over the chosen score, when a press would clear it. Defaults to "Clear rating". */
+  clearLabel?: string;
+  /** Tells screen readers how to clear it. Defaults to "Pick it again or press Delete to clear". */
+  clearHint?: string;
   /** Words for a score of zero, announced and shown with `showValue`. Defaults to "No rating". */
   emptyLabel?: string;
   /** Shows the label above the stars, like the label of a field. */

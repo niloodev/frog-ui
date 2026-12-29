@@ -1,4 +1,4 @@
-import { Card, ContextMenu } from "@niloodev/frog-ui";
+import { Button, Card, ContextMenu } from "@niloodev/frog-ui";
 
 export function Example() {
   return (
@@ -11,6 +11,25 @@ export function Example() {
       ]}
     >
       <Card title="Slot 1" description="Right click or hold it." />
+    </ContextMenu>
+  );
+}
+
+export function ByWhatIsPressed() {
+  return (
+    <ContextMenu
+      label={(target) => target.closest("button")?.textContent ?? "Shelf"}
+      items={(target) =>
+        target.closest("button")
+          ? [{ label: "Play" }, { label: "Remove", danger: true }]
+          : [{ label: "Sort the shelf" }]
+      }
+    >
+      <Card title="Shelf" description="Right click the tape, then the shelf.">
+        <Button size="sm" variant="secondary">
+          Kelp
+        </Button>
+      </Card>
     </ContextMenu>
   );
 }

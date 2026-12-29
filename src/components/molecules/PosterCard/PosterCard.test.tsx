@@ -72,3 +72,20 @@ describe("PosterCard, opened and colored", () => {
     );
   });
 });
+
+it("keeps its action apart from the press that opens the card", async () => {
+  const onSelect = vi.fn();
+  const onAction = vi.fn();
+  render(
+    <PosterCard
+      title="Kelp"
+      onSelect={onSelect}
+      action={<button onClick={onAction}>More</button>}
+    />,
+  );
+
+  await userEvent.click(screen.getByRole("button", { name: "More" }));
+
+  expect(onAction).toHaveBeenCalledOnce();
+  expect(onSelect).not.toHaveBeenCalled();
+});

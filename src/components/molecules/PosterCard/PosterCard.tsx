@@ -14,6 +14,7 @@ export function PosterCard({
   color,
   badge,
   corner,
+  action,
   footer,
   href,
   onSelect,
@@ -22,6 +23,26 @@ export function PosterCard({
   ...props
 }: PosterCardProps) {
   const Title = `h${titleLevel}` as const;
+
+  const heading = (
+    <Title className="frog-poster__title" title={title}>
+      {href ? (
+        <a href={href} className="frog-poster__target">
+          {title}
+        </a>
+      ) : onSelect ? (
+        <button
+          type="button"
+          className="frog-poster__target"
+          onClick={onSelect}
+        >
+          {title}
+        </button>
+      ) : (
+        title
+      )}
+    </Title>
+  );
 
   return (
     <article
@@ -56,23 +77,14 @@ export function PosterCard({
         )}
       </Cover>
       <div className="frog-poster__body">
-        <Title className="frog-poster__title" title={title}>
-          {href ? (
-            <a href={href} className="frog-poster__target">
-              {title}
-            </a>
-          ) : onSelect ? (
-            <button
-              type="button"
-              className="frog-poster__target"
-              onClick={onSelect}
-            >
-              {title}
-            </button>
-          ) : (
-            title
-          )}
-        </Title>
+        {action ? (
+          <div className="frog-poster__head">
+            <div className="frog-poster__name">{heading}</div>
+            <div className="frog-poster__action">{action}</div>
+          </div>
+        ) : (
+          heading
+        )}
         {subtitle && <div className="frog-poster__subtitle">{subtitle}</div>}
         {footer && <div className="frog-poster__footer">{footer}</div>}
       </div>

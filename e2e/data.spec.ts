@@ -303,3 +303,44 @@ test("a hundred thousand rows scroll, sort and keep the focus", async ({
   );
   expect(sorted).toBeLessThan(1500);
 });
+
+test("the last virtual row is counted, and Tab leaves the table from it", async ({
+  page,
+}) => {
+  await page.goto(story("organisms-datatable--opens-virtual-rows"));
+  const region = page.getByRole("region").first();
+  await expect(page.getByRole("link", { name: "Otto 2" })).toBeVisible();
+
+  await region.evaluate((box) => box.scrollTo(0, box.scrollHeight));
+  await expect(page.getByText(/to 10,000 of 10,000$/)).toBeVisible();
+  const last = page.locator('[data-row-index="9999"]');
+  const heights = await page
+    .locator("[data-row-index]")
+    .evaluateAll((rows) => [
+      ...new Set(rows.map((row) => row.getBoundingClientRect().height)),
+    ]);
+  expect(heights).toHaveLength(1);
+
+  await last.getByRole("link").focus();
+  await page.keyboard.press("Tab");
+
+  const isInside = await region.evaluate((box) =>
+    box.contains(document.activeElement),
+  );
+  expect(isInside).toBe(false);
+});
+
+test("a long title of a card that opens stops at three lines beside an action", async ({
+  page,
+}) => {
+  await page.goto(story("molecules-postercard--with-action"));
+  const title = page.locator(".frog-poster__title");
+  await expect(title).toBeVisible();
+
+  const lines = await title.evaluate(
+    (element) =>
+      element.getBoundingClientRect().height /
+      parseFloat(getComputedStyle(element).lineHeight),
+  );
+  expect(lines).toBeCloseTo(3, 1);
+});

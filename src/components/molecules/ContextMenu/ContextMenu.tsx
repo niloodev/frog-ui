@@ -18,6 +18,8 @@ export function ContextMenu({
   ...props
 }: ContextMenuProps) {
   const { areaRef, popupRef, ...menu } = useContextMenu({
+    items,
+    label,
     disabled,
     ref,
   });
@@ -41,11 +43,11 @@ export function ContextMenu({
         {...menu.popupProps}
         className="frog-menu frog-popup frog-popup-panel"
       >
-        {menu.open && (
+        {menu.shown && (
           <MenuList
             key={menu.key}
-            label={label}
-            items={items}
+            {...menu.shown}
+            isPointed={menu.isPointed}
             onClose={menu.close}
             onLeave={menu.leave}
           />

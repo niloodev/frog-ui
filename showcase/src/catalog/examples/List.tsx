@@ -7,3 +7,12 @@ export function Example() {
 export function Dots() {
   return <List marker="dot" items={["Reeds", "Mud", "Flies"]} />;
 }
+
+export function Steps() {
+  return (
+    <List
+      marker="number"
+      items={["Open the settings", "Copy the key", "Paste it here"]}
+    />
+  );
+}

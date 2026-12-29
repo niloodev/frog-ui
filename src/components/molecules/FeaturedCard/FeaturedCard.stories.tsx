@@ -1,6 +1,12 @@
 import type { Meta, StoryObj } from "@storybook/react-vite";
 
-import { Button, PlayIcon, ProgressBar } from "@/components/atoms";
+import {
+  Button,
+  EllipsisIcon,
+  IconButton,
+  PlayIcon,
+  ProgressBar,
+} from "@/components/atoms";
 
 import { FeaturedCard } from "./FeaturedCard";
 
@@ -59,4 +65,24 @@ export const DarkColor: Story = {
     color: "#2a0a4a",
     href: "#hollow-deep",
   },
+};
+export const WithSmallAction: Story = {
+  args: {
+    href: "#the-expanse",
+    action: <IconButton size="sm" label="More" icon={<EllipsisIcon />} />,
+  },
+};
+export const LongFacts: Story = {
+  args: {
+    kind: "Documentary series",
+    caption: "Super Nintendo Entertainment System, 1994, two players",
+    action: <IconButton size="sm" label="More" icon={<EllipsisIcon />} />,
+  },
+  decorators: [
+    (Story) => (
+      <div style={{ maxWidth: 300 }}>
+        <Story />
+      </div>
+    ),
+  ],
 };

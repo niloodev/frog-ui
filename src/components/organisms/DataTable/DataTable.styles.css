@@ -378,6 +378,10 @@ th.frog-table__cell {
   table-layout: fixed;
 }
 
+.frog-table[data-virtual] .frog-table__row:last-child > * {
+  border-bottom: 1px solid transparent;
+}
+
 .frog-table[data-virtual] .frog-table__cell {
   overflow: hidden;
   text-overflow: ellipsis;

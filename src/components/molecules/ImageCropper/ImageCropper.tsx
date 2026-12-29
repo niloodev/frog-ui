@@ -46,6 +46,7 @@ export function ImageCropper({
   prompt = "Drop a picture here",
   details = "or press to choose",
   labels = {},
+  controlRef,
   id,
   className,
   onChange,
@@ -74,6 +75,8 @@ export function ImageCropper({
     outputType,
     quality,
     onFileChange,
+    disabled: props.disabled,
+    controlRef,
     ref,
   });
   const { phase, cut } = cropper;

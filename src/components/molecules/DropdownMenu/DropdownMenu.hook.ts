@@ -12,7 +12,10 @@ export function useDropdownMenu(
     "open" | "defaultOpen" | "onOpenChange" | "side" | "align" | "ref"
   >,
 ) {
-  const { setOpen, open, ...popup } = useTriggeredPopup(options);
+  const { setOpen, open, ...popup } = useTriggeredPopup({
+    ...options,
+    slides: true,
+  });
 
   return {
     ...popup,

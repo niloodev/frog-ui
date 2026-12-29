@@ -26,7 +26,12 @@ export type { DialogProps, DialogSize, ModalContent } from "./Dialog";
 export * from "./DonutChart";
 export * from "./Drawer";
 export { DropdownMenu } from "./DropdownMenu";
-export type { DropdownMenuProps, MenuEntry, MenuItem } from "./DropdownMenu";
+export type {
+  DropdownMenuProps,
+  MenuEntry,
+  MenuItem,
+  MenuSubmenu,
+} from "./DropdownMenu";
 export * from "./EmptyState";
 export * from "./FeaturedCard";
 export { FileUpload } from "./FileUpload";

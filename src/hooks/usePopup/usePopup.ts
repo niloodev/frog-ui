@@ -6,6 +6,7 @@ import type { RefObject } from "react";
 const GAP = 8;
 const EDGE = 8;
 const ENOUGH = 200;
+const LAP = 2;
 
 export interface PopupOptions {
   open: boolean;
@@ -18,8 +19,10 @@ export interface PopupOptions {
   stretch?: boolean;
   /** It can scroll inside, so it stays below with less room. */
   shrinks?: boolean;
-  /** Side to try first. */
-  side?: "top" | "bottom" | "right";
+  /** With no room for all of it on either side, it covers the anchor before it scrolls inside. */
+  slides?: boolean;
+  /** Side to try first. `beside` is for a menu next to its item: it goes on to the side of the menu before it, or covers that one like a new sheet. */
+  side?: "top" | "bottom" | "right" | "beside";
   /** Edge of the anchor it lines up with. */
   align?: "start" | "center" | "end";
   /** Opens at this point of the screen, not beside the anchor. */
@@ -34,6 +37,7 @@ export function usePopup({
   onClose,
   stretch = false,
   shrinks = false,
+  slides = false,
   side = "bottom",
   align = "start",
   point,
@@ -64,6 +68,9 @@ export function usePopup({
         if (stretch) popup.style.width = `${box.width}px`;
         popup.style.setProperty("--frog-popup-anchor", `${box.width}px`);
       }
+      const tallest = clientHeight - 2 * EDGE;
+      if (slides) popup.style.setProperty("--frog-popup-room", `${tallest}px`);
+      if (side === "beside") popup.style.minWidth = popup.style.minHeight = "";
       const { offsetHeight, offsetWidth } = popup;
       const below = clientHeight - box.bottom - GAP;
       const above = box.top - GAP;
@@ -82,13 +89,46 @@ export function usePopup({
         popup.style.bottom = "auto";
         return;
       }
+      if (side === "beside") {
+        const parent = anchor.closest<HTMLElement>("[popover]") ?? anchor;
+        const sheet = parent.getBoundingClientRect();
+        const after = box.right + LAP;
+        const before = box.left - LAP - offsetWidth;
+        const fitsAfter = after + offsetWidth + EDGE <= clientWidth;
+        const goesBefore =
+          before >= EDGE && (!fitsAfter || parent.dataset.side === "left");
+        const to = goesBefore ? "left" : fitsAfter ? "right" : "sheet";
+        let left = goesBefore ? before : after;
+        let top = box.top - EDGE / 2;
+        if (to === "sheet") {
+          popup.style.minWidth = `${sheet.width}px`;
+          popup.style.minHeight = `${sheet.height}px`;
+          left = sheet.left;
+          top = sheet.top;
+        }
+        const wide =
+          to === "sheet" ? Math.max(offsetWidth, sheet.width) : offsetWidth;
+        const high =
+          to === "sheet" ? Math.max(offsetHeight, sheet.height) : offsetHeight;
+        popup.dataset.side = to;
+        popup.style.left = `${Math.max(EDGE, Math.min(left, clientWidth - wide - EDGE))}px`;
+        popup.style.top = `${Math.max(EDGE, Math.min(top, clientHeight - high - EDGE))}px`;
+        popup.style.bottom = "auto";
+        return;
+      }
       const spare = box.width - offsetWidth;
       const shift = { start: 0, center: spare / 2, end: spare }[align];
       const left = Math.min(box.left + shift, clientWidth - offsetWidth - EDGE);
-      const room = Math.max(0, (upwards ? above : below) - EDGE);
-      popup.dataset.side = upwards ? "top" : "bottom";
-      popup.style.setProperty("--frog-popup-room", `${room}px`);
       popup.style.left = `${Math.max(EDGE, left)}px`;
+      const room = Math.max(0, (upwards ? above : below) - EDGE);
+      if (slides && offsetHeight > room) {
+        popup.dataset.side = "over";
+        popup.style.top = `${upwards ? EDGE : clientHeight - EDGE - offsetHeight}px`;
+        popup.style.bottom = "auto";
+        return;
+      }
+      popup.dataset.side = upwards ? "top" : "bottom";
+      if (!slides) popup.style.setProperty("--frog-popup-room", `${room}px`);
       popup.style.top = upwards ? "auto" : `${box.bottom + GAP}px`;
       popup.style.bottom = upwards ? `${clientHeight - above}px` : "auto";
     };
@@ -127,6 +167,7 @@ export function usePopup({
     open,
     stretch,
     shrinks,
+    slides,
     side,
     align,
     pointX,

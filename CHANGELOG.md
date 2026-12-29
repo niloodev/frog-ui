@@ -4,6 +4,34 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+### Added
+
+- Half stars on `Rating`: `step={0.5}` splits each star, or heart, in two halves, for the pointer, a finger, the arrow keys and forms. Without it nothing changes.
+- `clearLabel` ("Clear rating") and `clearHint` ("Pick it again or press Delete to clear") on `Rating clearable`: the first shows over the chosen score with `showValue`, the second tells screen readers how to clear it.
+- Menus beside menus in `DropdownMenu` and `ContextMenu`: an entry `{ type: "submenu", label, items }` opens another menu next to it, with the pointer, a finger or the arrow keys. With no room beside it, the new menu covers the first one and starts with a way back.
+- `items` and `label` of `ContextMenu` also take a function of the element under the pointer. With `null`, no menu opens there.
+- `action` on `PosterCard`: a small button beside the title that stays pressable when the whole card opens.
+- `marker="number"` on `List`, which makes it an `<ol>`.
+- `controlRef` on `ImageCropper`, with `adjust()`, to open the cut from outside, such as from a menu.
+- `commandLabel` on `Terminal`, and `previousPage`, `nextPage`, `page` and `pagePlace` in the `labels` of `DataTable`, for other languages.
+- `RestoreIcon`, for the button that takes a window back from maximized.
+
+### Changed
+
+- `DropdownMenu` and `ContextMenu` with no room above or below slide until they fit, over the button if needed, and only scroll inside when taller than the window.
+- A `ContextMenu` opened with the pointer shows no focus ring until a key moves it.
+- `ContextMenu` gives the focus back without scrolling the page, and with one area inside another, holding a finger opens only the innermost.
+- `Rating showValue` shows the score under the pointer, not only the chosen one. Over the chosen score, a `Rating clearable` says `clearLabel` instead of `emptyLabel`.
+- `FeaturedCard` cuts a long `kind` and `caption` with an ellipsis, and keeps its initials when the `action` is an `IconButton`.
+- `GridBackground drift` uses about 80% less CPU: it moves pixel by pixel, 15 times a second, under a fade that stays still.
+
+### Fixed
+
+- The last row of a `virtual` `DataTable` is as tall as the others and is counted in the footer, and Tab leaves the table from it.
+- A long title on a `PosterCard` with `onSelect` stops at two lines, as it already did with `href`, or at three beside an `action`.
+- Text in menus, popovers and tooltips starts at the start, also inside something aligned to the end.
+- A `Tooltip` in the window buttons of a `flush` `Topbar` or `Titlebar` no longer takes the red hover from the last button.
+
 ## [0.4.1] - 2026-12-15
 
 ### Changed

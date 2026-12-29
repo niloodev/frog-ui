@@ -1,6 +1,6 @@
 # Segurança
 
-Biblioteca de interface, sem segredo e sem armazenamento. Rede, só uma: o "Adjust" do `ImageCropper` busca o `src` que já está na tela, sem credencial de outra origem. Os riscos são o que ela renderiza e a cadeia de publicação.
+Biblioteca de interface, sem segredo e sem armazenamento. Rede, só uma: o "Adjust" do `ImageCropper` (pelo botão, ou por `controlRef` sem clique da pessoa) busca o `src` que já está na tela, sem credencial de outra origem. Os riscos são o que ela renderiza e a cadeia de publicação.
 
 ## Controles
 

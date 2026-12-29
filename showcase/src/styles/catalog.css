@@ -307,7 +307,7 @@
 
 .show-props td:last-child {
   color: var(--frog-accent-text);
-  white-space: nowrap;
+  overflow-wrap: break-word;
 }
 
 .show-ghost {
@@ -494,6 +494,21 @@
   display: grid;
   gap: var(--frog-space-2);
   justify-items: center;
+}
+
+.show-still__beside {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--frog-space-1) 0;
+  justify-content: center;
+}
+
+.show-still__beside > .frog-menu {
+  min-width: 9rem;
+}
+
+.show-still__beside > .frog-menu + .frog-menu {
+  margin: 1.875rem 0 0 -0.125rem;
 }
 
 .show-still__over {
@@ -900,6 +915,7 @@
 }
 
 .show-release__code {
+  padding-inline: 0;
   border-color: transparent;
   background: transparent;
   color: var(--frog-text-dim);
@@ -910,6 +926,11 @@
   .show-release__shelf {
     grid-template-columns: minmax(0, 1fr);
     gap: var(--frog-space-2);
+  }
+
+  .show-release__code {
+    overflow-wrap: anywhere;
+    white-space: normal;
   }
 }
 

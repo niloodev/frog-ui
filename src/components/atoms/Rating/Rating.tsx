@@ -1,6 +1,6 @@
 "use client";
 
-import type { RefObject } from "react";
+import type { CSSProperties, RefObject } from "react";
 
 import { cx } from "@/tools";
 
@@ -8,16 +8,19 @@ import { useRating } from "./Rating.hook";
 import type { RatingProps } from "./Rating.types";
 import { RatingMark } from "./subcomponents";
 
-/** Score in stars. Editable by default, one radio per star. */
+/** Score in stars. Editable by default, one radio per star, or two with `step={0.5}`. */
 export function Rating({
   label,
   value,
   defaultValue,
   onValueChange,
   max,
+  step = 1,
   readOnly = false,
   clearable = false,
   emptyLabel = "No rating",
+  clearLabel = "Clear rating",
+  clearHint = "Pick it again or press Delete to clear",
   disabled = false,
   showLabel = false,
   showValue = false,
@@ -30,47 +33,51 @@ export function Rating({
   ...props
 }: RatingProps) {
   const { elementRef, ...rating } = useRating({
+    readOnly,
+    disabled,
     value,
     defaultValue,
     onValueChange,
     max,
+    step,
     name,
     ref,
     clearable,
   });
+  const clears = clearable && !readOnly;
   const classes = cx(
     "frog-rating",
     `frog-rating--${size}`,
     `frog-rating--${shape}`,
     showLabel && "frog-rating--labelled",
-    clearable && !readOnly && "frog-rating--clearable",
+    step === 0.5 && !readOnly && "frog-rating--halves",
     className,
   );
   const isEmpty = rating.current === 0;
-  const score =
-    showValue &&
-    (isEmpty ? (
-      <span
-        className="frog-rating__value frog-rating__value--empty"
-        aria-hidden="true"
-      >
-        {emptyLabel}
-      </span>
-    ) : (
-      <>
-        <span className="frog-rating__value" aria-hidden="true">
-          <b>{rating.current}</b>/{rating.max}
-        </span>
-        {clearable && !readOnly && (
-          <span
-            className="frog-rating__value frog-rating__value--empty frog-rating__preview"
-            aria-hidden="true"
-          >
-            {emptyLabel}
-          </span>
-        )}
-      </>
-    ));
+  const note = rating.clears ? clearLabel : rating.shown === 0 && emptyLabel;
+  const texts = [
+    `${rating.max - step}/${rating.max}`,
+    clears || isEmpty ? emptyLabel : "",
+    clears ? clearLabel : "",
+  ];
+  const widest = Math.max(...texts.map(({ length }) => length));
+  const score = showValue && (
+    <span
+      style={
+        readOnly
+          ? undefined
+          : ({ "--frog-rating-room": `${widest}ch` } as CSSProperties)
+      }
+      className={cx("frog-rating__value", note && "frog-rating__value--empty")}
+      aria-hidden="true"
+    >
+      {note || (
+        <>
+          <b>{rating.shown}</b>/{rating.max}
+        </>
+      )}
+    </span>
+  );
 
   if (readOnly) {
     return (
@@ -99,6 +106,28 @@ export function Rating({
     );
   }
 
+  const renderInput = (score: number) => (
+    <>
+      <input
+        type="radio"
+        className="frog-rating__input"
+        name={rating.groupName}
+        value={score}
+        checked={rating.current === score}
+        tabIndex={isEmpty && score > rating.first ? -1 : undefined}
+        onChange={() => rating.select(score)}
+        onClick={() => rating.pressAgain(rating.current === score)}
+        onKeyDown={(event) =>
+          rating.clearByKey(event, rating.current === score)
+        }
+      />
+      <span className="frog-sr-only">
+        {scoreLabel?.(score, rating.max) ??
+          `${score} ${score === 1 ? shape : `${shape}s`}`}
+      </span>
+    </>
+  );
+
   return (
     <fieldset
       ref={elementRef as RefObject<HTMLFieldSetElement | null>}
@@ -106,38 +135,55 @@ export function Rating({
       disabled={disabled}
       {...props}
       aria-describedby={
-        cx(props["aria-describedby"], isEmpty && rating.statusId) || undefined
+        cx(
+          props["aria-describedby"],
+          isEmpty ? rating.statusId : clears && rating.hintId,
+        ) || undefined
       }
     >
       <legend className={showLabel ? "frog-rating__label" : "frog-sr-only"}>
         {label}
       </legend>
-      <span key={rating.resets} className="frog-rating__stars">
-        {rating.stars.map((star) => (
-          <label key={star.score} className="frog-rating__option">
-            <input
-              type="radio"
-              className="frog-rating__input"
-              name={rating.groupName}
-              value={star.score}
-              checked={star.checked}
-              tabIndex={rating.current === 0 && star.score > 1 ? -1 : undefined}
-              onChange={() => rating.select(star.score)}
-              onClick={() => rating.pressAgain(star.checked)}
-              onKeyDown={(event) => rating.clearByKey(event, star.checked)}
-            />
-            <span className="frog-sr-only">
-              {scoreLabel?.(star.score, rating.max) ??
-                `${star.score} ${star.score === 1 ? shape : `${shape}s`}`}
+      <span
+        key={rating.resets}
+        className="frog-rating__stars"
+        onPointerLeave={rating.stopPointing}
+      >
+        {rating.stars.map(({ score, scores, fill }) =>
+          scores.length === 1 ? (
+            <label
+              key={score}
+              className="frog-rating__option"
+              onPointerEnter={(event) => rating.point(event, score)}
+            >
+              {renderInput(score)}
+              <RatingMark shape={shape} fill={fill} />
+            </label>
+          ) : (
+            <span key={score} className="frog-rating__option">
+              {scores.map((half) => (
+                <label
+                  key={half}
+                  className="frog-rating__half"
+                  onPointerEnter={(event) => rating.point(event, half)}
+                >
+                  {renderInput(half)}
+                </label>
+              ))}
+              <RatingMark shape={shape} fill={fill} />
             </span>
-            <RatingMark shape={shape} fill={star.fill} />
-          </label>
-        ))}
+          ),
+        )}
       </span>
       {score}
       <span id={rating.statusId} role="status" className="frog-sr-only">
         {isEmpty ? emptyLabel : ""}
       </span>
+      {clears && (
+        <span id={rating.hintId} hidden>
+          {clearHint}
+        </span>
+      )}
     </fieldset>
   );
 }

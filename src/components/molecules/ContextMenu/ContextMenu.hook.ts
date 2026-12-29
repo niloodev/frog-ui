@@ -10,32 +10,61 @@ import type { ContextMenuProps } from "./ContextMenu.types";
 const HOLD = 500;
 const SLACK = 10;
 
+/** Presses an area already answers, so the areas around it leave them alone. */
+const taken = new WeakSet<Event>();
+
+interface Place {
+  x: number;
+  y: number;
+  target: Element;
+  isPointed: boolean;
+}
+
 export function useContextMenu({
+  items,
+  label,
   disabled,
   ref,
-}: Pick<ContextMenuProps, "disabled" | "ref">) {
+}: Pick<ContextMenuProps, "items" | "label" | "disabled" | "ref">) {
   const areaRef = useRef<HTMLDivElement>(null);
   const popupRef = useRef<HTMLDivElement>(null);
   const triggerRef = useRef<HTMLElement>(null);
   useImperativeHandle(ref, () => areaRef.current!);
-  const [point, setPoint] = useState<{ x: number; y: number }>();
+  const [point, setPoint] = useState<Place>();
   const press = useRef({ timer: 0, x: 0, y: 0, held: false });
   const forget = () => clearTimeout(press.current.timer);
   useEffect(() => forget, []);
   const setOpen = (open: boolean) => !open && setPoint(undefined);
 
+  const menuOf = (target: Element) => {
+    const found = typeof items === "function" ? items(target) : items;
+    if (!found?.length) return undefined;
+    return {
+      items: found,
+      label: typeof label === "function" ? label(target) : label,
+    };
+  };
+  const shown = point && menuOf(point.target);
+  const open = shown !== undefined;
+
   const { close, popupProps } = useAnchoredPopup({
-    open: point !== undefined,
+    open,
     setOpen,
     triggerRef,
     anchorRef: areaRef,
     popupRef,
     point,
+    slides: true,
+  });
+
+  const isLost = point !== undefined && !open;
+  useEffect(() => {
+    if (isLost) close();
   });
 
   const isInside = (event: MouseEvent | PointerEvent) =>
     Boolean(popupRef.current?.contains(event.target as Node));
-  const openAt = (place: { x: number; y: number }) => {
+  const openAt = (place: Place) => {
     triggerRef.current = document.activeElement as HTMLElement | null;
     setPoint(place);
   };
@@ -43,18 +72,23 @@ export function useContextMenu({
   return {
     areaRef,
     popupRef,
-    open: point !== undefined,
+    open,
+    shown,
+    isPointed: point?.isPointed,
     key: point && `${point.x} ${point.y}`,
     areaProps: {
       onPointerDown: (event: PointerEvent) => {
         press.current.held = false;
-        if (disabled || event.pointerType !== "touch" || isInside(event))
-          return;
+        if (isInside(event)) taken.add(event.nativeEvent);
+        if (disabled || event.pointerType !== "touch") return;
         const { clientX: x, clientY: y } = event;
+        const target = event.target as Element;
+        if (taken.has(event.nativeEvent) || !menuOf(target)) return;
+        taken.add(event.nativeEvent);
         forget();
         const timer = window.setTimeout(() => {
           press.current.held = true;
-          openAt({ x, y });
+          openAt({ x, y, target, isPointed: true });
         }, HOLD);
         press.current = { timer, x, y, held: false };
       },
@@ -75,16 +109,18 @@ export function useContextMenu({
       },
     },
     openFrom: (event: MouseEvent) => {
-      if (isInside(event)) return;
+      const target = event.target as Element;
+      if (isInside(event)) taken.add(event.nativeEvent);
+      if (taken.has(event.nativeEvent) || !menuOf(target)) return;
       event.preventDefault();
       forget();
       if (press.current.held) return;
       const fromKeyboard = event.button !== 2 && event.detail === 0;
-      const box = (event.target as Element).getBoundingClientRect();
+      const box = target.getBoundingClientRect();
       openAt(
         fromKeyboard
-          ? { x: box.left, y: box.bottom }
-          : { x: event.clientX, y: event.clientY },
+          ? { x: box.left, y: box.bottom, target, isPointed: false }
+          : { x: event.clientX, y: event.clientY, target, isPointed: true },
       );
     },
     close,

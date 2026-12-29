@@ -1,4 +1,14 @@
-import { Button, Link, Logo, Topbar } from "@niloodev/frog-ui";
+import {
+  Button,
+  IconButton,
+  Link,
+  Logo,
+  MinusIcon,
+  RestoreIcon,
+  Tooltip,
+  Topbar,
+  XIcon,
+} from "@niloodev/frog-ui";
 
 export function Example() {
   return (
@@ -14,6 +24,24 @@ export function OwnBrand() {
   return (
     <Topbar brand={<Logo name="POND" size="sm" />}>
       <Button size="sm">Play</Button>
+    </Topbar>
+  );
+}
+
+export function WindowWithoutAFrame() {
+  return (
+    <Topbar flush brand={<Logo name="POND" size="sm" />}>
+      <div>
+        <Tooltip content="Minimize" side="bottom">
+          <IconButton label="Minimize" icon={<MinusIcon />} />
+        </Tooltip>
+        <Tooltip content="Restore" side="bottom">
+          <IconButton label="Restore" icon={<RestoreIcon />} />
+        </Tooltip>
+        <Tooltip content="Close" side="bottom">
+          <IconButton label="Close" icon={<XIcon />} />
+        </Tooltip>
+      </div>
     </Topbar>
   );
 }

@@ -23,7 +23,7 @@ export function useAnchoredPopup({
 
   const close = () => {
     setOpen(false);
-    triggerRef.current?.focus();
+    triggerRef.current?.focus({ preventScroll: popup.point !== undefined });
   };
   const latest = useRef(close);
   useEffect(() => {

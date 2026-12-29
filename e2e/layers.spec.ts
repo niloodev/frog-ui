@@ -358,3 +358,274 @@ test("a dialog whose owner says no survives every Escape", async ({ page }) => {
   await page.getByRole("button", { name: "Discard" }).click();
   await expect(dialog).toBeHidden();
 });
+
+const CONTEXT = "contextmenu--tall";
+
+test("a tall menu slides until all of it fits", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 720 });
+  await page.goto(story(CONTEXT));
+  const card = page.locator(".frog-context-menu .frog-card");
+  await expect(card).toBeVisible();
+
+  await page.mouse.click(200, 360, { button: "right" });
+  const popup = page.locator(".frog-menu");
+  await expect(page.getByRole("menu", { name: "Slot 1" })).toBeVisible();
+
+  const fits = await popup.evaluate((menu) => {
+    const { top, bottom } = menu.getBoundingClientRect();
+    return {
+      scrolls: menu.scrollHeight > menu.clientHeight + 1,
+      inside: top >= 0 && bottom <= innerHeight,
+    };
+  });
+  expect(fits).toEqual({ scrolls: false, inside: true });
+});
+
+test("a menu taller than the window scrolls inside", async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 300 });
+  await page.goto(story(CONTEXT));
+  await expect(page.locator(".frog-context-menu .frog-card")).toBeVisible();
+
+  await page.mouse.click(200, 100, { button: "right" });
+  await page.keyboard.press("End");
+
+  await expect(page.getByRole("menuitem", { name: "Delete" })).toBeInViewport({
+    ratio: 1,
+  });
+});
+
+test("a menu gives the focus back without scrolling the page", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 800, height: 260 });
+  await page.goto(story("contextmenu--over-a-button"));
+  const title = page.getByRole("button", { name: "Slot 1" });
+  await title.focus();
+  await page.evaluate(() => scrollTo(0, 0));
+  await expect(title).not.toBeInViewport();
+
+  await page.locator(".frog-poster__cover").dispatchEvent("contextmenu", {
+    button: 2,
+    clientX: 60,
+    clientY: 60,
+  });
+  await expect(page.getByRole("menu")).toBeVisible();
+  await page.keyboard.press("Escape");
+
+  await expect(title).toBeFocused();
+  expect(await page.evaluate(() => scrollY)).toBe(0);
+});
+
+test("a menu beside another walks, flips at the edge and stays accessible", async ({
+  page,
+}) => {
+  await page.goto(story("dropdownmenu--with-submenu"));
+  await page.getByRole("button", { name: "More" }).click();
+  await page.keyboard.press("ArrowDown");
+  await page.keyboard.press("ArrowRight");
+  await expect(
+    page.getByRole("menuitemradio", { name: "Main story" }),
+  ).toBeFocused();
+  await expectAccessible(page);
+
+  await page.keyboard.press("End");
+  await page.keyboard.press("ArrowRight");
+  await expect(page.getByRole("menuitem", { name: "2024" })).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(
+    page.getByRole("menuitem", { name: "Older", exact: true }),
+  ).toBeFocused();
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("Escape");
+  await expect(page.getByRole("button", { name: "More" })).toBeFocused();
+
+  for (const width of [320, 1280]) {
+    await page.setViewportSize({ width, height: 700 });
+    await page.getByRole("button", { name: "More" }).click();
+    await page.getByRole("menuitem", { name: "Move to folder" }).click();
+    await expect(page.locator(".frog-menu .frog-menu").first()).toHaveAttribute(
+      "data-side",
+      width === 320 ? "sheet" : "right",
+    );
+    const box = (await page
+      .getByRole("menu", { name: "Move to folder" })
+      .boundingBox())!;
+    expect(box.x).toBeGreaterThanOrEqual(0);
+    expect(box.x + box.width).toBeLessThanOrEqual(width);
+    await page.keyboard.press("Escape");
+    await page.keyboard.press("Escape");
+  }
+});
+
+test("the pointer reaches the menu beside, across other items", async ({
+  page,
+}) => {
+  await page.goto(story("dropdownmenu--with-submenu"));
+  await page.getByRole("button", { name: "More" }).click();
+  await page.getByRole("menuitem", { name: "Move to folder" }).hover();
+  const target = page.getByRole("menuitemradio", { name: "Speedruns" });
+  await expect(target).toBeVisible();
+  const box = (await target.boundingBox())!;
+
+  await page.mouse.move(box.x + 30, box.y + box.height / 2, { steps: 12 });
+  await page.waitForTimeout(350);
+  await expect(target).toBeFocused();
+  await page.mouse.click(box.x + 30, box.y + box.height / 2);
+
+  await expect(page.getByRole("menu")).toHaveCount(0);
+});
+
+test("a tooltip in the window buttons keeps the last one red", async ({
+  page,
+}) => {
+  await page.goto(story("topbar--flush-with-tooltips"));
+  const close = page.getByRole("button", { name: "Close" });
+  const box = (await close.boundingBox())!;
+  expect(box.x + box.width).toBe(page.viewportSize()!.width);
+
+  const danger = await close.evaluate((button) => {
+    const probe = document.createElement("i");
+    probe.style.color = "var(--frog-danger)";
+    button.append(probe);
+    const { color } = getComputedStyle(probe);
+    probe.remove();
+    return color;
+  });
+  await close.hover();
+  await expect(page.locator(".frog-tooltip:popover-open")).toHaveText("Close");
+  await expect(close).toHaveCSS("color", danger);
+});
+
+test("the menu beside waits for a slow diagonal, and closes for who stops", async ({
+  page,
+}) => {
+  await page.goto(story("dropdownmenu--with-submenu"));
+  await page.getByRole("button", { name: "More" }).click();
+  const item = page.getByRole("menuitem", { name: "Move to folder" });
+  const from = (await item.boundingBox())!;
+  const start = { x: from.x + 40, y: from.y + from.height / 2 };
+  await page.mouse.move(start.x, start.y);
+  const target = page.getByRole("menuitem", { name: "Older", exact: true });
+  await expect(target).toBeVisible();
+  const to = (await target.boundingBox())!;
+  const end = { x: to.x + 20, y: to.y + to.height / 2 };
+
+  const steps = 30;
+  for (let step = 1; step <= steps; step += 1) {
+    const part = step / steps;
+    await page.mouse.move(
+      start.x + (end.x - start.x) * part,
+      start.y + (end.y - start.y) * part,
+    );
+    await page.waitForTimeout(25);
+  }
+  await expect(target).toBeFocused();
+
+  const other = page.getByRole("menuitem", { name: "Delete" });
+  await other.hover();
+  await expect(other).not.toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
+  await expect(target).toHaveCount(0);
+});
+
+test("menus beside keep the side the first one had to take", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 900, height: 600 });
+  await page.goto(story("dropdownmenu--with-submenu"));
+  await page.addStyleTag({
+    content: ".frog-story { display: flex; justify-content: flex-end }",
+  });
+  await page.getByRole("button", { name: "More" }).click();
+  await page.getByRole("menuitem", { name: "Move to folder" }).click();
+  await page.getByRole("menuitem", { name: "Older", exact: true }).click();
+  await expect(page.getByRole("menuitem", { name: "2024" })).toBeFocused();
+
+  const sides = await page
+    .locator(".frog-menu .frog-menu")
+    .evaluateAll((menus) =>
+      menus.map((menu) => (menu as HTMLElement).dataset.side),
+    );
+  expect(sides.filter(Boolean)).toEqual(["left", "left"]);
+});
+
+test("a right click puts no ring on an item until a key moves the focus", async ({
+  page,
+}) => {
+  await page.goto(story("contextmenu--tall"));
+  await page.locator(".frog-context-menu").click({ button: "right" });
+  const first = page.getByRole("menuitem", {
+    name: "Move to shelf 1",
+    exact: true,
+  });
+  await expect(first).toBeVisible();
+  await expect(first).not.toBeFocused();
+
+  await page.keyboard.press("ArrowDown");
+  await expect(first).toBeFocused();
+  await expect(first).toHaveCSS("outline-style", "solid");
+  await expect(first).not.toHaveCSS("outline-color", "rgba(0, 0, 0, 0)");
+});
+
+test.describe("menus with a finger", () => {
+  test.use({ hasTouch: true, isMobile: true });
+
+  test("a menu with no room beside is a sheet with a way back", async ({
+    page,
+  }) => {
+    await page.setViewportSize({ width: 390, height: 640 });
+    await page.goto(story("dropdownmenu--with-submenu"));
+    await page.getByRole("button", { name: "More" }).tap();
+    const parent = page.getByRole("menuitem", { name: "Move to folder" });
+    await parent.tap();
+    const sheet = page.getByRole("menu", { name: "Move to folder" });
+    await expect(sheet).toBeVisible();
+    await expectAccessible(page);
+
+    await expect(
+      sheet.getByRole("menuitemradio", { name: "Main story" }),
+    ).toBeFocused();
+    await page.keyboard.press("ArrowUp");
+    const back = sheet.getByRole("menuitem", { name: "Back, Move to folder" });
+    await expect(back).toBeFocused();
+    await back.tap();
+
+    await expect(sheet).toBeHidden();
+    await expect(parent).toBeVisible();
+  });
+
+  test("the small button of a card is easy to hit", async ({ page }) => {
+    await page.goto(
+      story("contextmenu--tall").replace(
+        /id=[^&]+/,
+        "id=molecules-postercard--with-action",
+      ),
+    );
+    const button = page.getByRole("button", { name: "More" });
+    const hits = await button.evaluate((element) => {
+      const box = element.getBoundingClientRect();
+      const middle = { x: box.x + box.width / 2, y: box.y + box.height / 2 };
+      return [-20, 20].map((away) =>
+        element.contains(document.elementFromPoint(middle.x + away, middle.y)),
+      );
+    });
+    expect(hits).toEqual([true, true]);
+  });
+});
+
+test("with no room beside, the pointer alone does not open the next menu", async ({
+  page,
+}) => {
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.goto(story("dropdownmenu--with-submenu"));
+  await page.getByRole("button", { name: "More" }).click();
+  const item = page.getByRole("menuitem", { name: "Move to folder" });
+
+  await item.hover();
+  await page.waitForTimeout(400);
+
+  await expect(item).toHaveAttribute("aria-expanded", "false");
+  await item.click();
+  await expect(
+    page.getByRole("menu", { name: "Move to folder" }),
+  ).toBeVisible();
+});

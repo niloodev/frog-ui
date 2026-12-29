@@ -35,3 +35,24 @@
   background: var(--frog-accent);
   content: "";
 }
+
+.frog-list--number {
+  counter-reset: frog-list;
+}
+
+.frog-list--number > .frog-list__item {
+  counter-increment: frog-list;
+}
+
+.frog-list--number > .frog-list__item::before {
+  flex: none;
+  min-width: 2ch;
+  color: var(--frog-accent-text);
+  font-variant-numeric: tabular-nums;
+  text-align: end;
+  content: counter(frog-list) ".";
+}
+
+.frog-list--number:has(> :nth-child(10)) > .frog-list__item::before {
+  min-width: 3ch;
+}
