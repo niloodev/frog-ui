@@ -4,6 +4,8 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 
 ## [Unreleased]
 
+## [0.5.0] - 2026-12-29
+
 ### Added
 
 - Half stars on `Rating`: `step={0.5}` splits each star, or heart, in two halves, for the pointer, a finger, the arrow keys and forms. Without it nothing changes.
