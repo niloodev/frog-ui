@@ -21,7 +21,7 @@ All notable changes are documented here. Format: [Keep a Changelog](https://keep
 - `DropdownMenu` and `ContextMenu` with no room above or below slide until they fit, over the button if needed, and only scroll inside when taller than the window.
 - A `ContextMenu` opened with the pointer shows no focus ring until a key moves it.
 - `ContextMenu` gives the focus back without scrolling the page, and with one area inside another, holding a finger opens only the innermost.
-- `Rating showValue` shows the score under the pointer, not only the chosen one. Over the chosen score, a `Rating clearable` says `clearLabel` instead of `emptyLabel`.
+- `Rating showValue` shows the score under the pointer, not only the chosen one. Over the chosen score, a `Rating clearable` says `clearLabel` instead of `emptyLabel`. Right after a click it shows the new score, and the stars only go out when the pointer comes back to it.
 - `FeaturedCard` cuts a long `kind` and `caption` with an ellipsis, and keeps its initials when the `action` is an `IconButton`.
 - `GridBackground drift` uses about 80% less CPU: it moves pixel by pixel, 15 times a second, under a fade that stays still.
 

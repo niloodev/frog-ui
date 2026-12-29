@@ -44,7 +44,7 @@ export function Rating({
     ref,
     clearable,
   });
-  const clears = clearable && !readOnly;
+  const canClear = clearable && !readOnly;
   const classes = cx(
     "frog-rating",
     `frog-rating--${size}`,
@@ -56,9 +56,10 @@ export function Rating({
   const isEmpty = rating.current === 0;
   const note = rating.clears ? clearLabel : rating.shown === 0 && emptyLabel;
   const texts = [
+    `${rating.max}/${rating.max}`,
     `${rating.max - step}/${rating.max}`,
-    clears || isEmpty ? emptyLabel : "",
-    clears ? clearLabel : "",
+    canClear || isEmpty ? emptyLabel : "",
+    canClear ? clearLabel : "",
   ];
   const widest = Math.max(...texts.map(({ length }) => length));
   const score = showValue && (
@@ -137,7 +138,7 @@ export function Rating({
       aria-describedby={
         cx(
           props["aria-describedby"],
-          isEmpty ? rating.statusId : clears && rating.hintId,
+          isEmpty ? rating.statusId : canClear && rating.hintId,
         ) || undefined
       }
     >
@@ -179,7 +180,7 @@ export function Rating({
       <span id={rating.statusId} role="status" className="frog-sr-only">
         {isEmpty ? emptyLabel : ""}
       </span>
-      {clears && (
+      {canClear && (
         <span id={rating.hintId} hidden>
           {clearHint}
         </span>

@@ -319,6 +319,31 @@ describe("Rating", () => {
     expect(screen.getByRole("radio", { name: "2.5 stars" })).toBeChecked();
   });
 
+  it.each([
+    { max: 10, step: 1, room: "5ch" },
+    { max: 10, step: 0.5, room: "6ch" },
+    { max: 5, step: 1, room: "3ch" },
+  ] as const)(
+    "keeps room for the widest score of $max in steps of $step",
+    ({ max, step, room }) => {
+      render(
+        <Rating
+          label="Score"
+          defaultValue={3}
+          max={max}
+          step={step}
+          showValue
+        />,
+      );
+
+      expect(
+        screen
+          .getByText(`/${max}`)
+          .style.getPropertyValue("--frog-rating-room"),
+      ).toBe(room);
+    },
+  );
+
   it("says how to clear, on hover and to screen readers, in any language", () => {
     render(
       <Rating

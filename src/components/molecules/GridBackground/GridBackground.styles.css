@@ -100,8 +100,8 @@
 @media (prefers-reduced-motion: no-preference) {
   .frog-grid--drift .frog-grid__lean {
     transform: translate(
-      calc(var(--frog-grid-lean-x, 0) * 80px),
-      calc(var(--frog-grid-lean-y, 0) * 80px)
+      var(--frog-grid-lean-x, 0px),
+      var(--frog-grid-lean-y, 0px)
     );
   }
 

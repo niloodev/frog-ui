@@ -7,11 +7,10 @@ import type { GridBackgroundProps } from "./GridBackground.types";
 const LIGHT_PACE = 0.12;
 const LEAN_PACE = 0.06;
 const SETTLED = 0.0005;
-const LEANS = 80;
+const LEAN_REACH = 80;
 
 /** Whole pixels, so the lines stay sharp. */
-const leanOf = (place: number) =>
-  String(Math.round((0.5 - place) * LEANS) / LEANS);
+const leanOf = (place: number) => `${Math.round((0.5 - place) * LEAN_REACH)}px`;
 
 export function useGridBackground({
   interactive,
